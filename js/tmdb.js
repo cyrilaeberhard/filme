@@ -1,7 +1,19 @@
-const BASIS = 'https://api.themoviedb.org/3/search/multi';
+const BASIS = 'https://api.themoviedb.org/3';
 
 // TMDB gibt zwei Arten von Schlüsseln aus: kurzer API-Key oder langer Lese-Token (JWT).
 const istLeseToken = (schluessel) => schluessel.startsWith('eyJ');
+
+async function anfrage(schluessel, pfad, werte, signal) {
+  const parameter = new URLSearchParams(werte);
+  if (!istLeseToken(schluessel)) parameter.set('api_key', schluessel);
+  const antwort = await fetch(`${BASIS}${pfad}?${parameter}`, {
+    signal,
+    headers: istLeseToken(schluessel) ? { Authorization: `Bearer ${schluessel}` } : {},
+  });
+  if (antwort.status === 401) throw new Error('TMDB lehnt den Key ab. Prüfe ihn unter «Einrichten».');
+  if (!antwort.ok) throw new Error(`TMDB meldet Fehler ${antwort.status}.`);
+  return antwort.json();
+}
 
 const zuTitel = (treffer, heute) => ({
   id: `${treffer.media_type}-${treffer.id}`,
@@ -15,18 +27,36 @@ const zuTitel = (treffer, heute) => ({
 });
 
 export async function sucheTitel(schluessel, begriff, heute, signal) {
-  const parameter = new URLSearchParams({ query: begriff, language: 'de-DE', include_adult: 'false' });
-  if (!istLeseToken(schluessel)) parameter.set('api_key', schluessel);
-  const antwort = await fetch(`${BASIS}?${parameter}`, {
-    signal,
-    headers: istLeseToken(schluessel) ? { Authorization: `Bearer ${schluessel}` } : {},
-  });
-  if (antwort.status === 401) throw new Error('TMDB lehnt den Key ab. Prüfe ihn unter «Einrichten».');
-  if (!antwort.ok) throw new Error(`TMDB meldet Fehler ${antwort.status}.`);
-  const { results } = await antwort.json();
+  const { results } = await anfrage(
+    schluessel, '/search/multi', { query: begriff, language: 'de-DE', include_adult: 'false' }, signal,
+  );
   return results
     .filter((t) => t.media_type === 'movie' || t.media_type === 'tv')
     .map((t) => zuTitel(t, heute));
+}
+
+// Der offizielle Trailer zuerst, bei mehreren der älteste: das ist der ursprüngliche.
+export function waehleTrailer(videos) {
+  const [bester] = videos
+    .filter((v) => v.site === 'YouTube' && v.type === 'Trailer' && v.iso_639_1 === 'en' && /^[\w-]{11}$/.test(v.key))
+    .sort((a, b) => Number(b.official) - Number(a.official) || a.published_at.localeCompare(b.published_at));
+  return bester?.key ?? null;
+}
+
+export async function holeTrailer(schluessel, id) {
+  const pfad = `/${id.replace('-', '/')}`;
+  const suche = async (ort) =>
+    waehleTrailer((await anfrage(schluessel, `${ort}/videos`, { language: 'en-US' })).results);
+  const trailer = await suche(pfad);
+  if (trailer || !id.startsWith('tv-')) return trailer;
+  // Bei vielen Serien hängt der Trailer nur an der ersten Staffel, die es nicht immer gibt.
+  return suche(`${pfad}/season/1`).catch(() => null);
+}
+
+export async function holeStaffelnummern(schluessel, id) {
+  const { seasons } = await anfrage(schluessel, `/${id.replace('-', '/')}`, { language: 'de-DE' });
+  // Staffel 0 sind bei TMDB die Specials.
+  return seasons.filter((s) => s.season_number > 0 && s.episode_count > 0).map((s) => s.season_number);
 }
 
 export const posterUrl = (pfad, breite = 342) => `https://image.tmdb.org/t/p/w${breite}${pfad}`;

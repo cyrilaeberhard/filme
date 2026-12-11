@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bewerte, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js';
+import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js';
 import { speichere } from './js/github.js';
+import { waehleTrailer } from './js/tmdb.js';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -31,13 +32,42 @@ test('ungültige Noten und Daten werden abgelehnt', () => {
 test('sortiert nach Note, bei Gleichstand zuletzt gesehen zuerst', () => {
   const liste = [
     titel('movie-1', note(8, '2026-01-01')), titel('movie-2', note(9, '2025-01-01')),
-    titel('tv-3', note(8, '2026-02-01')), titel('movie-4'),
+    titel('movie-3', note(8, '2026-02-01')), titel('movie-4'), titel('tv-5', note(10)),
   ];
-  const ids = (o) => waehleAus(liste, { ansicht: 'gesehen', sortierung: 'note', filter: '', ...o }).map((t) => t.id);
-  assert.deepEqual(ids(), ['movie-2', 'tv-3', 'movie-1']);
-  assert.deepEqual(ids({ sortierung: 'datum' }), ['tv-3', 'movie-1', 'movie-2']);
+  const ids = (o) => waehleAus(liste, { typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', ...o }).map((t) => t.id);
+  assert.deepEqual(ids(), ['movie-2', 'movie-3', 'movie-1']);
+  assert.deepEqual(ids({ typ: 'serie' }), ['tv-5']);
+  assert.deepEqual(ids({ sortierung: 'datum' }), ['movie-3', 'movie-1', 'movie-2']);
   assert.deepEqual(ids({ ansicht: 'merkliste', sortierung: 'datum' }), ['movie-4']);
-  assert.deepEqual(ids({ filter: 'TV' }), ['tv-3']);
+  assert.deepEqual(ids({ filter: 'MOVIE-3' }), ['movie-3']);
+});
+
+test('Staffelnoten sind freiwillig, entfernbar und nur für Serien', () => {
+  const serie = titel('tv-1');
+  const mit = bewerte(serie, { ...note(9), staffeln: [{ nummer: 1, note: 10 }] })([]);
+  assert.deepEqual(liesSammlung(schreibeSammlung(mit))[0].staffeln, [{ nummer: 1, note: 10 }]);
+  const ohne = bewerte(mit[0], note(9))(mit);
+  assert.ok(!('staffeln' in JSON.parse(schreibeSammlung(ohne)).titel[0]));
+  assert.throws(() => bewerte(serie, { ...note(9), staffeln: [{ nummer: 1, note: 11 }] }));
+  assert.throws(() => bewerte(titel('movie-1'), { ...note(9), staffeln: [{ nummer: 1, note: 9 }] }));
+});
+
+test('Trailer: offiziell, englisch, ältester; Ergänzen überschreibt nichts', () => {
+  const video = (key, extra) => ({
+    key: key.padEnd(11, '_'), site: 'YouTube', type: 'Trailer', iso_639_1: 'en', official: true,
+    published_at: '2021-05-01', ...extra,
+  });
+  assert.equal(waehleTrailer([
+    video('fan', { official: false, published_at: '2020-01-01' }), video('teaser', { type: 'Teaser' }),
+    video('deutsch', { iso_639_1: 'de' }), video('zweiter'), video('erster', { published_at: '2021-01-01' }),
+  ]), 'erster_____');
+  assert.equal(waehleTrailer([]), null);
+
+  const alt = [titel('movie-1'), titel('movie-2', { trailer: 'vorhanden__' })];
+  const neu = ergaenzeTrailer({ 'movie-1': 'abcdefghijk', 'movie-2': 'abcdefghijk' })(alt);
+  assert.deepEqual(neu.map((t) => t.trailer), ['abcdefghijk', 'vorhanden__']);
+  // Ein veralteter Stand im Formular löscht den inzwischen ergänzten Trailer nicht.
+  assert.equal(bewerte(titel('movie-1'), note(7))(neu)[0].trailer, 'abcdefghijk');
 });
 
 test('gleichzeitiges Speichern verliert nichts, Umlaute bleiben heil', async (t) => {

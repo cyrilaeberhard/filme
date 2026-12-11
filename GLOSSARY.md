@@ -5,12 +5,20 @@ Persönliche, öffentlich lesbare Sammlung der Filme und Serien, die eine einzel
 ## Language
 
 **Titel**:
-Ein Film oder eine ganze Serie, nie eine einzelne Staffel. Jeder Titel kommt in der Sammlung höchstens einmal vor.
+Ein Film oder eine ganze Serie, nie eine einzelne Staffel. Filme und Serien stehen getrennt. Jeder Titel kommt in der Sammlung höchstens einmal vor.
 _Avoid_: Eintrag, Werk, Medium
 
 **Bewertung**:
 Die aktuelle ganze Note von 1 bis 10 für einen Titel, der gesehen oder als Serie begonnen wurde, mit optionalem Kommentar. Eine neue Bewertung ersetzt die alte.
 _Avoid_: Rating, Review, Sterne
+
+**Staffelnote**:
+Eine freiwillige ganze Note von 1 bis 10 für eine einzelne Staffel einer bewerteten Serie. Sie ergänzt die Bewertung der Serie und verändert sie nicht.
+_Avoid_: Staffelbewertung, Teilnote
+
+**Trailer**:
+Der ursprüngliche offizielle Trailer eines Titels in englischer Sprache. Ein Titel kann ohne Trailer sein.
+_Avoid_: Teaser, Clip, Video
 
 **Merkliste**:
 Die Titel, die noch nicht gesehen wurden, aber gesehen werden sollen. Titel auf der Merkliste haben keine Bewertung; mit der Bewertung verlässt ein Titel die Merkliste.

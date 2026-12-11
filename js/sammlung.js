@@ -3,6 +3,17 @@
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const KOMMENTAR_MAX = 1000;
 
+const istNote = (n) => Number.isInteger(n) && n >= 1 && n <= 10;
+
+// Freiwillige Felder: Ältere Titel haben weder Trailer noch Staffelnoten.
+const sindStaffelnGueltig = (t) =>
+  t.staffeln === undefined ||
+  (t.id.startsWith('tv-') && Array.isArray(t.staffeln) &&
+    t.staffeln.every((s) => Number.isInteger(s?.nummer) && s.nummer >= 1 && istNote(s.note)) &&
+    new Set(t.staffeln.map((s) => s.nummer)).size === t.staffeln.length);
+const istTrailerGueltig = (trailer) =>
+  trailer === undefined || trailer === null || /^[\w-]{11}$/.test(trailer);
+
 const istGueltig = (t) =>
   t !== null &&
   typeof t === 'object' &&
@@ -10,10 +21,12 @@ const istGueltig = (t) =>
   typeof t.name === 'string' && t.name.trim() !== '' &&
   (t.jahr === null || /^\d{4}$/.test(t.jahr)) &&
   (t.poster === null || /^\/[\w.-]+$/.test(t.poster)) &&
-  (t.note === null || (Number.isInteger(t.note) && t.note >= 1 && t.note <= 10)) &&
+  (t.note === null || istNote(t.note)) &&
   (t.note === null ? t.gesehen === null : DATUM.test(t.gesehen)) &&
   typeof t.kommentar === 'string' && t.kommentar.length <= KOMMENTAR_MAX &&
-  DATUM.test(t.hinzugefuegt);
+  DATUM.test(t.hinzugefuegt) &&
+  istTrailerGueltig(t.trailer) &&
+  sindStaffelnGueltig(t);
 
 export function pruefeTitel(titel) {
   if (!istGueltig(titel)) throw new Error(`Ungültige Angaben für «${titel?.name ?? 'unbekannt'}».`);
@@ -37,11 +50,17 @@ export const istSerie = (titel) => titel.id.startsWith('tv-');
 
 const ersetze = (liste, titel) =>
   liste.some((t) => t.id === titel.id)
-    ? liste.map((t) => (t.id === titel.id ? titel : t))
+    ? liste.map((t) => (t.id === titel.id ? { ...t, ...titel } : t))
     : [...liste, titel];
 
-export const bewerte = (titel, { note, gesehen, kommentar }) => {
-  const neu = pruefeTitel({ ...titel, note, gesehen, kommentar: kommentar.trim() });
+export const bewerte = (titel, { note, gesehen, kommentar, staffeln = [] }) => {
+  const neu = pruefeTitel({
+    ...titel,
+    note,
+    gesehen,
+    kommentar: kommentar.trim(),
+    staffeln: staffeln.length ? staffeln : undefined,
+  });
   return (liste) => ersetze(liste, neu);
 };
 
@@ -51,6 +70,10 @@ export const merke = (titel) => {
   return (liste) => (liste.some((t) => t.id === neu.id) ? liste : [...liste, neu]);
 };
 
+// trailer: { [id]: YouTube-Kennung oder null }. Schon vorhandene Trailer bleiben.
+export const ergaenzeTrailer = (trailer) => (liste) =>
+  liste.map((t) => (t.trailer === undefined && t.id in trailer ? pruefeTitel({ ...t, trailer: trailer[t.id] }) : t));
+
 export const entferne = (id) => (liste) => liste.filter((t) => t.id !== id);
 
 const nachName = (a, b) => a.name.localeCompare(b.name, 'de');
@@ -59,9 +82,10 @@ const nachDatum = (a, b) =>
 const nachNote = (a, b) => b.note - a.note || nachDatum(a, b);
 const SORTIERUNGEN = { note: nachNote, datum: nachDatum, name: nachName };
 
-export function waehleAus(liste, { ansicht, sortierung, filter }) {
+export function waehleAus(liste, { typ, ansicht, sortierung, filter }) {
   const gesucht = filter.trim().toLocaleLowerCase('de');
   return liste
+    .filter((t) => istSerie(t) === (typ === 'serie'))
     .filter((t) => (ansicht === 'gesehen') === (t.note !== null))
     .filter((t) => t.name.toLocaleLowerCase('de').includes(gesucht))
     .sort(SORTIERUNGEN[sortierung]);

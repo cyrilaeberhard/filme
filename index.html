@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://image.tmdb.org; connect-src 'self' https://api.github.com https://api.themoviedb.org; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://image.tmdb.org; connect-src 'self' https://api.github.com https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#160d13">
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
@@ -15,7 +15,11 @@
 <body>
   <header>
     <div class="kopf">
-      <h1>Filme</h1>
+      <h1 class="unsichtbar">Meine Filme und Serien</h1>
+      <div class="typen" role="group" aria-label="Filme oder Serien">
+        <button type="button" data-typ="film" aria-pressed="true">Filme</button>
+        <button type="button" data-typ="serie" aria-pressed="false">Serien</button>
+      </div>
       <button type="button" id="neu" class="haupt" hidden>Titel hinzufügen</button>
     </div>
     <div class="leiste">
@@ -60,12 +64,22 @@
       </div>
       <button type="button" class="still" data-schliessen>Schliessen</button>
     </div>
-    <p id="detail-kommentar"></p>
+    <div id="ansehen">
+      <div id="trailer"></div>
+      <ul id="detail-staffeln" aria-label="Staffelnoten"></ul>
+      <p id="detail-kommentar"></p>
+      <button type="button" id="bearbeiten" class="klein"></button>
+    </div>
     <form id="bewertung">
       <fieldset>
         <legend>Note</legend>
         <div id="noten"></div>
       </fieldset>
+      <details id="staffelnoten">
+        <summary>Staffeln einzeln bewerten (freiwillig)</summary>
+        <p id="staffelmeldung" role="status"></p>
+        <div id="staffelliste"></div>
+      </details>
       <label>Zuletzt gesehen <input type="date" name="gesehen" required></label>
       <label>Kommentar (öffentlich, freiwillig) <textarea name="kommentar" rows="3" maxlength="1000"></textarea></label>
       <p class="fehler" role="alert"></p>

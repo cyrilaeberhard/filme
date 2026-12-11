@@ -26,7 +26,7 @@ body {
 }
 
 h1, h2 { font-family: var(--schmal); font-weight: 700; line-height: 1.05; text-wrap: balance; }
-h1 { font-size: clamp(2.75rem, 8vw, 4.5rem); }
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 h2 { font-size: 1.75rem; }
 ul { list-style: none; padding: 0; }
 a { color: inherit; }
@@ -49,6 +49,9 @@ button:disabled { opacity: .5; cursor: progress; }
 .still { background: none; border-color: transparent; color: var(--leise); text-decoration: underline; }
 
 .kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 1rem; }
+.typen { display: flex; gap: clamp(.9rem, 3vw, 1.75rem); min-width: 0; }
+.typen button { padding: 0; border: 0; background: none; color: #8d7380; font: 700 clamp(2.25rem, 8vw, 4.5rem)/1.1 var(--schmal); }
+.typen [aria-pressed="true"] { color: var(--text); }
 .leiste { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: 1.5rem; }
 .ansichten { display: flex; }
 .ansichten button { border-radius: 0; color: var(--leise); }
@@ -59,7 +62,7 @@ button:disabled { opacity: .5; cursor: progress; }
 
 main { flex: 1; }
 #meldung { padding: 3rem 0; color: var(--leise); max-width: 40rem; }
-#meldung:empty, #detail-kommentar:empty, .fehler:empty { display: none; }
+#meldung:empty, #detail-kommentar:empty, #detail-staffeln:empty, #staffelmeldung:empty, .fehler:empty { display: none; }
 
 #raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 44%), 1fr)); gap: 1.5rem 1rem; }
 .karte { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
@@ -95,7 +98,20 @@ dialog {
 dialog::backdrop { background: rgb(8 4 7 / .8); }
 .dialogkopf { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
 .dialogkopf .still { margin: -.4rem -.6rem 0 0; }
+#detail { width: min(46rem, calc(100vw - 1.5rem)); }
 #detail-kommentar { white-space: pre-line; }
+#ansehen { display: grid; gap: 1rem; justify-items: start; }
+#trailer { width: 100%; }
+#trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .4rem; background: #000; }
+#trailer p { color: var(--leise); font-size: .9rem; margin-top: .4rem; }
+#detail-staffeln { display: flex; flex-wrap: wrap; gap: .4rem; }
+#detail-staffeln li { padding: .3rem .7rem; background: var(--flaeche); border-radius: .4rem; color: var(--leise); font-size: .9rem; }
+#detail-staffeln b { margin-left: .5rem; color: var(--licht); }
+.klein { font-size: .9rem; }
+summary { cursor: pointer; padding: .6rem 0; }
+#staffelmeldung { color: var(--leise); font-size: .9rem; }
+#staffelliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .7rem; padding-top: .4rem; }
+#staffelliste select { width: 100%; color: var(--text); font-size: 1rem; }
 form, label { display: grid; gap: .4rem; }
 form { gap: 1.1rem; margin-top: 1rem; }
 label input, label textarea { width: 100%; color: var(--text); font-size: 1rem; }
@@ -120,4 +136,5 @@ legend { padding: 0; }
 @media (max-width: 30rem) {
   #noten { grid-template-columns: repeat(5, 1fr); }
   .ansichten, .ansichten button { flex: 1 1 100%; }
+  .kopf .haupt { padding-inline: .7rem; line-height: 1.15; }
 }
