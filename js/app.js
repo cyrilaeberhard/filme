@@ -118,7 +118,7 @@ async function ladeFehlendeTrailer() {
 
 const formular = $('#bewertung');
 
-function zeigeTrailer(titel) {
+function zeichneTrailer(titel) {
   const link = element('a');
   link.target = '_blank';
   link.rel = 'noopener';
@@ -138,6 +138,15 @@ function zeigeTrailer(titel) {
   film.referrerPolicy = 'strict-origin-when-cross-origin';
   film.src = `https://www.youtube-nocookie.com/embed/${titel.trailer}?autoplay=1&playsinline=1&rel=0`;
   $('#trailer').replaceChildren(film, element('p', '', link));
+}
+
+// Fehlt der Trailer in der Sammlung, sucht der Besitzer ihn direkt bei TMDB.
+async function zeigeTrailer(titel) {
+  if (titel.trailer || !liesSchluessel().tmdb) return zeichneTrailer(titel);
+  $('#trailer').replaceChildren(element('p', '', 'Trailer wird gesucht …'));
+  const ergaenzt = await mitTrailer(titel);
+  const nochOffen = zustand.offen === titel && $('#detail').open && !$('#ansehen').hidden;
+  if (nochOffen) zeichneTrailer(ergaenzt);
 }
 
 function staffelFeld(nummer, note) {

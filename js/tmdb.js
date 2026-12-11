@@ -35,11 +35,14 @@ export async function sucheTitel(schluessel, begriff, heute, signal) {
     .map((t) => zuTitel(t, heute));
 }
 
-// Der offizielle Trailer zuerst, bei mehreren der älteste: das ist der ursprüngliche.
+// Offizielle zuerst, davon bevorzugt «Official Trailer» im Namen, sonst der älteste.
+const heisstOffiziell = (video) => /official trailer/i.test(video.name ?? '');
 export function waehleTrailer(videos) {
   const [bester] = videos
     .filter((v) => v.site === 'YouTube' && v.type === 'Trailer' && v.iso_639_1 === 'en' && /^[\w-]{11}$/.test(v.key))
-    .sort((a, b) => Number(b.official) - Number(a.official) || a.published_at.localeCompare(b.published_at));
+    .sort((a, b) => Number(b.official) - Number(a.official)
+      || Number(heisstOffiziell(b)) - Number(heisstOffiziell(a))
+      || a.published_at.localeCompare(b.published_at));
   return bester?.key ?? null;
 }
 

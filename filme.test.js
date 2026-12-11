@@ -61,6 +61,9 @@ test('Trailer: offiziell, englisch, ältester; Ergänzen überschreibt nichts', 
     video('fan', { official: false, published_at: '2020-01-01' }), video('teaser', { type: 'Teaser' }),
     video('deutsch', { iso_639_1: 'de' }), video('zweiter'), video('erster', { published_at: '2021-01-01' }),
   ]), 'erster_____');
+  assert.equal(waehleTrailer([
+    video('kurz', { name: 'Trailer 1' }), video('richtig', { name: 'Official Trailer', published_at: '2022-01-01' }),
+  ]), 'richtig____');
   assert.equal(waehleTrailer([]), null);
 
   const alt = [titel('movie-1'), titel('movie-2', { trailer: 'vorhanden__' })];
