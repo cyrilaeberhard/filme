@@ -1,3 +1,14 @@
 {
-  "titel": []
+  "titel": [
+    {
+      "id": "movie-438631",
+      "name": "Dune",
+      "jahr": "2021",
+      "poster": "/34Hr4bEzF30jd6sEvI4HihEUEI8.jpg",
+      "note": 8,
+      "gesehen": "2026-06-12",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-12"
+    }
+  ]
 }
