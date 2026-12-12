@@ -62,7 +62,7 @@ button:disabled { opacity: .5; cursor: progress; }
 
 main { flex: 1; }
 #meldung { padding: 3rem 0; color: var(--leise); max-width: 40rem; }
-#meldung:empty, #detail-kommentar:empty, #detail-infos:empty, #detail-beschreibung:empty, #detail-staffeln:empty, #staffelmeldung:empty, .fehler:empty { display: none; }
+#meldung:empty, #detail-kommentar:empty, #detail-infos:empty, #detail-beschreibung:empty, #detail-skalen:empty, #detail-staffeln:empty, #staffelmeldung:empty, .fehler:empty { display: none; }
 
 #lieblinge, .personen { display: flex; flex-wrap: wrap; gap: .4rem; }
 #lieblinge { padding-bottom: 1.5rem; }
@@ -116,9 +116,9 @@ dialog::backdrop { background: rgb(8 4 7 / .8); }
 .player.laeuft { cursor: pointer; }
 .player.laeuft iframe { pointer-events: none; }
 #trailer p { color: var(--leise); font-size: .9rem; margin-top: .4rem; }
-#detail-staffeln { display: flex; flex-wrap: wrap; gap: .4rem; }
-#detail-staffeln li { padding: .3rem .7rem; background: var(--flaeche); border-radius: .4rem; color: var(--leise); font-size: .9rem; }
-#detail-staffeln b { margin-left: .5rem; color: var(--licht); }
+#detail-skalen, #detail-staffeln { display: flex; flex-wrap: wrap; gap: .4rem; }
+#detail-skalen li, #detail-staffeln li { padding: .3rem .7rem; background: var(--flaeche); border-radius: .4rem; color: var(--leise); font-size: .9rem; }
+#detail-skalen b, #detail-staffeln b { margin-left: .5rem; color: var(--licht); }
 .klein { font-size: .9rem; }
 .klein[aria-pressed="true"] { background: var(--text); color: var(--grund); }
 h3 { font: 700 1.35rem/1.1 var(--schmal); }
@@ -149,11 +149,15 @@ form { gap: 1.1rem; margin-top: 1rem; }
 label input, label textarea { width: 100%; color: var(--text); font-size: 1rem; }
 fieldset { border: 0; padding: 0; min-width: 0; }
 legend { padding: 0; }
-#noten { display: grid; grid-template-columns: repeat(10, 1fr); gap: .3rem; margin-top: .4rem; }
-#noten label { position: relative; display: grid; place-items: center; height: 3.25rem; border: 1px solid var(--linie); border-radius: .4rem; background: var(--flaeche); color: var(--text); font: 700 1.5rem/1 var(--schmal); cursor: pointer; }
-#noten input { position: absolute; inset: 0; opacity: 0; min-height: 0; height: 100%; cursor: pointer; }
-#noten label:has(:checked) { background: var(--licht); border-color: var(--licht); color: #21120a; }
-#noten label:has(:focus-visible) { outline: 3px solid var(--licht); outline-offset: 2px; }
+.stufen { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin-top: .4rem; }
+.stufen label { position: relative; display: grid; place-items: center; height: 3.25rem; border: 1px solid var(--linie); border-radius: .4rem; background: var(--flaeche); color: var(--text); font: 700 1.5rem/1 var(--schmal); cursor: pointer; }
+.stufen input { position: absolute; inset: 0; opacity: 0; min-height: 0; height: 100%; cursor: pointer; }
+.stufen label:has(:checked) { background: var(--licht); border-color: var(--licht); color: #21120a; }
+.stufen label:has(:focus-visible) { outline: 3px solid var(--licht); outline-offset: 2px; }
+#noten { grid-template-columns: repeat(10, 1fr); }
+#einordnung p { color: var(--leise); font-size: .9rem; }
+#skalen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .8rem 1.2rem; margin-top: .6rem; }
+#skalen label { height: 2.75rem; font-size: 1.2rem; }
 .fehler { color: #ff9c8a; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; }
 

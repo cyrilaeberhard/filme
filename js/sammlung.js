@@ -5,6 +5,14 @@ export const KOMMENTAR_MAX = 1000;
 
 const istNote = (n) => Number.isInteger(n) && n >= 1 && n <= 10;
 
+// Freiwillige Einordnung eines bewerteten Titels, je von 1 (gar nicht) bis 5 (sehr). Sie verändert die Note nicht.
+export const SKALEN = { brutal: 'Brutal', romance: 'Romance', comedy: 'Comedy' };
+export const SKALA_MAX = 5;
+const sindSkalenGueltig = (skalen) =>
+  skalen === undefined ||
+  (skalen !== null && typeof skalen === 'object' && Object.entries(skalen).every(([name, wert]) =>
+    Object.hasOwn(SKALEN, name) && Number.isInteger(wert) && wert >= 1 && wert <= SKALA_MAX));
+
 // Freiwillige Felder: Ältere Titel haben weder Trailer noch Staffelnoten.
 const sindStaffelnGueltig = (t) =>
   t.staffeln === undefined ||
@@ -33,6 +41,7 @@ const istGueltig = (t) =>
   istTrailerGueltig(t.trailer) &&
   istLaengeGueltig(t.laenge) &&
   sindGenresGueltig(t.genres) &&
+  sindSkalenGueltig(t.skalen) &&
   sindStaffelnGueltig(t);
 
 export function pruefeTitel(titel) {
@@ -60,13 +69,14 @@ const ersetze = (liste, titel) =>
     ? liste.map((t) => (t.id === titel.id ? { ...t, ...titel } : t))
     : [...liste, titel];
 
-export const bewerte = (titel, { note, gesehen, kommentar, staffeln = [] }) => {
+export const bewerte = (titel, { note, gesehen, kommentar, staffeln = [], skalen = {} }) => {
   const neu = pruefeTitel({
     ...titel,
     note,
     gesehen,
     kommentar: kommentar.trim(),
     staffeln: staffeln.length ? staffeln : undefined,
+    skalen: Object.keys(skalen).length ? skalen : undefined,
   });
   return (liste) => ersetze(liste, neu);
 };
@@ -90,7 +100,14 @@ const nachName = (a, b) => a.name.localeCompare(b.name, 'de');
 const nachDatum = (a, b) =>
   (b.gesehen ?? b.hinzugefuegt).localeCompare(a.gesehen ?? a.hinzugefuegt) || nachName(a, b);
 const nachNote = (a, b) => b.note - a.note || nachDatum(a, b);
-const SORTIERUNGEN = { note: nachNote, datum: nachDatum, name: nachName };
+// Titel ohne Angabe kommen zuletzt.
+const nachSkala = (name) => (a, b) => (b.skalen?.[name] ?? 0) - (a.skalen?.[name] ?? 0) || nachNote(a, b);
+const SORTIERUNGEN = {
+  note: nachNote, datum: nachDatum, name: nachName,
+  ...Object.fromEntries(Object.keys(SKALEN).map((name) => [name, nachSkala(name)])),
+};
+// Gemerktes hat weder Note noch Skalen.
+export const brauchtBewertung = (sortierung) => sortierung === 'note' || Object.hasOwn(SKALEN, sortierung);
 
 // Zufällige Reihenfolge, in der Titel mit mehr Gewicht eher vorne stehen: Doppeltes Gewicht heisst doppelte Chance.
 // Der zuletzt gezeigte Titel kommt ans Ende, damit er nicht zweimal nacheinander erscheint.

@@ -1,17 +1,17 @@
-import { bewerte, entferne, ergaenze, istSerie, merke, mische, waehleAus } from './sammlung.js?v=20261212145312';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212145312';
-import { bild } from './bild.js?v=20261212145312';
-import { element } from './element.js?v=20261212145312';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261212145312';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212145312';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261212145312';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261212145312';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261212145312';
-import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212145312';
-import { vorhandeneGenres } from './genres.js?v=20261212145312';
-import { baueGeschmack } from './geschmack.js?v=20261212145312';
-import { erstellePlayer } from './trailer.js?v=20261212145312';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261212145312';
+import { SKALA_MAX, SKALEN, bewerte, brauchtBewertung, entferne, ergaenze, istSerie, merke, mische, waehleAus } from './sammlung.js?v=20261212173732';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212173732';
+import { bild } from './bild.js?v=20261212173732';
+import { element } from './element.js?v=20261212173732';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261212173732';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212173732';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261212173732';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261212173732';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261212173732';
+import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212173732';
+import { vorhandeneGenres } from './genres.js?v=20261212173732';
+import { baueGeschmack } from './geschmack.js?v=20261212173732';
+import { erstellePlayer } from './trailer.js?v=20261212173732';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261212173732';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -125,7 +125,7 @@ function zeichne() {
   const vomTyp = liste.filter((t) => typVon(t) === typ);
   const merkliste = ansicht === 'merkliste';
   // Auf der Merkliste gibt es keine Noten, dort gilt stattdessen das Datum.
-  const wirksam = merkliste && sortierung === 'note' ? 'datum' : sortierung;
+  const wirksam = merkliste && brauchtBewertung(sortierung) ? 'datum' : sortierung;
 
   const suchtext = entdecken ? 'Film, Serie oder Reihe suchen' : 'Sammlung durchsuchen';
 
@@ -142,7 +142,7 @@ function zeichne() {
   $('#filter').setAttribute('aria-label', suchtext);
   if ($('#filter').value !== filter) $('#filter').value = filter;
   $('#sortierung').value = wirksam;
-  $('#sortierung option[value="note"]').disabled = merkliste;
+  for (const wahl of $('#sortierung').options) wahl.disabled = merkliste && brauchtBewertung(wahl.value);
   for (const knopf of document.querySelectorAll('[data-typ]')) {
     knopf.setAttribute('aria-pressed', String(knopf.dataset.typ === typ));
   }
@@ -350,7 +350,7 @@ async function oeffneReihe(eintrag) {
   zustand = { ...zustand, offen: eintrag };
   $('#detail-name').textContent = eintrag.name;
   $('#detail-info').textContent = 'Reihe wird geladen …';
-  ['#trailer', '#detail-infos', '#detail-beschreibung', '#detail-reihe', '#detail-aehnlich', '#detail-staffeln', '#detail-kommentar', '#detail-fehler']
+  ['#trailer', '#detail-infos', '#detail-beschreibung', '#detail-reihe', '#detail-aehnlich', '#detail-skalen', '#detail-staffeln', '#detail-kommentar', '#detail-fehler']
     .forEach((feld) => $(feld).replaceChildren());
   $('#ansehen').hidden = false;
   formular.hidden = true;
@@ -390,6 +390,11 @@ const liesStaffeln = () =>
   [...document.querySelectorAll('[data-staffel]')]
     .filter((wahl) => wahl.value)
     .map((wahl) => ({ nummer: Number(wahl.dataset.staffel), note: Number(wahl.value) }));
+
+const liesSkalen = () =>
+  Object.fromEntries(Object.keys(SKALEN)
+    .map((name) => [name, Number(formular.elements[name].value)])
+    .filter(([, wert]) => wert));
 
 function zeichneStaffeln(nummern, noten) {
   const alle = [...new Set([...nummern, ...noten.map((s) => s.nummer)])].sort((a, b) => a - b);
@@ -439,6 +444,9 @@ function oeffneDetail(gewaehlt, grund) {
   $('#detail-info').textContent = [infoText(titel), note, gesehen].filter(Boolean).join(', ');
   $('#detail-kommentar').textContent = (!vorhanden && grund) || (titel.kommentar && `Kommentar: ${titel.kommentar}`);
   $('#merken').hidden = Boolean(vorhanden);
+  $('#detail-skalen').replaceChildren(
+    ...Object.entries(SKALEN).filter(([name]) => titel.skalen?.[name]).map(([name, text]) =>
+      element('li', '', text, element('b', '', `${titel.skalen[name]} von ${SKALA_MAX}`))));
   $('#detail-staffeln').replaceChildren(
     ...(titel.staffeln ?? []).map((s) => element('li', '', `Staffel ${s.nummer}`, element('b', '', String(s.note)))));
   $('#ansehen').hidden = false;
@@ -448,6 +456,8 @@ function oeffneDetail(gewaehlt, grund) {
   formular.reset();
   $('#detail-fehler').textContent = '';
   formular.elements.note.value = titel.note ?? '';
+  // Ohne Angabe bleibt «–» gewählt, das setzt reset().
+  for (const [name, wert] of Object.entries(titel.skalen ?? {})) formular.elements[name].value = wert;
   formular.elements.gesehen.max = heute();
   formular.elements.gesehen.value = titel.gesehen ?? heute();
   formular.elements.kommentar.value = titel.kommentar;
@@ -498,6 +508,7 @@ formular.addEventListener('submit', (ereignis) => {
     gesehen: formular.elements.gesehen.value,
     kommentar: formular.elements.kommentar.value,
     staffeln: liesStaffeln(),
+    skalen: liesSkalen(),
   };
   sichere(
     async () => bewerte(await mitAngaben(titel), angaben),
@@ -558,11 +569,22 @@ $('#abmelden').addEventListener('click', () => {
 
 // --- Bedienung ---
 
-$('#noten').append(...Array.from({ length: 10 }, (_, i) => {
+function stufe(name, wert, text, required = false) {
   const feld = element('input');
-  Object.assign(feld, { type: 'radio', name: 'note', value: String(i + 1), required: true });
-  return element('label', '', feld, String(i + 1));
+  Object.assign(feld, { type: 'radio', name, value: wert, required });
+  return element('label', '', feld, text);
+}
+const zahlen = (bis) => Array.from({ length: bis }, (_, i) => String(i + 1));
+
+$('#noten').append(...zahlen(10).map((n) => stufe('note', n, n, true)));
+$('#skalen').append(...Object.entries(SKALEN).map(([name, text]) => {
+  const ohne = stufe(name, '', '–');
+  ohne.firstChild.defaultChecked = true;
+  ohne.firstChild.setAttribute('aria-label', 'keine Angabe');
+  return element('fieldset', '', element('legend', '', text),
+    element('div', 'stufen', ohne, ...zahlen(SKALA_MAX).map((n) => stufe(name, n, n))));
 }));
+$('#sortierung').append(...Object.entries(SKALEN).map(([name, text]) => new Option(`${text} zuerst`, name)));
 $('#filter').addEventListener('input', (e) => setze({ filter: e.target.value }));
 $('#heute').addEventListener('click', schlageFuerHeuteVor);
 $('#laenge').addEventListener('change', (e) => setze({ laenge: e.target.value }));

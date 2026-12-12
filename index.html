@@ -9,8 +9,8 @@
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
   <title>Filme</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261212145312">
-  <script type="module" src="js/app.js?v=20261212145312"></script>
+  <link rel="stylesheet" href="style.css?v=20261212173732">
+  <script type="module" src="js/app.js?v=20261212173732"></script>
 </head>
 <body>
   <header>
@@ -68,6 +68,7 @@
       <dl id="detail-infos"></dl>
       <p id="detail-beschreibung"></p>
       <div id="detail-reihe"></div>
+      <ul id="detail-skalen" aria-label="Einordnung"></ul>
       <ul id="detail-staffeln" aria-label="Staffelnoten"></ul>
       <p id="detail-kommentar"></p>
       <div class="knoepfe">
@@ -79,8 +80,12 @@
     <form id="bewertung">
       <fieldset>
         <legend>Note</legend>
-        <div id="noten"></div>
+        <div id="noten" class="stufen"></div>
       </fieldset>
+      <div id="einordnung">
+        <p>Einordnen: 1 gar nicht, 5 sehr (freiwillig)</p>
+        <div id="skalen"></div>
+      </div>
       <details id="staffelnoten">
         <summary>Staffeln einzeln bewerten (freiwillig)</summary>
         <p id="staffelmeldung" role="status"></p>

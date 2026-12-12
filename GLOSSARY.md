@@ -16,6 +16,10 @@ _Avoid_: Rating, Review, Sterne
 Eine freiwillige ganze Note von 1 bis 10 für eine einzelne Staffel einer bewerteten Serie. Sie ergänzt die Bewertung der Serie und verändert sie nicht.
 _Avoid_: Staffelbewertung, Teilnote
 
+**Skala**:
+Eine freiwillige Einordnung eines bewerteten Titels von 1 (gar nicht) bis 5 (sehr): Brutal, Romance oder Comedy. Sie beschreibt den Titel und verändert die Bewertung nicht.
+_Avoid_: Note, Genre, Tag
+
 **Trailer**:
 Der ursprüngliche offizielle Trailer eines Titels in englischer Sprache. Ein Titel kann ohne Trailer sein.
 _Avoid_: Teaser, Clip, Video

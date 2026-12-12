@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212145312';
-import { vorhandeneGenres } from './js/genres.js?v=20261212145312';
-import { baueGeschmack } from './js/geschmack.js?v=20261212145312';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261212145312';
-import { speichere } from './js/github.js?v=20261212145312';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212145312';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212145312';
-import { waehleTrailer } from './js/tmdb.js?v=20261212145312';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212145312';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261212145312';
+import { bewerte, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212173732';
+import { vorhandeneGenres } from './js/genres.js?v=20261212173732';
+import { baueGeschmack } from './js/geschmack.js?v=20261212173732';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261212173732';
+import { speichere } from './js/github.js?v=20261212173732';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212173732';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212173732';
+import { waehleTrailer } from './js/tmdb.js?v=20261212173732';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212173732';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261212173732';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -58,6 +58,18 @@ test('Staffelnoten sind freiwillig, entfernbar und nur für Serien', () => {
   assert.ok(!('staffeln' in JSON.parse(schreibeSammlung(ohne)).titel[0]));
   assert.throws(() => bewerte(serie, { ...note(9), staffeln: [{ nummer: 1, note: 11 }] }));
   assert.throws(() => bewerte(titel('movie-1'), { ...note(9), staffeln: [{ nummer: 1, note: 9 }] }));
+});
+
+test('Skalen sind freiwillig, entfernbar, geprüft und sortierbar', () => {
+  const mit = bewerte(titel('movie-1'), { ...note(6), skalen: { brutal: 5, comedy: 1 } })([]);
+  assert.deepEqual(liesSammlung(schreibeSammlung(mit))[0].skalen, { brutal: 5, comedy: 1 });
+  assert.ok(!('skalen' in JSON.parse(schreibeSammlung(bewerte(mit[0], note(6))(mit))).titel[0]));
+  for (const skalen of [{ brutal: 6 }, { brutal: 0 }, { brutal: 2.5 }, { grusel: 3 }]) {
+    assert.throws(() => bewerte(titel('movie-1'), { ...note(6), skalen }));
+  }
+  const liste = [titel('movie-2', note(10)), titel('movie-3', { ...note(9), skalen: { brutal: 2 } }), ...mit];
+  const sortiert = waehleAus(liste, { typ: 'film', ansicht: 'gesehen', sortierung: 'brutal', filter: '' });
+  assert.deepEqual(sortiert.map((t) => t.id), ['movie-1', 'movie-3', 'movie-2']);
 });
 
 test('Trailer: offiziell, englisch, ältester; Ergänzen überschreibt nichts', () => {
