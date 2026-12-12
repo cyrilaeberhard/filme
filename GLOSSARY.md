@@ -24,6 +24,10 @@ _Avoid_: Teaser, Clip, Video
 Die Titel, die noch nicht gesehen wurden, aber gesehen werden sollen. Titel auf der Merkliste haben keine Bewertung; mit der Bewertung verlässt ein Titel die Merkliste.
 _Avoid_: Watchlist, Favoriten
 
+**Vorschlag**:
+Ein Titel ausserhalb der Sammlung, der zu den Bewertungen und zur Merkliste des Besitzers passt. Besucher sehen keine Vorschläge.
+_Avoid_: Empfehlung, Tipp
+
 **Besitzer**:
 Die einzige Person, die Bewertungen abgibt und die Merkliste pflegt.
 _Avoid_: User, Admin

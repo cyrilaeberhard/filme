@@ -26,6 +26,7 @@
       <div class="ansichten" role="group" aria-label="Ansicht">
         <button type="button" data-ansicht="gesehen" aria-pressed="true">Gesehen <span></span></button>
         <button type="button" data-ansicht="merkliste" aria-pressed="false">Merkliste <span></span></button>
+        <button type="button" data-ansicht="vorschlaege" aria-pressed="false" hidden>Vorschläge</button>
       </div>
       <input type="search" id="filter" placeholder="Sammlung durchsuchen" aria-label="Sammlung durchsuchen">
       <select id="sortierung" aria-label="Sortieren nach">
@@ -68,7 +69,10 @@
       <div id="trailer"></div>
       <ul id="detail-staffeln" aria-label="Staffelnoten"></ul>
       <p id="detail-kommentar"></p>
-      <button type="button" id="bearbeiten" class="klein"></button>
+      <div class="knoepfe">
+        <button type="button" id="vorschlag-merken" class="haupt klein">Auf die Merkliste</button>
+        <button type="button" id="bearbeiten" class="klein"></button>
+      </div>
     </div>
     <form id="bewertung">
       <fieldset>
@@ -82,13 +86,13 @@
       </details>
       <label>Zuletzt gesehen <input type="date" name="gesehen" required></label>
       <label>Kommentar (öffentlich, freiwillig) <textarea name="kommentar" rows="3" maxlength="1000"></textarea></label>
-      <p class="fehler" role="alert"></p>
       <div class="knoepfe">
         <button type="submit" class="haupt">Bewertung speichern</button>
         <button type="button" id="merken">Auf die Merkliste</button>
         <button type="button" id="loeschen" class="still">Löschen</button>
       </div>
     </form>
+    <p id="detail-fehler" class="fehler" role="alert"></p>
   </dialog>
 
   <dialog id="einrichten" aria-labelledby="einrichten-titel">

@@ -1,6 +1,8 @@
 import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js';
 import { ladeAlsBesitzer, ladeAlsBesucher, speichere } from './github.js';
-import { holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js';
+import { holeEmpfehlungen, holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js';
+import { erstellePlayer } from './trailer.js';
+import { berechneVorschlaege, waehleQuellen } from './vorschlaege.js';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -12,10 +14,11 @@ const liesSchluessel = () => ({
 const heute = () => new Date().toLocaleDateString('sv-SE');
 const alsDatum = (iso) => iso.split('-').map(Number).reverse().join('.');
 
-let zustand = { liste: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', offen: null, geladen: false };
+let zustand = { liste: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', offen: null, geladen: false, vorschlaege: null };
 const setze = (aenderung) => {
   zustand = { ...zustand, ...aenderung };
   zeichne();
+  if ('ansicht' in aenderung || 'typ' in aenderung || 'liste' in aenderung) aktualisiereVorschlaege();
 };
 
 // --- Darstellung ---
@@ -41,7 +44,7 @@ function bild(titel, breite) {
 const typVon = (titel) => (istSerie(titel) ? 'serie' : 'film');
 const infoText = (titel) => [istSerie(titel) ? 'Serie' : 'Film', titel.jahr].filter(Boolean).join(', ');
 
-function karte(titel) {
+function karte(titel, grund) {
   const poster = bild(titel);
   const knopf = element('button', 'karte', poster, element('span', 'name', titel.name), element('span', 'info', titel.jahr ?? ''));
   if (titel.note !== null) {
@@ -50,39 +53,61 @@ function karte(titel) {
     note.setAttribute('role', 'img');
     poster.append(note);
   }
-  if (titel.kommentar) knopf.append(element('span', 'auszug', titel.kommentar));
+  const auszug = grund ?? titel.kommentar;
+  if (auszug) knopf.append(element('span', 'auszug', auszug));
   knopf.type = 'button';
-  knopf.addEventListener('click', () => oeffneDetail(titel));
+  knopf.addEventListener('click', () => oeffneDetail(titel, grund));
   return element('li', '', knopf);
 }
 
 function leerText() {
   const art = zustand.typ === 'film' ? 'Filme' : 'Serien';
+  if (zustand.ansicht === 'vorschlaege') {
+    const { vorschlaege, typ } = zustand;
+    if (vorschlaege?.typ !== typ) return 'Vorschläge werden gesucht …';
+    if (vorschlaege.fehler) return vorschlaege.fehler;
+    if (!vorschlaege.eintraege.length) return `Noch keine Vorschläge. Bewerte ein paar ${art} mit 6 oder mehr.`;
+  }
   if (zustand.filter.trim()) return `Keine ${art} passen zu deiner Suche.`;
   return zustand.ansicht === 'gesehen' ? `Noch keine ${art} bewertet.` : `Keine ${art} auf der Merkliste.`;
 }
 
+function sichtbareKarten(sortierung) {
+  const { liste, typ, ansicht, filter, vorschlaege } = zustand;
+  if (ansicht !== 'vorschlaege') return waehleAus(liste, { typ, ansicht, sortierung, filter }).map((t) => karte(t));
+  if (vorschlaege?.typ !== typ) return [];
+  const gesucht = filter.trim().toLocaleLowerCase('de');
+  // Eben Gemerktes verschwindet sofort, auch wenn die neue Berechnung noch läuft.
+  return vorschlaege.eintraege
+    .filter(({ titel }) => !liste.some((t) => t.id === titel.id))
+    .filter(({ titel }) => titel.name.toLocaleLowerCase('de').includes(gesucht))
+    .map(({ titel, grund }) => karte(titel, grund));
+}
+
 function zeichne() {
-  const { liste, typ, ansicht, sortierung, filter, geladen } = zustand;
+  const { liste, typ, ansicht, sortierung, geladen } = zustand;
   const vomTyp = liste.filter((t) => typVon(t) === typ);
   const merkliste = ansicht === 'merkliste';
   // Auf der Merkliste gibt es keine Noten, dort gilt stattdessen das Datum.
   const wirksam = merkliste && sortierung === 'note' ? 'datum' : sortierung;
-  const sichtbar = waehleAus(liste, { typ, ansicht, sortierung: wirksam, filter });
+  const karten = sichtbareKarten(wirksam);
 
   $('#neu').hidden = !liesSchluessel().github;
+  $('[data-ansicht=vorschlaege]').hidden = !liesSchluessel().github;
+  $('#sortierung').hidden = ansicht === 'vorschlaege';
   $('#sortierung').value = wirksam;
   $('#sortierung option[value="note"]').disabled = merkliste;
   for (const knopf of document.querySelectorAll('[data-typ]')) {
     knopf.setAttribute('aria-pressed', String(knopf.dataset.typ === typ));
   }
   for (const knopf of document.querySelectorAll('[data-ansicht]')) {
-    const gesehen = knopf.dataset.ansicht === 'gesehen';
     knopf.setAttribute('aria-pressed', String(knopf.dataset.ansicht === ansicht));
-    knopf.querySelector('span').textContent = geladen ? vomTyp.filter((t) => (t.note !== null) === gesehen).length : '';
+    const anzahl = knopf.querySelector('span');
+    const gesehen = knopf.dataset.ansicht === 'gesehen';
+    if (anzahl) anzahl.textContent = geladen ? vomTyp.filter((t) => (t.note !== null) === gesehen).length : '';
   }
-  $('#raster').replaceChildren(...sichtbar.map(karte));
-  if (geladen) $('#meldung').textContent = sichtbar.length ? '' : leerText();
+  $('#raster').replaceChildren(...karten);
+  if (geladen) $('#meldung').textContent = karten.length ? '' : leerText();
 }
 
 // --- Laden ---
@@ -114,6 +139,37 @@ async function ladeFehlendeTrailer() {
   }
 }
 
+// --- Vorschläge ---
+
+// Empfehlungen ändern sich kaum, darum fragt jeder Besuch der Seite sie nur einmal pro Titel ab.
+const empfehlungen = new Map();
+
+function empfehlungenZu(quelle) {
+  if (!empfehlungen.has(quelle.id)) {
+    const abfrage = holeEmpfehlungen(liesSchluessel().tmdb, quelle.id, heute());
+    empfehlungen.set(quelle.id, abfrage);
+    abfrage.catch(() => empfehlungen.delete(quelle.id));
+  }
+  return empfehlungen.get(quelle.id);
+}
+
+async function aktualisiereVorschlaege() {
+  const { ansicht, typ, liste, geladen } = zustand;
+  if (ansicht !== 'vorschlaege' || !geladen) return;
+  const ergebnisse = await Promise.allSettled(
+    waehleQuellen(liste, typ).map(async (quelle) => ({ quelle, treffer: await empfehlungenZu(quelle) })));
+  if (zustand.liste !== liste || zustand.typ !== typ) return;
+  const gefunden = ergebnisse.filter((e) => e.status === 'fulfilled').map((e) => e.value);
+  const alleGescheitert = ergebnisse.length > 0 && gefunden.length === 0;
+  setze({
+    vorschlaege: {
+      typ,
+      eintraege: berechneVorschlaege(liste, gefunden),
+      fehler: alleGescheitert ? `Die Vorschläge lassen sich nicht laden. ${ergebnisse[0].reason.message}` : '',
+    },
+  });
+}
+
 // --- Titel ansehen und bewerten ---
 
 const formular = $('#bewertung');
@@ -131,13 +187,7 @@ function zeichneTrailer(titel) {
   }
   link.href = `https://www.youtube.com/watch?v=${titel.trailer}`;
   link.append('Auf YouTube öffnen');
-  const film = element('iframe');
-  film.title = `Trailer zu ${titel.name}`;
-  film.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  // Ohne Referrer verweigert YouTube die Wiedergabe (Fehler 153).
-  film.referrerPolicy = 'strict-origin-when-cross-origin';
-  film.src = `https://www.youtube-nocookie.com/embed/${titel.trailer}?autoplay=1&playsinline=1&rel=0`;
-  $('#trailer').replaceChildren(film, element('p', '', link));
+  $('#trailer').replaceChildren(erstellePlayer(titel.trailer, titel.name), element('p', '', link));
 }
 
 // Fehlt der Trailer in der Sammlung, sucht der Besitzer ihn direkt bei TMDB.
@@ -196,7 +246,8 @@ function bearbeite(titel) {
   bereiteStaffelnVor(titel);
 }
 
-function oeffneDetail(gewaehlt) {
+// Mit Grund ist es ein Vorschlag: zuerst der Trailer, dann merken oder bewerten.
+function oeffneDetail(gewaehlt, grund) {
   const vorhanden = zustand.liste.find((t) => t.id === gewaehlt.id);
   const titel = vorhanden ?? gewaehlt;
   const besitzer = Boolean(liesSchluessel().github);
@@ -206,22 +257,23 @@ function oeffneDetail(gewaehlt) {
   zustand = { ...zustand, offen: titel };
   $('#detail-name').textContent = titel.name;
   $('#detail-info').textContent = [infoText(titel), note, gesehen].filter(Boolean).join(', ');
-  $('#detail-kommentar').textContent = titel.kommentar;
+  $('#detail-kommentar').textContent = grund ?? titel.kommentar;
+  $('#vorschlag-merken').hidden = !grund || Boolean(vorhanden);
   $('#detail-staffeln').replaceChildren(
     ...(titel.staffeln ?? []).map((s) => element('li', '', `Staffel ${s.nummer}`, element('b', '', String(s.note)))));
   $('#ansehen').hidden = false;
   $('#bearbeiten').hidden = !besitzer;
-  $('#bearbeiten').textContent = titel.note === null ? 'Bewerten' : 'Bearbeiten';
+  $('#bearbeiten').textContent = titel.note === null ? 'Schon gesehen, bewerten' : 'Bearbeiten';
   formular.hidden = true;
   formular.reset();
-  formular.querySelector('.fehler').textContent = '';
+  $('#detail-fehler').textContent = '';
   formular.elements.note.value = titel.note ?? '';
   formular.elements.gesehen.max = heute();
   formular.elements.gesehen.value = titel.gesehen ?? heute();
   formular.elements.kommentar.value = titel.kommentar;
   $('#merken').hidden = Boolean(vorhanden);
   $('#loeschen').hidden = !vorhanden;
-  if (vorhanden) zeigeTrailer(titel);
+  if (vorhanden || grund) zeigeTrailer(titel);
   else bearbeite(titel);
   $('#detail').showModal();
 }
@@ -237,8 +289,8 @@ async function mitTrailer(titel) {
 
 async function sichere(baueAenderung, nachricht) {
   const typ = typVon(zustand.offen);
-  const fehlerfeld = formular.querySelector('.fehler');
-  const knoepfe = [...formular.querySelectorAll('button')];
+  const fehlerfeld = $('#detail-fehler');
+  const knoepfe = [...document.querySelectorAll('#detail .knoepfe button')];
   fehlerfeld.textContent = '';
   knoepfe.forEach((k) => { k.disabled = true; });
   try {
@@ -268,10 +320,12 @@ formular.addEventListener('submit', (ereignis) => {
     `chore: ${titel.name} mit ${note} bewerten`,
   );
 });
-$('#merken').addEventListener('click', () => {
+const merkeOffenen = () => {
   const titel = zustand.offen;
   sichere(async () => merke(await mitTrailer(titel)), `chore: ${titel.name} merken`);
-});
+};
+$('#merken').addEventListener('click', merkeOffenen);
+$('#vorschlag-merken').addEventListener('click', merkeOffenen);
 $('#bearbeiten').addEventListener('click', () => {
   bearbeite(zustand.offen);
   (formular.querySelector('[name=note]:checked') ?? formular.elements.note[0]).focus();
@@ -358,6 +412,7 @@ schluesselFormular.addEventListener('submit', async (ereignis) => {
 $('#abmelden').addEventListener('click', () => {
   Object.values(SPEICHER).forEach((name) => localStorage.removeItem(name));
   $('#einrichten').close();
+  setze({ ansicht: 'gesehen' });
   lade();
 });
 

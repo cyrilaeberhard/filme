@@ -53,11 +53,11 @@ button:disabled { opacity: .5; cursor: progress; }
 .typen button { padding: 0; border: 0; background: none; color: #8d7380; font: 700 clamp(2.25rem, 8vw, 4.5rem)/1.1 var(--schmal); }
 .typen [aria-pressed="true"] { color: var(--text); }
 .leiste { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: 1.5rem; }
-.ansichten { display: flex; }
-.ansichten button { border-radius: 0; color: var(--leise); }
-.ansichten button:first-child { border-radius: .4rem 0 0 .4rem; border-right: 0; }
-.ansichten button:last-child { border-radius: 0 .4rem .4rem 0; }
-.ansichten [aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--grund); }
+.ansichten { display: flex; overflow: hidden; border: 1px solid var(--linie); border-radius: .4rem; }
+.ansichten button { border: 0; border-radius: 0; color: var(--leise); white-space: nowrap; }
+.ansichten button + button { border-left: 1px solid var(--linie); }
+.ansichten button:focus-visible { outline-offset: -3px; }
+.ansichten [aria-pressed="true"] { background: var(--text); color: var(--grund); }
 #filter { flex: 1 1 10rem; min-width: 0; }
 
 main { flex: 1; }
@@ -103,6 +103,8 @@ dialog::backdrop { background: rgb(8 4 7 / .8); }
 #ansehen { display: grid; gap: 1rem; justify-items: start; }
 #trailer { width: 100%; }
 #trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .4rem; background: #000; }
+.player.laeuft { cursor: pointer; }
+.player.laeuft iframe { pointer-events: none; }
 #trailer p { color: var(--leise); font-size: .9rem; margin-top: .4rem; }
 #detail-staffeln { display: flex; flex-wrap: wrap; gap: .4rem; }
 #detail-staffeln li { padding: .3rem .7rem; background: var(--flaeche); border-radius: .4rem; color: var(--leise); font-size: .9rem; }
@@ -114,6 +116,7 @@ summary { cursor: pointer; padding: .6rem 0; }
 #staffelliste select { width: 100%; color: var(--text); font-size: 1rem; }
 form, label { display: grid; gap: .4rem; }
 form { gap: 1.1rem; margin-top: 1rem; }
+#detail-fehler { margin-top: 1rem; }
 label input, label textarea { width: 100%; color: var(--text); font-size: 1rem; }
 fieldset { border: 0; padding: 0; min-width: 0; }
 legend { padding: 0; }
@@ -135,6 +138,7 @@ legend { padding: 0; }
 
 @media (max-width: 30rem) {
   #noten { grid-template-columns: repeat(5, 1fr); }
-  .ansichten, .ansichten button { flex: 1 1 100%; }
+  .ansichten { flex: 1 1 100%; }
+  .ansichten button { flex: 1 1 auto; padding-inline: .5rem; }
   .kopf .haupt { padding-inline: .7rem; line-height: 1.15; }
 }

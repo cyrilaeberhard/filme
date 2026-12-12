@@ -62,4 +62,14 @@ export async function holeStaffelnummern(schluessel, id) {
   return seasons.filter((s) => s.season_number > 0 && s.episode_count > 0).map((s) => s.season_number);
 }
 
+export async function holeEmpfehlungen(schluessel, id, heute) {
+  const [art] = id.split('-');
+  const { results } = await anfrage(schluessel, `/${id.replace('-', '/')}/recommendations`, { language: 'de-DE' });
+  return results.map((t) => ({
+    titel: zuTitel({ ...t, media_type: art }, heute),
+    schnitt: t.vote_average,
+    stimmen: t.vote_count,
+  }));
+}
+
 export const posterUrl = (pfad, breite = 342) => `https://image.tmdb.org/t/p/w${breite}${pfad}`;

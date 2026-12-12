@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js';
 import { speichere } from './js/github.js';
 import { waehleTrailer } from './js/tmdb.js';
+import { berechneVorschlaege, waehleQuellen } from './js/vorschlaege.js';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -71,6 +72,25 @@ test('Trailer: offiziell, englisch, ältester; Ergänzen überschreibt nichts', 
   assert.deepEqual(neu.map((t) => t.trailer), ['abcdefghijk', 'vorhanden__']);
   // Ein veralteter Stand im Formular löscht den inzwischen ergänzten Trailer nicht.
   assert.equal(bewerte(titel('movie-1'), note(7))(neu)[0].trailer, 'abcdefghijk');
+});
+
+test('Vorschläge folgen den Noten und lassen Bekanntes weg', () => {
+  const top = titel('movie-1', note(10));
+  const flop = titel('movie-2', note(2));
+  const gemerkt = titel('movie-3');
+  const liste = [top, flop, gemerkt, titel('movie-4', note(5)), titel('tv-9', note(10))];
+  assert.deepEqual(waehleQuellen(liste, 'film').map((t) => t.id), ['movie-1', 'movie-2', 'movie-3']);
+
+  const treffer = (id, stimmen = 500) => ({ titel: titel(id), schnitt: 8, stimmen });
+  const ergebnis = berechneVorschlaege(liste, [
+    { quelle: top, treffer: [treffer('movie-3'), treffer('movie-10'), treffer('movie-11'), treffer('movie-12', 3)] },
+    { quelle: gemerkt, treffer: [treffer('movie-13'), treffer('movie-11')] },
+    { quelle: flop, treffer: [treffer('movie-13'), treffer('movie-14')] },
+  ]);
+  // 11 hat zwei Fürsprecher, 13 gleicht der Flop aus, 12 hat zu wenig Stimmen, 3 ist schon gemerkt.
+  assert.deepEqual(ergebnis.map((v) => v.titel.id), ['movie-11', 'movie-10']);
+  assert.equal(ergebnis[0].grund, 'Weil dir «movie-1» gefällt');
+  assert.deepEqual(berechneVorschlaege([], []), []);
 });
 
 test('gleichzeitiges Speichern verliert nichts, Umlaute bleiben heil', async (t) => {
