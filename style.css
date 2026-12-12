@@ -62,7 +62,7 @@ button:disabled { opacity: .5; cursor: progress; }
 
 main { flex: 1; }
 #meldung { padding: 3rem 0; color: var(--leise); max-width: 40rem; }
-#meldung:empty, #detail-kommentar:empty, #detail-staffeln:empty, #staffelmeldung:empty, .fehler:empty { display: none; }
+#meldung:empty, #detail-kommentar:empty, #detail-infos:empty, #detail-beschreibung:empty, #detail-staffeln:empty, #staffelmeldung:empty, .fehler:empty { display: none; }
 
 #raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 44%), 1fr)); gap: 1.5rem 1rem; }
 .karte { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
@@ -100,6 +100,9 @@ dialog::backdrop { background: rgb(8 4 7 / .8); }
 .dialogkopf .still { margin: -.4rem -.6rem 0 0; }
 #detail { width: min(46rem, calc(100vw - 1.5rem)); }
 #detail-kommentar { white-space: pre-line; }
+#detail-infos { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+#detail-infos dt { color: var(--leise); }
+#detail-infos dd { margin: 0; overflow-wrap: anywhere; }
 #ansehen { display: grid; gap: 1rem; justify-items: start; }
 #trailer { width: 100%; }
 #trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .4rem; background: #000; }

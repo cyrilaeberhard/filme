@@ -1,0 +1,39 @@
+// Macht aus der TMDB-Antwort die Angaben, die unter dem Trailer stehen.
+
+const STATUS = { Ended: 'abgeschlossen', Canceled: 'abgesetzt', 'Returning Series': 'läuft noch' };
+
+export function alsDauer(minuten) {
+  if (!minuten) return '';
+  const stunden = Math.floor(minuten / 60);
+  const rest = minuten % 60;
+  return [stunden && `${stunden} Std.`, rest && `${rest} Min.`].filter(Boolean).join(' ');
+}
+
+const namen = (personen = [], anzahl = 4) => personen.slice(0, anzahl).map((p) => p.name).join(', ');
+const anzahl = (n, einzahl, mehrzahl) => (n ? `${n} ${n === 1 ? einzahl : mehrzahl}` : '');
+
+const filmAngaben = (d) => [
+  ['Länge', alsDauer(d.runtime)],
+  ['Regie', namen(d.credits?.crew?.filter((p) => p.job === 'Director'))],
+];
+
+const serienAngaben = (d) => [
+  ['Umfang', [
+    anzahl(d.number_of_seasons, 'Staffel', 'Staffeln'),
+    anzahl(d.number_of_episodes, 'Folge', 'Folgen'),
+    STATUS[d.status],
+  ].filter(Boolean).join(', ')],
+  ['Folgenlänge', alsDauer(d.episode_run_time?.[0] ?? d.last_episode_to_air?.runtime)],
+  ['Idee', namen(d.created_by)],
+];
+
+// Leere Angaben fallen weg, TMDB kennt nicht zu jedem Titel alles.
+export const bereiteInfosAuf = (daten, serie) => ({
+  angaben: [
+    ...(serie ? serienAngaben(daten) : filmAngaben(daten)),
+    ['Genre', namen(daten.genres)],
+    ['Besetzung', namen(daten.credits?.cast)],
+    ['TMDB-Wertung', daten.vote_count ? `${daten.vote_average.toFixed(1)} von 10` : ''],
+  ].filter(([, wert]) => wert),
+  beschreibung: daten.overview ?? '',
+});

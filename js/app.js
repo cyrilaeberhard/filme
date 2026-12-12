@@ -1,6 +1,7 @@
 import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js';
 import { ladeAlsBesitzer, ladeAlsBesucher, speichere } from './github.js';
-import { holeEmpfehlungen, holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js';
+import { bereiteInfosAuf } from './infos.js';
+import { holeEmpfehlungen, holeInfos, holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js';
 import { erstellePlayer } from './trailer.js';
 import { berechneVorschlaege, waehleQuellen } from './vorschlaege.js';
 
@@ -141,23 +142,26 @@ async function ladeFehlendeTrailer() {
 
 // --- Vorschläge ---
 
-// Empfehlungen ändern sich kaum, darum fragt jeder Besuch der Seite sie nur einmal pro Titel ab.
-const empfehlungen = new Map();
-
-function empfehlungenZu(quelle) {
-  if (!empfehlungen.has(quelle.id)) {
-    const abfrage = holeEmpfehlungen(liesSchluessel().tmdb, quelle.id, heute());
-    empfehlungen.set(quelle.id, abfrage);
-    abfrage.catch(() => empfehlungen.delete(quelle.id));
-  }
-  return empfehlungen.get(quelle.id);
+// Diese Daten ändern sich kaum, darum fragt jeder Besuch der Seite sie nur einmal pro Titel ab.
+function einmalProTitel(hole) {
+  const abfragen = new Map();
+  return (id) => {
+    if (!abfragen.has(id)) {
+      const abfrage = hole(id);
+      abfragen.set(id, abfrage);
+      abfrage.catch(() => abfragen.delete(id));
+    }
+    return abfragen.get(id);
+  };
 }
+const empfehlungenZu = einmalProTitel((id) => holeEmpfehlungen(liesSchluessel().tmdb, id, heute()));
+const infosZu = einmalProTitel((id) => holeInfos(liesSchluessel().tmdb, id));
 
 async function aktualisiereVorschlaege() {
   const { ansicht, typ, liste, geladen } = zustand;
   if (ansicht !== 'vorschlaege' || !geladen) return;
   const ergebnisse = await Promise.allSettled(
-    waehleQuellen(liste, typ).map(async (quelle) => ({ quelle, treffer: await empfehlungenZu(quelle) })));
+    waehleQuellen(liste, typ).map(async (quelle) => ({ quelle, treffer: await empfehlungenZu(quelle.id) })));
   if (zustand.liste !== liste || zustand.typ !== typ) return;
   const gefunden = ergebnisse.filter((e) => e.status === 'fulfilled').map((e) => e.value);
   const alleGescheitert = ergebnisse.length > 0 && gefunden.length === 0;
@@ -197,6 +201,24 @@ async function zeigeTrailer(titel) {
   const ergaenzt = await mitTrailer(titel);
   const nochOffen = zustand.offen === titel && $('#detail').open && !$('#ansehen').hidden;
   if (nochOffen) zeichneTrailer(ergaenzt);
+}
+
+// Besucher haben keinen TMDB-Key und sehen darum keine Infos.
+async function zeigeInfos(titel) {
+  const zeichneInfos = (angaben, beschreibung) => {
+    $('#detail-infos').replaceChildren(
+      ...angaben.flatMap(([name, wert]) => [element('dt', '', name), element('dd', '', wert)]));
+    $('#detail-beschreibung').textContent = beschreibung;
+  };
+  zeichneInfos([], '');
+  if (!liesSchluessel().tmdb) return;
+  let infos;
+  try {
+    infos = bereiteInfosAuf(await infosZu(titel.id), istSerie(titel));
+  } catch {
+    infos = { angaben: [], beschreibung: 'Die Infos lassen sich nicht laden.' };
+  }
+  if (zustand.offen === titel) zeichneInfos(infos.angaben, infos.beschreibung);
 }
 
 function staffelFeld(nummer, note) {
@@ -257,7 +279,7 @@ function oeffneDetail(gewaehlt, grund) {
   zustand = { ...zustand, offen: titel };
   $('#detail-name').textContent = titel.name;
   $('#detail-info').textContent = [infoText(titel), note, gesehen].filter(Boolean).join(', ');
-  $('#detail-kommentar').textContent = grund ?? titel.kommentar;
+  $('#detail-kommentar').textContent = grund ?? (titel.kommentar && `Kommentar: ${titel.kommentar}`);
   $('#vorschlag-merken').hidden = !grund || Boolean(vorhanden);
   $('#detail-staffeln').replaceChildren(
     ...(titel.staffeln ?? []).map((s) => element('li', '', `Staffel ${s.nummer}`, element('b', '', String(s.note)))));
@@ -273,8 +295,12 @@ function oeffneDetail(gewaehlt, grund) {
   formular.elements.kommentar.value = titel.kommentar;
   $('#merken').hidden = Boolean(vorhanden);
   $('#loeschen').hidden = !vorhanden;
-  if (vorhanden || grund) zeigeTrailer(titel);
-  else bearbeite(titel);
+  if (vorhanden || grund) {
+    zeigeTrailer(titel);
+    zeigeInfos(titel);
+  } else {
+    bearbeite(titel);
+  }
   $('#detail').showModal();
 }
 

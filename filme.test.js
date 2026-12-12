@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js';
+import { alsDauer, bereiteInfosAuf } from './js/infos.js';
 import { speichere } from './js/github.js';
 import { waehleTrailer } from './js/tmdb.js';
 import { berechneVorschlaege, waehleQuellen } from './js/vorschlaege.js';
@@ -91,6 +92,21 @@ test('Vorschläge folgen den Noten und lassen Bekanntes weg', () => {
   assert.deepEqual(ergebnis.map((v) => v.titel.id), ['movie-11', 'movie-10']);
   assert.equal(ergebnis[0].grund, 'Weil dir «movie-1» gefällt');
   assert.deepEqual(berechneVorschlaege([], []), []);
+});
+
+test('Infos: Film und Serie, fehlende Angaben fallen weg', () => {
+  assert.deepEqual([155, 120, 45, 0, null].map(alsDauer), ['2 Std. 35 Min.', '2 Std.', '45 Min.', '', '']);
+  const film = bereiteInfosAuf({
+    runtime: 113, genres: [{ name: 'Action' }, { name: 'Krimi' }], overview: 'Text', vote_average: 7.45, vote_count: 9,
+    credits: { crew: [{ name: 'A', job: 'Writer' }, { name: 'Edgar Wright', job: 'Director' }], cast: [{ name: 'Ansel Elgort' }] },
+  }, false);
+  assert.deepEqual(film.angaben.map(([name]) => name), ['Länge', 'Regie', 'Genre', 'Besetzung', 'TMDB-Wertung']);
+  assert.equal(film.angaben[1][1], 'Edgar Wright');
+  const serie = bereiteInfosAuf({
+    number_of_seasons: 1, number_of_episodes: 8, status: 'Ended', episode_run_time: [], last_episode_to_air: { runtime: 50 },
+  }, true);
+  assert.deepEqual(serie.angaben, [['Umfang', '1 Staffel, 8 Folgen, abgeschlossen'], ['Folgenlänge', '50 Min.']]);
+  assert.deepEqual(bereiteInfosAuf({}, false), { angaben: [], beschreibung: '' });
 });
 
 test('gleichzeitiges Speichern verliert nichts, Umlaute bleiben heil', async (t) => {
