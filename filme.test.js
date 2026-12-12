@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212002446';
-import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212002446';
-import { speichere } from './js/github.js?v=20261212002446';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212002446';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212002446';
-import { waehleTrailer } from './js/tmdb.js?v=20261212002446';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212002446';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212002446';
+import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212003024';
+import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212003024';
+import { speichere } from './js/github.js?v=20261212003024';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212003024';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212003024';
+import { waehleTrailer } from './js/tmdb.js?v=20261212003024';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212003024';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212003024';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,

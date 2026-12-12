@@ -1,15 +1,15 @@
-import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212002446';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212002446';
-import { bild } from './bild.js?v=20261212002446';
-import { element } from './element.js?v=20261212002446';
-import { beendeReihen, zeichneReihen } from './reihentab.js?v=20261212002446';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212002446';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261212002446';
-import { bereiteInfosAuf } from './infos.js?v=20261212002446';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261212002446';
-import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212002446';
-import { erstellePlayer } from './trailer.js?v=20261212002446';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212002446';
+import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212003024';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212003024';
+import { bild } from './bild.js?v=20261212003024';
+import { element } from './element.js?v=20261212003024';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261212003024';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212003024';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261212003024';
+import { bereiteInfosAuf } from './infos.js?v=20261212003024';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261212003024';
+import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212003024';
+import { erstellePlayer } from './trailer.js?v=20261212003024';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212003024';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -21,7 +21,7 @@ const liesSchluessel = () => ({
 const heute = () => new Date().toLocaleDateString('sv-SE');
 const alsDatum = (iso) => iso.split('-').map(Number).reverse().join('.');
 
-let zustand = { liste: [], schauspieler: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', offen: null, geladen: false, vorschlaege: null };
+let zustand = { liste: [], schauspieler: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', offen: null, geladen: false, vorschlaege: null, alleVorschlaege: false };
 const setze = (aenderung) => {
   zustand = { ...zustand, ...aenderung };
   zeichne();
@@ -51,12 +51,6 @@ function karte(titel, grund) {
 
 function leerText() {
   const art = zustand.typ === 'film' ? 'Filme' : 'Serien';
-  if (zustand.ansicht === 'vorschlaege') {
-    const { vorschlaege, typ } = zustand;
-    if (vorschlaege?.typ !== typ) return 'Vorschläge werden gesucht …';
-    if (vorschlaege.fehler) return vorschlaege.fehler;
-    if (!vorschlaege.eintraege.length) return `Noch keine Vorschläge. Bewerte ein paar ${art} mit 6 oder mehr, oder markiere Schauspieler.`;
-  }
   if (zustand.filter.trim()) return `Keine ${art} passen zu deiner Suche.`;
   return zustand.ansicht === 'gesehen' ? `Noch keine ${art} bewertet.` : `Keine ${art} auf der Merkliste.`;
 }
@@ -99,42 +93,45 @@ async function schalteSchauspieler(person) {
   }
 }
 
-function sichtbareKarten(sortierung) {
-  const { liste, typ, ansicht, filter, vorschlaege } = zustand;
-  if (ansicht !== 'vorschlaege') return waehleAus(liste, { typ, ansicht, sortierung, filter }).map((t) => karte(t));
-  if (vorschlaege?.typ !== typ) return [];
-  const gesucht = filter.trim().toLocaleLowerCase('de');
-  // Eben Gemerktes verschwindet sofort, auch wenn die neue Berechnung noch läuft.
-  return vorschlaege.eintraege
-    .filter(({ titel }) => !liste.some((t) => t.id === titel.id))
-    .filter(({ titel }) => titel.name.toLocaleLowerCase('de').includes(gesucht))
-    .map(({ titel, grund }) => karte(titel, grund));
-}
-
-function zeichneReihenTab() {
-  zeichneReihen({
+function zeichneEntdeckenTab() {
+  const { tmdb } = liesSchluessel();
+  const { liste, typ, filter, vorschlaege, alleVorschlaege } = zustand;
+  zeichneEntdecken({
     raster: $('#raster'),
     melde: (text) => { $('#meldung').textContent = text; },
-    daten: { infosZu, reiheZu, sucheReihen: (begriff) => sucheReihen(liesSchluessel().tmdb, begriff) },
-    liste: zustand.liste,
-    filter: zustand.filter,
+    daten: {
+      infosZu,
+      reiheZu,
+      sucheReihen: (begriff) => sucheReihen(tmdb, begriff),
+      sucheTitel: (begriff) => sucheTitel(tmdb, begriff, heute()),
+    },
+    liste,
+    typ,
+    filter,
+    vorschlaege,
+    alleVorschlaege,
     heute: heute(),
-    oeffne: oeffneReihe,
+    zeigeAlle: () => setze({ alleVorschlaege: true }),
+    titelKarte: karte,
+    oeffneReihe,
   });
 }
 
 function zeichne() {
-  const { liste, typ, ansicht, sortierung, geladen } = zustand;
+  const { liste, typ, ansicht, sortierung, filter, geladen } = zustand;
+  const entdecken = ansicht === 'entdecken';
   const vomTyp = liste.filter((t) => typVon(t) === typ);
   const merkliste = ansicht === 'merkliste';
   // Auf der Merkliste gibt es keine Noten, dort gilt stattdessen das Datum.
   const wirksam = merkliste && sortierung === 'note' ? 'datum' : sortierung;
 
-  $('#neu').hidden = !liesSchluessel().github;
-  $('[data-ansicht=vorschlaege]').hidden = !liesSchluessel().github;
-  $('[data-ansicht=reihen]').hidden = !liesSchluessel().github || typ !== 'film';
-  $('#sortierung').hidden = ansicht === 'vorschlaege' || ansicht === 'reihen';
-  $('#filter').placeholder = ansicht === 'reihen' ? 'Alle Filmreihen durchsuchen' : 'Sammlung durchsuchen';
+  const suchtext = entdecken ? 'Film, Serie oder Reihe suchen' : 'Sammlung durchsuchen';
+
+  $('[data-ansicht=entdecken]').hidden = !liesSchluessel().github;
+  $('#sortierung').hidden = entdecken;
+  $('#filter').placeholder = suchtext;
+  $('#filter').setAttribute('aria-label', suchtext);
+  if ($('#filter').value !== filter) $('#filter').value = filter;
   $('#sortierung').value = wirksam;
   $('#sortierung option[value="note"]').disabled = merkliste;
   for (const knopf of document.querySelectorAll('[data-typ]')) {
@@ -146,10 +143,10 @@ function zeichne() {
     const gesehen = knopf.dataset.ansicht === 'gesehen';
     if (anzahl) anzahl.textContent = geladen ? vomTyp.filter((t) => (t.note !== null) === gesehen).length : '';
   }
-  $('#lieblinge').replaceChildren(...(ansicht === 'vorschlaege' ? zustand.schauspieler.map(personKnopf) : []));
-  beendeReihen();
-  if (ansicht === 'reihen' && geladen) return zeichneReihenTab();
-  const karten = sichtbareKarten(wirksam);
+  $('#lieblinge').replaceChildren(...(entdecken && !filter.trim() ? zustand.schauspieler.map(personKnopf) : []));
+  beendeEntdecken();
+  if (entdecken && geladen) return zeichneEntdeckenTab();
+  const karten = entdecken ? [] : waehleAus(liste, { typ, ansicht, sortierung: wirksam, filter }).map((t) => karte(t));
   $('#raster').replaceChildren(...karten);
   if (geladen) $('#meldung').textContent = karten.length ? '' : leerText();
 }
@@ -207,7 +204,7 @@ const infosZu = einmalProId((id) => holeInfos(liesSchluessel().tmdb, id));
 
 async function aktualisiereVorschlaege() {
   const { ansicht, typ, liste, schauspieler, geladen } = zustand;
-  if (ansicht !== 'vorschlaege' || !geladen) return;
+  if (ansicht !== 'entdecken' || !geladen) return;
   const ergebnisse = await Promise.allSettled([
     ...waehleQuellen(liste, typ).map(async (titel) => quelleAusTitel(titel, await empfehlungenZu(titel.id))),
     ...schauspieler.map(async (person) => quelleAusPerson(person, await rollenVon[typ](person.id))),
@@ -302,7 +299,7 @@ async function oeffneReihe(eintrag) {
   $('#ansehen').hidden = false;
   formular.hidden = true;
   $('#bearbeiten').hidden = true;
-  $('#vorschlag-merken').hidden = true;
+  $('#merken').hidden = true;
   $('#detail').showModal();
   try {
     const reihe = await eintrag.lade();
@@ -373,7 +370,7 @@ function bearbeite(titel) {
   bereiteStaffelnVor(titel);
 }
 
-// Mit Grund ist es ein Vorschlag: zuerst der Trailer, dann merken oder bewerten.
+// grund: Warum ein Titel ausserhalb der Sammlung hier auftaucht, z. B. als Vorschlag.
 function oeffneDetail(gewaehlt, grund) {
   const vorhanden = zustand.liste.find((t) => t.id === gewaehlt.id);
   const titel = vorhanden ?? gewaehlt;
@@ -385,7 +382,7 @@ function oeffneDetail(gewaehlt, grund) {
   $('#detail-name').textContent = titel.name;
   $('#detail-info').textContent = [infoText(titel), note, gesehen].filter(Boolean).join(', ');
   $('#detail-kommentar').textContent = (!vorhanden && grund) || (titel.kommentar && `Kommentar: ${titel.kommentar}`);
-  $('#vorschlag-merken').hidden = !grund || Boolean(vorhanden);
+  $('#merken').hidden = Boolean(vorhanden);
   $('#detail-staffeln').replaceChildren(
     ...(titel.staffeln ?? []).map((s) => element('li', '', `Staffel ${s.nummer}`, element('b', '', String(s.note)))));
   $('#ansehen').hidden = false;
@@ -398,14 +395,9 @@ function oeffneDetail(gewaehlt, grund) {
   formular.elements.gesehen.max = heute();
   formular.elements.gesehen.value = titel.gesehen ?? heute();
   formular.elements.kommentar.value = titel.kommentar;
-  $('#merken').hidden = Boolean(vorhanden);
   $('#loeschen').hidden = !vorhanden;
-  if (vorhanden || grund) {
-    zeigeTrailer(titel);
-    zeigeInfos(titel);
-  } else {
-    bearbeite(titel);
-  }
+  zeigeTrailer(titel);
+  zeigeInfos(titel);
   if (!$('#detail').open) $('#detail').showModal();
   $('#detail').scrollTop = 0;
 }
@@ -420,7 +412,6 @@ async function mitTrailer(titel) {
 }
 
 async function sichere(baueAenderung, nachricht) {
-  const typ = typVon(zustand.offen);
   const fehlerfeld = $('#detail-fehler');
   const knoepfe = [...document.querySelectorAll('#detail .knoepfe button')];
   fehlerfeld.textContent = '';
@@ -428,8 +419,7 @@ async function sichere(baueAenderung, nachricht) {
   try {
     const liste = await speichere(liesSchluessel().github, await baueAenderung(), nachricht);
     $('#detail').close();
-    $('#suche').close();
-    setze({ liste, typ, geladen: true });
+    setze({ liste, geladen: true });
   } catch (fehler) {
     fehlerfeld.textContent = `Nicht gespeichert. ${fehler.message}`;
   } finally {
@@ -452,12 +442,10 @@ formular.addEventListener('submit', (ereignis) => {
     `chore: ${titel.name} mit ${note} bewerten`,
   );
 });
-const merkeOffenen = () => {
+$('#merken').addEventListener('click', () => {
   const titel = zustand.offen;
   sichere(async () => merke(await mitTrailer(titel)), `chore: ${titel.name} merken`);
-};
-$('#merken').addEventListener('click', merkeOffenen);
-$('#vorschlag-merken').addEventListener('click', merkeOffenen);
+});
 $('#bearbeiten').addEventListener('click', () => {
   bearbeite(zustand.offen);
   (formular.querySelector('[name=note]:checked') ?? formular.elements.note[0]).focus();
@@ -470,48 +458,6 @@ $('#detail').addEventListener('close', () => {
 $('#loeschen').addEventListener('click', () => {
   const { id, name } = zustand.offen;
   if (confirm(`«${name}» aus der Sammlung löschen?`)) sichere(async () => entferne(id), `chore: ${name} löschen`);
-});
-
-// --- Suche bei TMDB ---
-
-let laufendeSuche = new AbortController();
-
-function trefferKnopf(titel) {
-  const vorhanden = zustand.liste.find((t) => t.id === titel.id);
-  const stand = vorhanden && (vorhanden.note === null ? 'auf der Merkliste' : `Note ${vorhanden.note}`);
-  const text = element('span', '', element('span', 'name', titel.name), element('span', 'info', [infoText(titel), stand].filter(Boolean).join(', ')));
-  const knopf = element('button', '', bild(titel, 92), text);
-  knopf.type = 'button';
-  knopf.addEventListener('click', () => oeffneDetail(titel));
-  return element('li', '', knopf);
-}
-
-async function suche() {
-  laufendeSuche.abort();
-  laufendeSuche = new AbortController();
-  const { signal } = laufendeSuche;
-  const begriff = $('#suchbegriff').value.trim();
-  const zeige = (text, treffer = []) => {
-    $('#suchmeldung').textContent = text;
-    $('#treffer').replaceChildren(...treffer.map(trefferKnopf));
-  };
-  if (begriff.length < 2) return zeige('');
-  try {
-    await new Promise((fertig) => setTimeout(fertig, 300));
-    if (signal.aborted) return;
-    const treffer = await sucheTitel(liesSchluessel().tmdb, begriff, heute(), signal);
-    zeige(treffer.length ? '' : 'Nichts gefunden.', treffer);
-  } catch (fehler) {
-    if (signal.aborted) return;
-    zeige(fehler instanceof TypeError ? 'TMDB ist nicht erreichbar. Bist du online?' : fehler.message);
-  }
-}
-
-$('#suchbegriff').addEventListener('input', suche);
-$('#neu').addEventListener('click', () => {
-  $('#suchbegriff').value = '';
-  suche();
-  $('#suche').showModal();
 });
 
 // --- Einrichten ---
@@ -544,7 +490,7 @@ schluesselFormular.addEventListener('submit', async (ereignis) => {
 $('#abmelden').addEventListener('click', () => {
   Object.values(SPEICHER).forEach((name) => localStorage.removeItem(name));
   $('#einrichten').close();
-  setze({ ansicht: 'gesehen' });
+  setze({ ansicht: 'gesehen', filter: '' });
   lade();
 });
 
@@ -558,12 +504,14 @@ $('#noten').append(...Array.from({ length: 10 }, (_, i) => {
 $('#filter').addEventListener('input', (e) => setze({ filter: e.target.value }));
 $('#sortierung').addEventListener('change', (e) => setze({ sortierung: e.target.value }));
 document.querySelectorAll('[data-typ]').forEach((k) =>
-  k.addEventListener('click', () => setze({
-    typ: k.dataset.typ,
-    ansicht: k.dataset.typ === 'serie' && zustand.ansicht === 'reihen' ? 'gesehen' : zustand.ansicht,
-  })));
+  k.addEventListener('click', () => setze({ typ: k.dataset.typ, alleVorschlaege: false })));
 document.querySelectorAll('[data-ansicht]').forEach((k) =>
-  k.addEventListener('click', () => setze({ ansicht: k.dataset.ansicht })));
+  k.addEventListener('click', () => {
+    const { ansicht } = k.dataset;
+    // Im Tab «Entdecken» sucht das Feld bei TMDB, sonst in der Sammlung. Der Text gilt nicht für beides.
+    const gleicheSuche = (ansicht === 'entdecken') === (zustand.ansicht === 'entdecken');
+    setze({ ansicht, filter: gleicheSuche ? zustand.filter : '', alleVorschlaege: false });
+  }));
 document.querySelectorAll('[data-schliessen]').forEach((k) =>
   k.addEventListener('click', () => k.closest('dialog').close()));
 

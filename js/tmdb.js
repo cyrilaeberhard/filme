@@ -3,11 +3,10 @@ const BASIS = 'https://api.themoviedb.org/3';
 // TMDB gibt zwei Arten von Schlüsseln aus: kurzer API-Key oder langer Lese-Token (JWT).
 const istLeseToken = (schluessel) => schluessel.startsWith('eyJ');
 
-async function anfrage(schluessel, pfad, werte, signal) {
+async function anfrage(schluessel, pfad, werte) {
   const parameter = new URLSearchParams(werte);
   if (!istLeseToken(schluessel)) parameter.set('api_key', schluessel);
   const antwort = await fetch(`${BASIS}${pfad}?${parameter}`, {
-    signal,
     headers: istLeseToken(schluessel) ? { Authorization: `Bearer ${schluessel}` } : {},
   });
   if (antwort.status === 401) throw new Error('TMDB lehnt den Key ab. Prüfe ihn unter «Einrichten».');
@@ -26,9 +25,9 @@ const zuTitel = (treffer, heute) => ({
   hinzugefuegt: heute,
 });
 
-export async function sucheTitel(schluessel, begriff, heute, signal) {
+export async function sucheTitel(schluessel, begriff, heute) {
   const { results } = await anfrage(
-    schluessel, '/search/multi', { query: begriff, language: 'de-DE', include_adult: 'false' }, signal,
+    schluessel, '/search/multi', { query: begriff, language: 'de-DE', include_adult: 'false' },
   );
   return results
     .filter((t) => t.media_type === 'movie' || t.media_type === 'tv')

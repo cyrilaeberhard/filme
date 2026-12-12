@@ -9,8 +9,8 @@
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
   <title>Filme</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261212002446">
-  <script type="module" src="js/app.js?v=20261212002446"></script>
+  <link rel="stylesheet" href="style.css?v=20261212003024">
+  <script type="module" src="js/app.js?v=20261212003024"></script>
 </head>
 <body>
   <header>
@@ -20,14 +20,12 @@
         <button type="button" data-typ="film" aria-pressed="true">Filme</button>
         <button type="button" data-typ="serie" aria-pressed="false">Serien</button>
       </div>
-      <button type="button" id="neu" class="haupt" hidden>Titel hinzufügen</button>
     </div>
     <div class="leiste">
       <div class="ansichten" role="group" aria-label="Ansicht">
         <button type="button" data-ansicht="gesehen" aria-pressed="true">Gesehen <span></span></button>
         <button type="button" data-ansicht="merkliste" aria-pressed="false">Merkliste <span></span></button>
-        <button type="button" data-ansicht="vorschlaege" aria-pressed="false" hidden>Vorschläge</button>
-        <button type="button" data-ansicht="reihen" aria-pressed="false" hidden>Reihen</button>
+        <button type="button" data-ansicht="entdecken" aria-pressed="false" hidden>Entdecken</button>
       </div>
       <input type="search" id="filter" placeholder="Sammlung durchsuchen" aria-label="Sammlung durchsuchen">
       <select id="sortierung" aria-label="Sortieren nach">
@@ -49,16 +47,6 @@
     <button type="button" id="einrichten-oeffnen" class="still">Einrichten</button>
   </footer>
 
-  <dialog id="suche" aria-labelledby="suche-titel">
-    <div class="dialogkopf">
-      <h2 id="suche-titel">Titel hinzufügen</h2>
-      <button type="button" class="still" data-schliessen>Schliessen</button>
-    </div>
-    <input type="search" id="suchbegriff" placeholder="Film oder Serie" aria-label="Film oder Serie suchen" autocomplete="off" autofocus>
-    <p id="suchmeldung" role="status"></p>
-    <ul id="treffer"></ul>
-  </dialog>
-
   <dialog id="detail" aria-labelledby="detail-name">
     <div class="dialogkopf">
       <div>
@@ -75,7 +63,7 @@
       <ul id="detail-staffeln" aria-label="Staffelnoten"></ul>
       <p id="detail-kommentar"></p>
       <div class="knoepfe">
-        <button type="button" id="vorschlag-merken" class="haupt klein">Auf die Merkliste</button>
+        <button type="button" id="merken" class="haupt klein">Auf die Merkliste</button>
         <button type="button" id="bearbeiten" class="klein"></button>
       </div>
     </div>
@@ -93,7 +81,6 @@
       <label>Kommentar (öffentlich, freiwillig) <textarea name="kommentar" rows="3" maxlength="1000"></textarea></label>
       <div class="knoepfe">
         <button type="submit" class="haupt">Bewertung speichern</button>
-        <button type="button" id="merken">Auf die Merkliste</button>
         <button type="button" id="loeschen" class="still">Löschen</button>
       </div>
     </form>

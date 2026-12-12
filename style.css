@@ -154,17 +154,9 @@ legend { padding: 0; }
 .fehler { color: #ff9c8a; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; }
 
-#suchbegriff { width: 100%; }
-#suchmeldung { min-height: 1.5rem; margin: .6rem 0; color: var(--leise); }
-#treffer { display: grid; gap: .4rem; }
-#treffer button { display: grid; grid-template-columns: 3rem 1fr; align-items: center; gap: .9rem; width: 100%; padding: .4rem; text-align: left; }
-#treffer .bild { border-radius: .2rem; }
-#treffer .ohne { font-size: 0; padding: 0; }
-#treffer .name { margin: 0; }
 
 @media (max-width: 30rem) {
   #noten { grid-template-columns: repeat(5, 1fr); }
   .ansichten { flex: 1 1 100%; overflow-x: auto; }
   .ansichten button { flex: 1 1 auto; padding-inline: .4rem; font-size: .9rem; }
-  .kopf .haupt { padding-inline: .7rem; line-height: 1.15; }
 }
