@@ -1,5 +1,6 @@
 // Macht aus der TMDB-Antwort die Angaben, die unter dem Trailer stehen.
 
+const BESETZUNG_MAX = 8;
 const STATUS = { Ended: 'abgeschlossen', Canceled: 'abgesetzt', 'Returning Series': 'läuft noch' };
 
 export function alsDauer(minuten) {
@@ -32,8 +33,8 @@ export const bereiteInfosAuf = (daten, serie) => ({
   angaben: [
     ...(serie ? serienAngaben(daten) : filmAngaben(daten)),
     ['Genre', namen(daten.genres)],
-    ['Besetzung', namen(daten.credits?.cast)],
     ['TMDB-Wertung', daten.vote_count ? `${daten.vote_average.toFixed(1)} von 10` : ''],
   ].filter(([, wert]) => wert),
+  besetzung: (daten.credits?.cast ?? []).slice(0, BESETZUNG_MAX).map(({ id, name }) => ({ id, name })),
   beschreibung: daten.overview ?? '',
 });

@@ -65,14 +65,36 @@ export async function holeStaffelnummern(schluessel, id) {
 export const holeInfos = (schluessel, id) =>
   anfrage(schluessel, `/${id.replace('-', '/')}`, { language: 'de-DE', append_to_response: 'credits' });
 
+const zuTreffer = (t, art, heute) => ({
+  titel: zuTitel({ ...t, media_type: art }, heute),
+  schnitt: t.vote_average,
+  stimmen: t.vote_count,
+});
+
 export async function holeEmpfehlungen(schluessel, id, heute) {
   const [art] = id.split('-');
   const { results } = await anfrage(schluessel, `/${id.replace('-', '/')}/recommendations`, { language: 'de-DE' });
-  return results.map((t) => ({
-    titel: zuTitel({ ...t, media_type: art }, heute),
-    schnitt: t.vote_average,
-    stimmen: t.vote_count,
-  }));
+  return results.map((t) => zuTreffer(t, art, heute));
+}
+
+// Talkshows und Nachrichten: Dort tritt die Person nur als Gast auf.
+const GAST_GENRES = [10767, 10763];
+const ROLLEN_MAX = 10;
+const FOLGEN_MIN = 3;
+
+const istRichtigeRolle = (rolle, art) =>
+  art === 'movie'
+    ? rolle.order < ROLLEN_MAX
+    : rolle.episode_count >= FOLGEN_MIN && !rolle.genre_ids.some((g) => GAST_GENRES.includes(g));
+
+// Die bekanntesten Filme oder Serien, in denen die Person eine grössere Rolle spielt.
+export async function holeRollen(schluessel, person, typ, heute) {
+  const art = typ === 'serie' ? 'tv' : 'movie';
+  const { cast } = await anfrage(schluessel, `/person/${person}/${art}_credits`, { language: 'de-DE' });
+  return cast
+    .filter((rolle) => istRichtigeRolle(rolle, art))
+    .sort((a, b) => b.vote_count - a.vote_count)
+    .map((rolle) => zuTreffer(rolle, art, heute));
 }
 
 export const posterUrl = (pfad, breite = 342) => `https://image.tmdb.org/t/p/w${breite}${pfad}`;

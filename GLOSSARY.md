@@ -25,8 +25,12 @@ Die Titel, die noch nicht gesehen wurden, aber gesehen werden sollen. Titel auf 
 _Avoid_: Watchlist, Favoriten
 
 **Vorschlag**:
-Ein Titel ausserhalb der Sammlung, der zu den Bewertungen und zur Merkliste des Besitzers passt. Besucher sehen keine Vorschläge.
+Ein Titel ausserhalb der Sammlung, der zu den Bewertungen, zur Merkliste und zu den Lieblingsschauspielern des Besitzers passt. Besucher sehen keine Vorschläge.
 _Avoid_: Empfehlung, Tipp
+
+**Lieblingsschauspieler**:
+Eine Person aus der Besetzung eines Titels, die der Besitzer markiert hat, weil sie gefällt.
+_Avoid_: Favorit, Star
 
 **Besitzer**:
 Die einzige Person, die Bewertungen abgibt und die Merkliste pflegt.

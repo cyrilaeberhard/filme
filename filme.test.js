@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js';
-import { alsDauer, bereiteInfosAuf } from './js/infos.js';
-import { speichere } from './js/github.js';
-import { waehleTrailer } from './js/tmdb.js';
-import { berechneVorschlaege, waehleQuellen } from './js/vorschlaege.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212001324';
+import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212001324';
+import { speichere } from './js/github.js?v=20261212001324';
+import { waehleTrailer } from './js/tmdb.js?v=20261212001324';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212001324';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212001324';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -84,29 +86,55 @@ test('Vorschläge folgen den Noten und lassen Bekanntes weg', () => {
 
   const treffer = (id, stimmen = 500) => ({ titel: titel(id), schnitt: 8, stimmen });
   const ergebnis = berechneVorschlaege(liste, [
-    { quelle: top, treffer: [treffer('movie-3'), treffer('movie-10'), treffer('movie-11'), treffer('movie-12', 3)] },
-    { quelle: gemerkt, treffer: [treffer('movie-13'), treffer('movie-11')] },
-    { quelle: flop, treffer: [treffer('movie-13'), treffer('movie-14')] },
+    quelleAusTitel(top, [treffer('movie-3'), treffer('movie-10'), treffer('movie-11'), treffer('movie-12', 3)]),
+    quelleAusTitel(gemerkt, [treffer('movie-13'), treffer('movie-11')]),
+    quelleAusTitel(flop, [treffer('movie-13'), treffer('movie-14')]),
   ]);
   // 11 hat zwei Fürsprecher, 13 gleicht der Flop aus, 12 hat zu wenig Stimmen, 3 ist schon gemerkt.
   assert.deepEqual(ergebnis.map((v) => v.titel.id), ['movie-11', 'movie-10']);
   assert.equal(ergebnis[0].grund, 'Weil dir «movie-1» gefällt');
   assert.deepEqual(berechneVorschlaege([], []), []);
+  const mitPerson = berechneVorschlaege(liste, [
+    quelleAusTitel(top, [treffer('movie-10')]), quelleAusPerson({ name: 'Ansel Elgort' }, [treffer('movie-1'), treffer('movie-20')]),
+  ]);
+  assert.deepEqual(mitPerson.map((v) => [v.titel.id, v.grund]), [
+    ['movie-20', 'Mit Ansel Elgort'], ['movie-10', 'Weil dir «movie-1» gefällt'],
+  ]);
 });
 
 test('Infos: Film und Serie, fehlende Angaben fallen weg', () => {
   assert.deepEqual([155, 120, 45, 0, null].map(alsDauer), ['2 Std. 35 Min.', '2 Std.', '45 Min.', '', '']);
   const film = bereiteInfosAuf({
     runtime: 113, genres: [{ name: 'Action' }, { name: 'Krimi' }], overview: 'Text', vote_average: 7.45, vote_count: 9,
-    credits: { crew: [{ name: 'A', job: 'Writer' }, { name: 'Edgar Wright', job: 'Director' }], cast: [{ name: 'Ansel Elgort' }] },
+    credits: { crew: [{ name: 'A', job: 'Writer' }, { name: 'Edgar Wright', job: 'Director' }], cast: [{ id: 5, name: 'Ansel Elgort', order: 0 }] },
   }, false);
-  assert.deepEqual(film.angaben.map(([name]) => name), ['Länge', 'Regie', 'Genre', 'Besetzung', 'TMDB-Wertung']);
+  assert.deepEqual(film.angaben.map(([name]) => name), ['Länge', 'Regie', 'Genre', 'TMDB-Wertung']);
   assert.equal(film.angaben[1][1], 'Edgar Wright');
+  assert.deepEqual(film.besetzung, [{ id: 5, name: 'Ansel Elgort' }]);
   const serie = bereiteInfosAuf({
     number_of_seasons: 1, number_of_episodes: 8, status: 'Ended', episode_run_time: [], last_episode_to_air: { runtime: 50 },
   }, true);
   assert.deepEqual(serie.angaben, [['Umfang', '1 Staffel, 8 Folgen, abgeschlossen'], ['Folgenlänge', '50 Min.']]);
-  assert.deepEqual(bereiteInfosAuf({}, false), { angaben: [], beschreibung: '' });
+  assert.deepEqual(bereiteInfosAuf({}, false), { angaben: [], besetzung: [], beschreibung: '' });
+});
+
+test('Schauspieler markieren und entfernen', () => {
+  const person = { id: 5, name: 'Zoë Kravitz' };
+  const liste = markiere({ ...person, order: 1 })([]);
+  assert.deepEqual(liesSchauspieler(schreibeSchauspieler(liste)), [person]);
+  assert.equal(markiere(person)(liste), liste);
+  assert.deepEqual(entmarkiere(5)(liste), []);
+  assert.throws(() => markiere({ id: 'x', name: 'A' }));
+  assert.throws(() => liesSchauspieler('{"titel":[]}'));
+});
+
+test('alle Verweise tragen dieselbe Version', () => {
+  const texte = ['index.html', ...readdirSync('js').map((n) => `js/${n}`)].map((d) => readFileSync(d, 'utf8')).join('\n');
+  const verweise = texte.match(/(?:from '|src="|href=")[\w./-]+\.(?:js|css)[^'"]*/g);
+  const versionen = new Set(verweise.map((v) => v.split('?v=')[1]));
+  assert.ok(verweise.length > 10);
+  assert.equal(versionen.size, 1, 'node stempel.js ausführen');
+  assert.ok(!versionen.has(undefined), 'node stempel.js ausführen');
 });
 
 test('gleichzeitiges Speichern verliert nichts, Umlaute bleiben heil', async (t) => {

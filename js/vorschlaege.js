@@ -1,9 +1,10 @@
-import { istSerie } from './sammlung.js';
+import { istSerie } from './sammlung.js?v=20261212001324';
 
 const QUELLEN_MAX = 25;
 const VORSCHLAEGE_MAX = 24;
 const STIMMEN_MIN = 50;
 const GEWICHT_MERKLISTE = 2;
+const GEWICHT_SCHAUSPIELER = 6;
 
 // Note 10 zählt stark dafür, 5 gar nicht, darunter spricht ein Titel gegen Ähnliches.
 const gewicht = (titel) => (titel.note === null ? GEWICHT_MERKLISTE : titel.note - 5);
@@ -17,16 +18,24 @@ export const waehleQuellen = (liste, typ) =>
     .sort((a, b) => Math.abs(gewicht(b)) - Math.abs(gewicht(a)) || stand(b).localeCompare(stand(a)))
     .slice(0, QUELLEN_MAX);
 
-const begruende = (quelle) =>
-  quelle.note === null ? `Passt zu «${quelle.name}» auf deiner Merkliste` : `Weil dir «${quelle.name}» gefällt`;
+// Eine Quelle hat ein Gewicht, einen Grund und Treffer: [{ titel, schnitt, stimmen }], beste zuerst.
+export const quelleAusTitel = (titel, treffer) => ({
+  gewicht: gewicht(titel),
+  grund: titel.note === null ? `Passt zu «${titel.name}» auf deiner Merkliste` : `Weil dir «${titel.name}» gefällt`,
+  treffer,
+});
+export const quelleAusPerson = (person, treffer) => ({
+  gewicht: GEWICHT_SCHAUSPIELER,
+  grund: `Mit ${person.name}`,
+  treffer,
+});
 
-// empfehlungen: [{ quelle, treffer: [{ titel, schnitt, stimmen }] }], beste Treffer zuerst.
-export function berechneVorschlaege(liste, empfehlungen) {
+export function berechneVorschlaege(liste, quellen) {
   const bekannt = new Set(liste.map((t) => t.id));
-  const beitraege = empfehlungen.flatMap(({ quelle, treffer }) =>
+  const beitraege = quellen.flatMap(({ gewicht: wucht, grund, treffer }) =>
     treffer
       .map(({ titel, schnitt, stimmen }, rang) => ({
-        titel, quelle, stimmen, punkte: (gewicht(quelle) * (schnitt / 10)) / (1 + rang / 10),
+        titel, grund, stimmen, punkte: (wucht * (schnitt / 10)) / (1 + rang / 10),
       }))
       .filter(({ titel, stimmen }) => !bekannt.has(titel.id) && stimmen >= STIMMEN_MIN));
 
@@ -35,7 +44,7 @@ export function berechneVorschlaege(liste, empfehlungen) {
       const [staerkster] = gruppe.toSorted((a, b) => b.punkte - a.punkte);
       return {
         titel: staerkster.titel,
-        grund: begruende(staerkster.quelle),
+        grund: staerkster.grund,
         punkte: gruppe.reduce((summe, { punkte }) => summe + punkte, 0),
       };
     })

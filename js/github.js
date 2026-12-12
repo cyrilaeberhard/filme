@@ -1,7 +1,10 @@
-import { liesSammlung, schreibeSammlung } from './sammlung.js';
+import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261212001324';
+import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261212001324';
 
 // ponytail: Die Contents-API liefert Dateien bis 1 MB, das reicht für einige tausend Titel.
-const DATEI = 'https://api.github.com/repos/cyrilaeberhard/filme/contents/daten/titel.json';
+const ORDNER = 'https://api.github.com/repos/cyrilaeberhard/filme/contents/daten';
+const SAMMLUNG = { url: `${ORDNER}/titel.json`, lies: liesSammlung, schreibe: schreibeSammlung };
+const SCHAUSPIELER = { url: `${ORDNER}/schauspieler.json`, lies: liesSchauspieler, schreibe: schreibeSchauspieler };
 const COMMITTER = {
   name: 'cyrilaeberhard',
   email: '153180967+cyrilaeberhard@users.noreply.github.com',
@@ -21,10 +24,10 @@ const vonBase64 = (base64) =>
 
 const warte = (ms) => new Promise((fertig) => setTimeout(fertig, ms));
 
-async function anfrage(token, optionen = {}) {
+async function anfrage(token, url, optionen = {}) {
   let antwort;
   try {
-    antwort = await fetch(DATEI, {
+    antwort = await fetch(url, {
       cache: 'no-store',
       ...optionen,
       headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` },
@@ -38,31 +41,34 @@ async function anfrage(token, optionen = {}) {
   return antwort;
 }
 
-async function ladeMitSha(token) {
-  const antwort = await anfrage(token);
+async function ladeMitSha(token, datei) {
+  const antwort = await anfrage(token, datei.url);
   if (!antwort.ok) throw new Error(`GitHub meldet Fehler ${antwort.status}.`);
   const { content, sha } = await antwort.json();
-  return { liste: liesSammlung(vonBase64(content)), sha };
+  return { liste: datei.lies(vonBase64(content)), sha };
 }
 
-export const ladeAlsBesitzer = async (token) => (await ladeMitSha(token)).liste;
+export async function ladeAlsBesitzer(token) {
+  const [titel, schauspieler] = await Promise.all([ladeMitSha(token, SAMMLUNG), ladeMitSha(token, SCHAUSPIELER)]);
+  return { liste: titel.liste, schauspieler: schauspieler.liste };
+}
 
 export async function ladeAlsBesucher() {
   const antwort = await fetch('daten/titel.json', { cache: 'no-cache' });
   if (!antwort.ok) throw new Error(`Die Sammlung lässt sich nicht laden (Fehler ${antwort.status}).`);
-  return liesSammlung(await antwort.text());
+  return { liste: liesSammlung(await antwort.text()), schauspieler: [] };
 }
 
 // Wendet die Änderung immer auf den neusten Stand an. Hat ein anderes Gerät
 // dazwischen gespeichert, meldet GitHub 409 und wir beginnen von vorn.
-export async function speichere(token, aenderung, nachricht) {
+async function speichereIn(datei, token, aenderung, nachricht) {
   for (let versuch = 0; versuch < VERSUCHE; versuch += 1) {
-    const { liste, sha } = await ladeMitSha(token);
+    const { liste, sha } = await ladeMitSha(token, datei);
     const neu = aenderung(liste);
-    const inhalt = schreibeSammlung(neu);
-    if (inhalt === schreibeSammlung(liste)) return liste;
+    const inhalt = datei.schreibe(neu);
+    if (inhalt === datei.schreibe(liste)) return liste;
 
-    const antwort = await anfrage(token, {
+    const antwort = await anfrage(token, datei.url, {
       method: 'PUT',
       body: JSON.stringify({ message: nachricht, content: zuBase64(inhalt), sha, committer: COMMITTER }),
     });
@@ -71,3 +77,6 @@ export async function speichere(token, aenderung, nachricht) {
   }
   throw new Error('Ein anderes Gerät speichert gerade. Versuche es gleich nochmals.');
 }
+
+export const speichere = (...angaben) => speichereIn(SAMMLUNG, ...angaben);
+export const speichereSchauspieler = (...angaben) => speichereIn(SCHAUSPIELER, ...angaben);

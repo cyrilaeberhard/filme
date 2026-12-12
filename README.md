@@ -25,4 +25,10 @@ python3 -m http.server 8123
 npm test
 ```
 
+Vor jeder Veröffentlichung neue Versionsnummern setzen, sonst mischen Browser bis zu 10 Minuten lang alte und neue Dateien:
+
+```bash
+node stempel.js
+```
+
 Die Begriffe stehen in [GLOSSARY.md](GLOSSARY.md), die Entscheidungen in [docs/adr](docs/adr).

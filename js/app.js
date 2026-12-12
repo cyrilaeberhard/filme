@@ -1,9 +1,10 @@
-import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere } from './github.js';
-import { bereiteInfosAuf } from './infos.js';
-import { holeEmpfehlungen, holeInfos, holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js';
-import { erstellePlayer } from './trailer.js';
-import { berechneVorschlaege, waehleQuellen } from './vorschlaege.js';
+import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212001324';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212001324';
+import { bereiteInfosAuf } from './infos.js?v=20261212001324';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261212001324';
+import { holeEmpfehlungen, holeInfos, holeRollen, holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js?v=20261212001324';
+import { erstellePlayer } from './trailer.js?v=20261212001324';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212001324';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -15,11 +16,11 @@ const liesSchluessel = () => ({
 const heute = () => new Date().toLocaleDateString('sv-SE');
 const alsDatum = (iso) => iso.split('-').map(Number).reverse().join('.');
 
-let zustand = { liste: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', offen: null, geladen: false, vorschlaege: null };
+let zustand = { liste: [], schauspieler: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', offen: null, geladen: false, vorschlaege: null };
 const setze = (aenderung) => {
   zustand = { ...zustand, ...aenderung };
   zeichne();
-  if ('ansicht' in aenderung || 'typ' in aenderung || 'liste' in aenderung) aktualisiereVorschlaege();
+  if (['ansicht', 'typ', 'liste', 'schauspieler'].some((feld) => feld in aenderung)) aktualisiereVorschlaege();
 };
 
 // --- Darstellung ---
@@ -67,10 +68,48 @@ function leerText() {
     const { vorschlaege, typ } = zustand;
     if (vorschlaege?.typ !== typ) return 'Vorschläge werden gesucht …';
     if (vorschlaege.fehler) return vorschlaege.fehler;
-    if (!vorschlaege.eintraege.length) return `Noch keine Vorschläge. Bewerte ein paar ${art} mit 6 oder mehr.`;
+    if (!vorschlaege.eintraege.length) return `Noch keine Vorschläge. Bewerte ein paar ${art} mit 6 oder mehr, oder markiere Schauspieler.`;
   }
   if (zustand.filter.trim()) return `Keine ${art} passen zu deiner Suche.`;
   return zustand.ansicht === 'gesehen' ? `Noch keine ${art} bewertet.` : `Keine ${art} auf der Merkliste.`;
+}
+
+const istMarkiert = (person) => zustand.schauspieler.some((p) => p.id === person.id);
+
+function personKnopf(person) {
+  const knopf = element('button', 'person');
+  const zeige = () => {
+    const markiert = istMarkiert(person);
+    knopf.textContent = `${markiert ? '★' : '☆'} ${person.name}`;
+    knopf.title = markiert ? 'Nicht mehr markieren' : 'Als Lieblingsschauspieler markieren';
+    knopf.setAttribute('aria-pressed', String(markiert));
+    knopf.setAttribute('aria-label', person.name);
+  };
+  knopf.type = 'button';
+  knopf.addEventListener('click', async () => {
+    knopf.disabled = true;
+    await schalteSchauspieler(person);
+    knopf.disabled = false;
+    zeige();
+  });
+  zeige();
+  return knopf;
+}
+
+async function schalteSchauspieler(person) {
+  const fehlerfeld = $('#detail').open ? $('#detail-fehler') : $('#meldung');
+  const weg = istMarkiert(person);
+  fehlerfeld.textContent = '';
+  try {
+    const schauspieler = await speichereSchauspieler(
+      liesSchluessel().github,
+      weg ? entmarkiere(person.id) : markiere(person),
+      `chore: ${person.name} ${weg ? 'nicht mehr markieren' : 'markieren'}`,
+    );
+    setze({ schauspieler });
+  } catch (fehler) {
+    fehlerfeld.textContent = `Nicht gespeichert. ${fehler.message}`;
+  }
 }
 
 function sichtbareKarten(sortierung) {
@@ -107,6 +146,7 @@ function zeichne() {
     const gesehen = knopf.dataset.ansicht === 'gesehen';
     if (anzahl) anzahl.textContent = geladen ? vomTyp.filter((t) => (t.note !== null) === gesehen).length : '';
   }
+  $('#lieblinge').replaceChildren(...(ansicht === 'vorschlaege' ? zustand.schauspieler.map(personKnopf) : []));
   $('#raster').replaceChildren(...karten);
   if (geladen) $('#meldung').textContent = karten.length ? '' : leerText();
 }
@@ -116,7 +156,7 @@ function zeichne() {
 async function lade() {
   const { github } = liesSchluessel();
   try {
-    setze({ liste: await (github ? ladeAlsBesitzer(github) : ladeAlsBesucher()), geladen: true });
+    setze({ ...await (github ? ladeAlsBesitzer(github) : ladeAlsBesucher()), geladen: true });
     if (github) ladeFehlendeTrailer();
   } catch (fehler) {
     setze({ geladen: false });
@@ -142,8 +182,8 @@ async function ladeFehlendeTrailer() {
 
 // --- Vorschläge ---
 
-// Diese Daten ändern sich kaum, darum fragt jeder Besuch der Seite sie nur einmal pro Titel ab.
-function einmalProTitel(hole) {
+// Diese Daten ändern sich kaum, darum fragt jeder Besuch der Seite sie nur einmal pro Titel oder Person ab.
+function einmalProId(hole) {
   const abfragen = new Map();
   return (id) => {
     if (!abfragen.has(id)) {
@@ -154,15 +194,22 @@ function einmalProTitel(hole) {
     return abfragen.get(id);
   };
 }
-const empfehlungenZu = einmalProTitel((id) => holeEmpfehlungen(liesSchluessel().tmdb, id, heute()));
-const infosZu = einmalProTitel((id) => holeInfos(liesSchluessel().tmdb, id));
+const empfehlungenZu = einmalProId((id) => holeEmpfehlungen(liesSchluessel().tmdb, id, heute()));
+const rollenVon = {
+  film: einmalProId((id) => holeRollen(liesSchluessel().tmdb, id, 'film', heute())),
+  serie: einmalProId((id) => holeRollen(liesSchluessel().tmdb, id, 'serie', heute())),
+};
+const infosZu = einmalProId((id) => holeInfos(liesSchluessel().tmdb, id));
 
 async function aktualisiereVorschlaege() {
-  const { ansicht, typ, liste, geladen } = zustand;
+  const { ansicht, typ, liste, schauspieler, geladen } = zustand;
   if (ansicht !== 'vorschlaege' || !geladen) return;
-  const ergebnisse = await Promise.allSettled(
-    waehleQuellen(liste, typ).map(async (quelle) => ({ quelle, treffer: await empfehlungenZu(quelle.id) })));
-  if (zustand.liste !== liste || zustand.typ !== typ) return;
+  const ergebnisse = await Promise.allSettled([
+    ...waehleQuellen(liste, typ).map(async (titel) => quelleAusTitel(titel, await empfehlungenZu(titel.id))),
+    ...schauspieler.map(async (person) => quelleAusPerson(person, await rollenVon[typ](person.id))),
+  ]);
+  const veraltet = zustand.liste !== liste || zustand.schauspieler !== schauspieler || zustand.typ !== typ;
+  if (veraltet) return;
   const gefunden = ergebnisse.filter((e) => e.status === 'fulfilled').map((e) => e.value);
   const alleGescheitert = ergebnisse.length > 0 && gefunden.length === 0;
   setze({
@@ -205,20 +252,21 @@ async function zeigeTrailer(titel) {
 
 // Besucher haben keinen TMDB-Key und sehen darum keine Infos.
 async function zeigeInfos(titel) {
-  const zeichneInfos = (angaben, beschreibung) => {
+  const zeichneInfos = (angaben, besetzung, beschreibung) => {
     $('#detail-infos').replaceChildren(
-      ...angaben.flatMap(([name, wert]) => [element('dt', '', name), element('dd', '', wert)]));
+      ...angaben.flatMap(([name, wert]) => [element('dt', '', name), element('dd', '', wert)]),
+      ...(besetzung.length ? [element('dt', '', 'Besetzung'), element('dd', 'personen', ...besetzung.map(personKnopf))] : []));
     $('#detail-beschreibung').textContent = beschreibung;
   };
-  zeichneInfos([], '');
+  zeichneInfos([], [], '');
   if (!liesSchluessel().tmdb) return;
   let infos;
   try {
     infos = bereiteInfosAuf(await infosZu(titel.id), istSerie(titel));
   } catch {
-    infos = { angaben: [], beschreibung: 'Die Infos lassen sich nicht laden.' };
+    infos = { angaben: [], besetzung: [], beschreibung: 'Die Infos lassen sich nicht laden.' };
   }
-  if (zustand.offen === titel) zeichneInfos(infos.angaben, infos.beschreibung);
+  if (zustand.offen === titel) zeichneInfos(infos.angaben, infos.besetzung, infos.beschreibung);
 }
 
 function staffelFeld(nummer, note) {
@@ -425,11 +473,11 @@ schluesselFormular.addEventListener('submit', async (ereignis) => {
   const github = schluesselFormular.elements.github.value.trim();
   const tmdb = schluesselFormular.elements.tmdb.value.trim();
   try {
-    const [liste] = await Promise.all([ladeAlsBesitzer(github), sucheTitel(tmdb, 'Dune', heute())]);
+    const [daten] = await Promise.all([ladeAlsBesitzer(github), sucheTitel(tmdb, 'Dune', heute())]);
     localStorage.setItem(SPEICHER.github, github);
     localStorage.setItem(SPEICHER.tmdb, tmdb);
     $('#einrichten').close();
-    setze({ liste, geladen: true });
+    setze({ ...daten, geladen: true });
     ladeFehlendeTrailer();
   } catch (fehler) {
     schluesselFormular.querySelector('.fehler').textContent = fehler.message;
