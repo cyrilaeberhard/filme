@@ -14,6 +14,11 @@ const sindStaffelnGueltig = (t) =>
 const istTrailerGueltig = (trailer) =>
   trailer === undefined || trailer === null || /^[\w-]{11}$/.test(trailer);
 
+// Länge in Minuten und Genre-Nummern von TMDB, für Filter und Empfehlungen.
+const istLaengeGueltig = (laenge) => laenge === undefined || (Number.isInteger(laenge) && laenge > 0);
+const sindGenresGueltig = (genres) =>
+  genres === undefined || (Array.isArray(genres) && genres.every(Number.isInteger));
+
 const istGueltig = (t) =>
   t !== null &&
   typeof t === 'object' &&
@@ -26,6 +31,8 @@ const istGueltig = (t) =>
   typeof t.kommentar === 'string' && t.kommentar.length <= KOMMENTAR_MAX &&
   DATUM.test(t.hinzugefuegt) &&
   istTrailerGueltig(t.trailer) &&
+  istLaengeGueltig(t.laenge) &&
+  sindGenresGueltig(t.genres) &&
   sindStaffelnGueltig(t);
 
 export function pruefeTitel(titel) {
@@ -70,9 +77,12 @@ export const merke = (titel) => {
   return (liste) => (liste.some((t) => t.id === neu.id) ? liste : [...liste, neu]);
 };
 
-// trailer: { [id]: YouTube-Kennung oder null }. Schon vorhandene Trailer bleiben.
-export const ergaenzeTrailer = (trailer) => (liste) =>
-  liste.map((t) => (t.trailer === undefined && t.id in trailer ? pruefeTitel({ ...t, trailer: trailer[t.id] }) : t));
+// angaben: { [id]: { trailer, laenge, genres } }. Füllt nur Lücken, Vorhandenes bleibt.
+export const ergaenze = (angaben) => (liste) =>
+  liste.map((t) => {
+    const neue = Object.entries(angaben[t.id] ?? {}).filter(([feld, wert]) => t[feld] === undefined && wert !== undefined);
+    return neue.length ? pruefeTitel({ ...t, ...Object.fromEntries(neue) }) : t;
+  });
 
 export const entferne = (id) => (liste) => liste.filter((t) => t.id !== id);
 
@@ -82,18 +92,27 @@ const nachDatum = (a, b) =>
 const nachNote = (a, b) => b.note - a.note || nachDatum(a, b);
 const SORTIERUNGEN = { note: nachNote, datum: nachDatum, name: nachName };
 
-// Zufällige Reihenfolge; der zuletzt gezeigte Titel kommt ans Ende, damit er nicht zweimal nacheinander erscheint.
-export const mische = (liste, zuletzt, zufall = Math.random) =>
+// Zufällige Reihenfolge, in der Titel mit mehr Gewicht eher vorne stehen: Doppeltes Gewicht heisst doppelte Chance.
+// Der zuletzt gezeigte Titel kommt ans Ende, damit er nicht zweimal nacheinander erscheint.
+export const mische = (liste, { zuletzt, gewicht = () => 1, zufall = Math.random } = {}) =>
   liste
-    .map((titel) => ({ titel, rang: titel.id === zuletzt ? 1 : zufall() }))
+    .map((titel) => ({ titel, rang: titel.id === zuletzt ? Infinity : -Math.log(1 - zufall()) / gewicht(titel) }))
     .sort((a, b) => a.rang - b.rang)
     .map(({ titel }) => titel);
 
-export function waehleAus(liste, { typ, ansicht, sortierung, filter }) {
+const LAENGEN = {
+  90: (minuten) => minuten <= 90,
+  120: (minuten) => minuten <= 120,
+  lang: (minuten) => minuten > 120,
+};
+
+export function waehleAus(liste, { typ, ansicht, sortierung, filter, laenge = '', genre = '' }) {
   const gesucht = filter.trim().toLocaleLowerCase('de');
   return liste
     .filter((t) => istSerie(t) === (typ === 'serie'))
     .filter((t) => (ansicht === 'gesehen') === (t.note !== null))
     .filter((t) => t.name.toLocaleLowerCase('de').includes(gesucht))
+    .filter((t) => !laenge || (t.laenge !== undefined && LAENGEN[laenge](t.laenge)))
+    .filter((t) => !genre || (t.genres ?? []).includes(Number(genre)))
     .sort(SORTIERUNGEN[sortierung]);
 }

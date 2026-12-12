@@ -1,4 +1,4 @@
-import { istSerie } from './sammlung.js?v=20261212144835';
+import { istSerie } from './sammlung.js?v=20261212145312';
 
 const QUELLEN_MAX = 25;
 const VORSCHLAEGE_MAX = 24;
@@ -31,11 +31,14 @@ export const quelleAusPerson = (person, treffer) => ({
   treffer,
 });
 
-// Ähnliches zu einem einzelnen Titel in der Reihenfolge von TMDB, ohne schon Gesehenes.
-export function waehleAehnliche(liste, treffer) {
+// Ähnliches zu einem einzelnen Titel, ohne schon Gesehenes. TMDB sagt, was ähnlich ist;
+// geschmack (siehe geschmack.js) zieht nach vorne, was zu den eigenen Noten passt.
+export function waehleAehnliche(liste, treffer, geschmack) {
   const gesehen = new Set(liste.filter((t) => t.note !== null).map((t) => t.id));
   return treffer
     .filter(({ titel, stimmen }) => !gesehen.has(titel.id) && stimmen >= STIMMEN_MIN)
+    .map(({ titel }, rang) => ({ titel, punkte: geschmack(titel) / (1 + rang / 10) }))
+    .sort((a, b) => b.punkte - a.punkte)
     .map(({ titel }) => titel)
     .slice(0, AEHNLICHE_MAX);
 }

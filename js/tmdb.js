@@ -23,6 +23,7 @@ const zuTitel = (treffer, heute) => ({
   gesehen: null,
   kommentar: '',
   hinzugefuegt: heute,
+  genres: treffer.genre_ids ?? treffer.genres?.map((g) => g.id),
 });
 
 export async function sucheTitel(schluessel, begriff, heute) {

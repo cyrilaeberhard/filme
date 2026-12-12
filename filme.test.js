@@ -1,14 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, ergaenzeTrailer, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212144835';
-import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212144835';
-import { speichere } from './js/github.js?v=20261212144835';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212144835';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212144835';
-import { waehleTrailer } from './js/tmdb.js?v=20261212144835';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212144835';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261212144835';
+import { bewerte, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212145312';
+import { vorhandeneGenres } from './js/genres.js?v=20261212145312';
+import { baueGeschmack } from './js/geschmack.js?v=20261212145312';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261212145312';
+import { speichere } from './js/github.js?v=20261212145312';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212145312';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212145312';
+import { waehleTrailer } from './js/tmdb.js?v=20261212145312';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212145312';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261212145312';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -73,8 +75,10 @@ test('Trailer: offiziell, englisch, ältester; Ergänzen überschreibt nichts', 
   assert.equal(waehleTrailer([]), null);
 
   const alt = [titel('movie-1'), titel('movie-2', { trailer: 'vorhanden__' })];
-  const neu = ergaenzeTrailer({ 'movie-1': 'abcdefghijk', 'movie-2': 'abcdefghijk' })(alt);
+  const neu = ergaenze({ 'movie-1': { trailer: 'abcdefghijk', laenge: undefined }, 'movie-2': { trailer: 'abcdefghijk', laenge: 99 } })(alt);
   assert.deepEqual(neu.map((t) => t.trailer), ['abcdefghijk', 'vorhanden__']);
+  assert.equal(neu[1].laenge, 99);
+  assert.ok(!('laenge' in neu[0]));
   // Ein veralteter Stand im Formular löscht den inzwischen ergänzten Trailer nicht.
   assert.equal(bewerte(titel('movie-1'), note(7))(neu)[0].trailer, 'abcdefghijk');
 });
@@ -107,15 +111,53 @@ test('Vorschläge folgen den Noten und lassen Bekanntes weg', () => {
 test('Ähnliches: ohne Gesehenes und Unbekanntes, Gemerktes bleibt', () => {
   const treffer = (id, stimmen = 500) => ({ titel: titel(id), schnitt: 8, stimmen });
   const liste = [titel('movie-1', note(8)), titel('movie-2')];
-  const ergebnis = waehleAehnliche(liste, [treffer('movie-1'), treffer('movie-2'), treffer('movie-3', 3), treffer('movie-4')]);
+  const ergebnis = waehleAehnliche(liste, [treffer('movie-1'), treffer('movie-2'), treffer('movie-3', 3), treffer('movie-4')], () => 1);
   assert.deepEqual(ergebnis.map((t) => t.id), ['movie-2', 'movie-4']);
 });
 
 test('Mischen behält alle Titel und stellt den letzten ans Ende', () => {
   const liste = ['movie-1', 'movie-2', 'movie-3'].map((id) => titel(id));
   const werte = [0.9, 0.1];
-  assert.deepEqual(mische(liste, 'movie-1', () => werte.shift()).map((t) => t.id), ['movie-3', 'movie-2', 'movie-1']);
-  assert.deepEqual(mische([liste[0]], 'movie-1'), [liste[0]]);
+  assert.deepEqual(mische(liste, { zuletzt: 'movie-1', zufall: () => werte.shift() }).map((t) => t.id), ['movie-3', 'movie-2', 'movie-1']);
+  assert.deepEqual(mische([liste[0]], { zuletzt: 'movie-1' }), [liste[0]]);
+  // Bei gleichem Zufall gewinnt das grössere Gewicht.
+  const gewicht = (t) => (t.id === 'movie-3' ? 3 : 1);
+  assert.equal(mische(liste, { gewicht, zufall: () => 0.5 })[0].id, 'movie-3');
+});
+
+test('Geschmack: gut benotete Genres zählen mehr, Unbekanntes ist neutral', () => {
+  const ACTION = 28;
+  const HORROR = 27;
+  const liste = [
+    titel('movie-1', { ...note(9), genres: [ACTION] }), titel('movie-2', { ...note(3), genres: [HORROR] }),
+    titel('movie-3', { genres: [HORROR] }),
+  ];
+  const geschmack = baueGeschmack(liste);
+  assert.ok(geschmack({ genres: [ACTION] }) > 1 && geschmack({ genres: [HORROR] }) < 1);
+  assert.equal(geschmack({ genres: [37] }), 1);
+  assert.equal(geschmack({}), 1);
+  assert.equal(baueGeschmack([])({ genres: [ACTION] }), 1);
+
+  const treffer = (id, genres) => ({ titel: titel(id, { genres }), schnitt: 8, stimmen: 500 });
+  const aehnliche = waehleAehnliche(liste, [treffer('movie-8', [HORROR]), treffer('movie-9', [ACTION])], geschmack);
+  assert.deepEqual(aehnliche.map((t) => t.id), ['movie-9', 'movie-8']);
+});
+
+test('Filter: Länge mit Grenzen, Genre, Titel ohne Angabe fallen weg', () => {
+  const liste = [
+    titel('movie-1', { laenge: 90, genres: [28, 80] }), titel('movie-2', { laenge: 120, genres: [28] }),
+    titel('movie-3', { laenge: 121, genres: [] }), titel('movie-4'),
+  ];
+  const ids = (o) => waehleAus(liste, { typ: 'film', ansicht: 'merkliste', sortierung: 'name', filter: '', ...o }).map((t) => t.id);
+  assert.deepEqual(ids({ laenge: '90' }), ['movie-1']);
+  assert.deepEqual(ids({ laenge: '120' }), ['movie-1', 'movie-2']);
+  assert.deepEqual(ids({ laenge: 'lang' }), ['movie-3']);
+  assert.deepEqual(ids({ genre: '28', laenge: '120' }), ['movie-1', 'movie-2']);
+  assert.deepEqual(ids({ genre: '80' }), ['movie-1']);
+  assert.equal(ids().length, 4);
+  assert.deepEqual(vorhandeneGenres(liste), [[28, 'Action'], [80, 'Krimi']]);
+  assert.deepEqual(filterAngaben({ runtime: 0, genres: [{ id: 28 }] }, false), { laenge: undefined, genres: [28] });
+  assert.throws(() => liesSammlung(JSON.stringify({ titel: [titel('movie-1', { laenge: -5 })] })));
 });
 
 test('Infos: Film und Serie, fehlende Angaben fallen weg', () => {

@@ -36,6 +36,12 @@ const serienAngaben = (d) => [
   ['Idee', namen(d.created_by)],
 ];
 
+// Was davon in der Sammlung gespeichert wird. Unbekanntes bleibt undefined und wird später wieder gesucht.
+export const filterAngaben = (daten, serie) => ({
+  laenge: !serie && daten.runtime > 0 ? daten.runtime : undefined,
+  genres: daten.genres?.map((g) => g.id),
+});
+
 // Leere Angaben fallen weg, TMDB kennt nicht zu jedem Titel alles.
 export const bereiteInfosAuf = (daten, serie) => ({
   angaben: [
