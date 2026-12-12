@@ -1,7 +1,8 @@
-import { istSerie } from './sammlung.js?v=20261212144155';
+import { istSerie } from './sammlung.js?v=20261212144835';
 
 const QUELLEN_MAX = 25;
 const VORSCHLAEGE_MAX = 24;
+const AEHNLICHE_MAX = 10;
 const STIMMEN_MIN = 50;
 const GEWICHT_MERKLISTE = 2;
 const GEWICHT_SCHAUSPIELER = 6;
@@ -29,6 +30,15 @@ export const quelleAusPerson = (person, treffer) => ({
   grund: `Mit ${person.name}`,
   treffer,
 });
+
+// Ähnliches zu einem einzelnen Titel in der Reihenfolge von TMDB, ohne schon Gesehenes.
+export function waehleAehnliche(liste, treffer) {
+  const gesehen = new Set(liste.filter((t) => t.note !== null).map((t) => t.id));
+  return treffer
+    .filter(({ titel, stimmen }) => !gesehen.has(titel.id) && stimmen >= STIMMEN_MIN)
+    .map(({ titel }) => titel)
+    .slice(0, AEHNLICHE_MAX);
+}
 
 export function berechneVorschlaege(liste, quellen) {
   const bekannt = new Set(liste.map((t) => t.id));

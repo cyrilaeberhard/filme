@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212144155';
-import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212144155';
-import { speichere } from './js/github.js?v=20261212144155';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212144155';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212144155';
-import { waehleTrailer } from './js/tmdb.js?v=20261212144155';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212144155';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212144155';
+import { bewerte, ergaenzeTrailer, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212144835';
+import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212144835';
+import { speichere } from './js/github.js?v=20261212144835';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212144835';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212144835';
+import { waehleTrailer } from './js/tmdb.js?v=20261212144835';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212144835';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261212144835';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -102,6 +102,20 @@ test('Vorschläge folgen den Noten und lassen Bekanntes weg', () => {
   assert.deepEqual(mitPerson.map((v) => [v.titel.id, v.grund]), [
     ['movie-20', 'Mit Ansel Elgort'], ['movie-10', 'Weil dir «movie-1» gefällt'],
   ]);
+});
+
+test('Ähnliches: ohne Gesehenes und Unbekanntes, Gemerktes bleibt', () => {
+  const treffer = (id, stimmen = 500) => ({ titel: titel(id), schnitt: 8, stimmen });
+  const liste = [titel('movie-1', note(8)), titel('movie-2')];
+  const ergebnis = waehleAehnliche(liste, [treffer('movie-1'), treffer('movie-2'), treffer('movie-3', 3), treffer('movie-4')]);
+  assert.deepEqual(ergebnis.map((t) => t.id), ['movie-2', 'movie-4']);
+});
+
+test('Mischen behält alle Titel und stellt den letzten ans Ende', () => {
+  const liste = ['movie-1', 'movie-2', 'movie-3'].map((id) => titel(id));
+  const werte = [0.9, 0.1];
+  assert.deepEqual(mische(liste, 'movie-1', () => werte.shift()).map((t) => t.id), ['movie-3', 'movie-2', 'movie-1']);
+  assert.deepEqual(mische([liste[0]], 'movie-1'), [liste[0]]);
 });
 
 test('Infos: Film und Serie, fehlende Angaben fallen weg', () => {

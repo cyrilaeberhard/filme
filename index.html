@@ -9,8 +9,8 @@
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
   <title>Filme</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261212144155">
-  <script type="module" src="js/app.js?v=20261212144155"></script>
+  <link rel="stylesheet" href="style.css?v=20261212144835">
+  <script type="module" src="js/app.js?v=20261212144835"></script>
 </head>
 <body>
   <header>
@@ -33,6 +33,7 @@
         <option value="datum">Neuste zuerst</option>
         <option value="name">Titel A bis Z</option>
       </select>
+      <button type="button" id="heute" class="haupt" hidden>Was schaue ich heute?</button>
     </div>
   </header>
 
@@ -66,6 +67,7 @@
         <button type="button" id="merken" class="haupt klein">Auf die Merkliste</button>
         <button type="button" id="bearbeiten" class="klein"></button>
       </div>
+      <div id="detail-aehnlich"></div>
     </div>
     <form id="bewertung">
       <fieldset>

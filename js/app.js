@@ -1,15 +1,15 @@
-import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212144155';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212144155';
-import { bild } from './bild.js?v=20261212144155';
-import { element } from './element.js?v=20261212144155';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261212144155';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212144155';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261212144155';
-import { bereiteInfosAuf } from './infos.js?v=20261212144155';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261212144155';
-import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212144155';
-import { erstellePlayer } from './trailer.js?v=20261212144155';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212144155';
+import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, mische, waehleAus } from './sammlung.js?v=20261212144835';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212144835';
+import { bild } from './bild.js?v=20261212144835';
+import { element } from './element.js?v=20261212144835';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261212144835';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212144835';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261212144835';
+import { bereiteInfosAuf } from './infos.js?v=20261212144835';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261212144835';
+import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212144835';
+import { erstellePlayer } from './trailer.js?v=20261212144835';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261212144835';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -129,6 +129,7 @@ function zeichne() {
 
   $('[data-ansicht=entdecken]').hidden = !liesSchluessel().github;
   $('#sortierung').hidden = entdecken;
+  $('#heute').hidden = !merkliste || !vomTyp.some((t) => t.note === null);
   $('#filter').placeholder = suchtext;
   $('#filter').setAttribute('aria-label', suchtext);
   if ($('#filter').value !== filter) $('#filter').value = filter;
@@ -149,6 +150,28 @@ function zeichne() {
   const karten = entdecken ? [] : waehleAus(liste, { typ, ansicht, sortierung: wirksam, filter }).map((t) => karte(t));
   $('#raster').replaceChildren(...karten);
   if (geladen) $('#meldung').textContent = karten.length ? '' : leerText();
+}
+
+// --- Was schaue ich heute? ---
+
+// Die Sammlung kennt nur das Jahr. Im laufenden Jahr entscheidet darum das genaue Datum von TMDB.
+async function istErschienen(titel) {
+  const jetzt = heute();
+  const jahr = jetzt.slice(0, 4);
+  if (titel.jahr !== jahr) return titel.jahr !== null && titel.jahr < jahr;
+  if (!liesSchluessel().tmdb) return true;
+  const infos = await infosZu(titel.id).catch(() => null);
+  const datum = infos?.release_date || infos?.first_air_date;
+  return !datum || datum <= jetzt;
+}
+
+async function schlageFuerHeuteVor() {
+  const { liste, typ, filter, offen } = zustand;
+  const auswahl = waehleAus(liste, { typ, ansicht: 'merkliste', sortierung: 'name', filter });
+  for (const titel of mische(auswahl, offen?.id)) {
+    if (await istErschienen(titel)) return oeffneDetail(titel);
+  }
+  $('#meldung').textContent = auswahl.length ? 'Von diesen Titeln ist noch keiner erschienen.' : leerText();
 }
 
 // --- Laden ---
@@ -261,7 +284,9 @@ async function zeigeInfos(titel) {
   };
   zeichneInfos([], [], '');
   $('#detail-reihe').replaceChildren();
+  $('#detail-aehnlich').replaceChildren();
   if (!liesSchluessel().tmdb) return;
+  if (titel.note !== null) zeigeAehnliche(titel);
   let infos;
   try {
     const roh = await infosZu(titel.id);
@@ -271,6 +296,18 @@ async function zeigeInfos(titel) {
     infos = { angaben: [], besetzung: [], beschreibung: 'Die Infos lassen sich nicht laden.' };
   }
   if (zustand.offen === titel) zeichneInfos(infos.angaben, infos.besetzung, infos.beschreibung);
+}
+
+async function zeigeAehnliche(titel) {
+  // Nebensache: Ohne Antwort fehlt nur dieser Abschnitt.
+  const treffer = await empfehlungenZu(titel.id).catch(() => []);
+  const aehnliche = waehleAehnliche(zustand.liste, treffer);
+  if (zustand.offen !== titel || !aehnliche.length) return;
+  const karten = aehnliche.map((t) => {
+    const gemerkt = zustand.liste.some((vorhanden) => vorhanden.id === t.id);
+    return karte(t, `Ähnlich wie «${titel.name}»`, gemerkt ? 'auf der Merkliste' : '');
+  });
+  $('#detail-aehnlich').replaceChildren(element('h3', '', `Ähnlich wie «${titel.name}»`), element('ul', '', ...karten));
 }
 
 async function zeigeReihe(titel, sammlung) {
@@ -294,7 +331,7 @@ async function oeffneReihe(eintrag) {
   zustand = { ...zustand, offen: eintrag };
   $('#detail-name').textContent = eintrag.name;
   $('#detail-info').textContent = 'Reihe wird geladen …';
-  ['#trailer', '#detail-infos', '#detail-beschreibung', '#detail-reihe', '#detail-staffeln', '#detail-kommentar', '#detail-fehler']
+  ['#trailer', '#detail-infos', '#detail-beschreibung', '#detail-reihe', '#detail-aehnlich', '#detail-staffeln', '#detail-kommentar', '#detail-fehler']
     .forEach((feld) => $(feld).replaceChildren());
   $('#ansehen').hidden = false;
   formular.hidden = true;
@@ -502,6 +539,7 @@ $('#noten').append(...Array.from({ length: 10 }, (_, i) => {
   return element('label', '', feld, String(i + 1));
 }));
 $('#filter').addEventListener('input', (e) => setze({ filter: e.target.value }));
+$('#heute').addEventListener('click', schlageFuerHeuteVor);
 $('#sortierung').addEventListener('change', (e) => setze({ sortierung: e.target.value }));
 document.querySelectorAll('[data-typ]').forEach((k) =>
   k.addEventListener('click', () => setze({ typ: k.dataset.typ, alleVorschlaege: false })));

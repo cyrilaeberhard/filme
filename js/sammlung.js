@@ -82,6 +82,13 @@ const nachDatum = (a, b) =>
 const nachNote = (a, b) => b.note - a.note || nachDatum(a, b);
 const SORTIERUNGEN = { note: nachNote, datum: nachDatum, name: nachName };
 
+// Zufällige Reihenfolge; der zuletzt gezeigte Titel kommt ans Ende, damit er nicht zweimal nacheinander erscheint.
+export const mische = (liste, zuletzt, zufall = Math.random) =>
+  liste
+    .map((titel) => ({ titel, rang: titel.id === zuletzt ? 1 : zufall() }))
+    .sort((a, b) => a.rang - b.rang)
+    .map(({ titel }) => titel);
+
 export function waehleAus(liste, { typ, ansicht, sortierung, filter }) {
   const gesucht = filter.trim().toLocaleLowerCase('de');
   return liste
