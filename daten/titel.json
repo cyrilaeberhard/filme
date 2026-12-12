@@ -9,7 +9,12 @@
       "gesehen": "2026-06-12",
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "n9xhJrPXop4"
+      "trailer": "n9xhJrPXop4",
+      "laenge": 155,
+      "genres": [
+        878,
+        12
+      ]
     },
     {
       "id": "movie-1028248",
@@ -20,7 +25,12 @@
       "gesehen": "2026-12-12",
       "kommentar": "Ein wenig random. Blut nicht realistisch",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "sx3r-9NF538"
+      "trailer": "sx3r-9NF538",
+      "laenge": 88,
+      "genres": [
+        28,
+        80
+      ]
     },
     {
       "id": "movie-339403",
@@ -31,7 +41,12 @@
       "gesehen": "2026-12-05",
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "z2z857RSfhk"
+      "trailer": "z2z857RSfhk",
+      "laenge": 113,
+      "genres": [
+        28,
+        80
+      ]
     },
     {
       "id": "movie-567748",
@@ -42,7 +57,12 @@
       "gesehen": "2026-12-12",
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "NaB_ERMAZu4"
+      "trailer": "NaB_ERMAZu4",
+      "laenge": 90,
+      "genres": [
+        18,
+        53
+      ]
     },
     {
       "id": "movie-693134",
@@ -53,7 +73,12 @@
       "gesehen": "2026-07-19",
       "kommentar": "part 3?",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "Way9Dexny3w"
+      "trailer": "Way9Dexny3w",
+      "laenge": 167,
+      "genres": [
+        878,
+        12
+      ]
     },
     {
       "id": "tv-71446",
@@ -64,7 +89,11 @@
       "gesehen": "2024-06-14",
       "kommentar": "2x gesehen. finde ich richtig gut.",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "_InqQJRqGW4"
+      "trailer": "_InqQJRqGW4",
+      "genres": [
+        80,
+        18
+      ]
     },
     {
       "id": "movie-238",
@@ -75,7 +104,12 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "8V2k2YQEQJ4"
+      "trailer": "8V2k2YQEQJ4",
+      "laenge": 175,
+      "genres": [
+        18,
+        80
+      ]
     },
     {
       "id": "movie-1413976",
@@ -86,7 +120,12 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "fVxmjwaPEFU"
+      "trailer": "fVxmjwaPEFU",
+      "laenge": 89,
+      "genres": [
+        80,
+        28
+      ]
     },
     {
       "id": "tv-1622",
@@ -97,7 +136,12 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "yy96yJjkvjo"
+      "trailer": "yy96yJjkvjo",
+      "genres": [
+        18,
+        9648,
+        10765
+      ]
     },
     {
       "id": "movie-49026",
@@ -108,7 +152,13 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "z5Humz3ONgk"
+      "trailer": "z5Humz3ONgk",
+      "laenge": 165,
+      "genres": [
+        28,
+        80,
+        53
+      ]
     },
     {
       "id": "movie-59965",
@@ -119,7 +169,13 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "CEVkp5Je7m0"
+      "trailer": "CEVkp5Je7m0",
+      "laenge": 106,
+      "genres": [
+        53,
+        28,
+        9648
+      ]
     },
     {
       "id": "movie-757725",
@@ -130,7 +186,12 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "M7LhGytiHFM"
+      "trailer": "M7LhGytiHFM",
+      "laenge": 103,
+      "genres": [
+        28,
+        53
+      ]
     },
     {
       "id": "tv-245927",
@@ -141,7 +202,11 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "tCObCpYScdE"
+      "trailer": "tCObCpYScdE",
+      "genres": [
+        80,
+        18
+      ]
     },
     {
       "id": "movie-308266",
@@ -152,7 +217,13 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "Rwh9c_E3dJk"
+      "trailer": "Rwh9c_E3dJk",
+      "laenge": 107,
+      "genres": [
+        35,
+        80,
+        18
+      ]
     },
     {
       "id": "movie-294254",
@@ -163,7 +234,14 @@
       "gesehen": "2026-12-12",
       "kommentar": "Brutal aber gut. wie the rain.",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "-44_igsZtgU"
+      "trailer": "-44_igsZtgU",
+      "laenge": 129,
+      "genres": [
+        878,
+        28,
+        53,
+        12
+      ]
     },
     {
       "id": "tv-76719",
@@ -174,7 +252,11 @@
       "gesehen": "2026-12-05",
       "kommentar": "hat mich gefesselt",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "st6r-8mLW_o"
+      "trailer": "st6r-8mLW_o",
+      "genres": [
+        10765,
+        18
+      ]
     },
     {
       "id": "movie-1824565",
@@ -185,7 +267,11 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "Ivw_abJcLQI"
+      "trailer": "Ivw_abJcLQI",
+      "laenge": 101,
+      "genres": [
+        28
+      ]
     },
     {
       "id": "movie-1340206",
@@ -196,7 +282,13 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "rdlOZhl-nSA"
+      "trailer": "rdlOZhl-nSA",
+      "laenge": 108,
+      "genres": [
+        80,
+        10749,
+        10402
+      ]
     },
     {
       "id": "movie-198663",
@@ -207,7 +299,14 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "64-iSYVmMVY"
+      "trailer": "64-iSYVmMVY",
+      "laenge": 113,
+      "genres": [
+        28,
+        9648,
+        878,
+        53
+      ]
     },
     {
       "id": "movie-336843",
@@ -218,7 +317,14 @@
       "gesehen": null,
       "kommentar": "",
       "hinzugefuegt": "2026-12-12",
-      "trailer": "S_9OSktlm6s"
+      "trailer": "S_9OSktlm6s",
+      "laenge": 144,
+      "genres": [
+        878,
+        28,
+        12,
+        53
+      ]
     }
   ]
 }
