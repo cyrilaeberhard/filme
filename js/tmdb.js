@@ -62,6 +62,13 @@ export async function holeStaffelnummern(schluessel, id) {
   return seasons.filter((s) => s.season_number > 0 && s.episode_count > 0).map((s) => s.season_number);
 }
 
+export async function sucheReihen(schluessel, begriff) {
+  const { results } = await anfrage(
+    schluessel, '/search/collection', { query: begriff, language: 'de-DE', include_adult: 'false' },
+  );
+  return results.map(({ id, name }) => ({ id, name }));
+}
+
 export const holeReihe = (schluessel, id) => anfrage(schluessel, `/collection/${id}`, { language: 'de-DE' });
 
 export const filmAusInfos = (infos, heute) => zuTitel({ ...infos, media_type: 'movie' }, heute);

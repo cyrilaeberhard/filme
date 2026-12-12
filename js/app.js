@@ -1,13 +1,15 @@
-import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212001934';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212001934';
-import { element } from './element.js?v=20261212001934';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212001934';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261212001934';
-import { bereiteInfosAuf } from './infos.js?v=20261212001934';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261212001934';
-import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js?v=20261212001934';
-import { erstellePlayer } from './trailer.js?v=20261212001934';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212001934';
+import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212002446';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212002446';
+import { bild } from './bild.js?v=20261212002446';
+import { element } from './element.js?v=20261212002446';
+import { beendeReihen, zeichneReihen } from './reihentab.js?v=20261212002446';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212002446';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261212002446';
+import { bereiteInfosAuf } from './infos.js?v=20261212002446';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261212002446';
+import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212002446';
+import { erstellePlayer } from './trailer.js?v=20261212002446';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212002446';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -27,17 +29,6 @@ const setze = (aenderung) => {
 };
 
 // --- Darstellung ---
-
-function bild(titel, breite) {
-  const ersatz = () => element('span', 'ohne', titel.name);
-  if (!titel.poster) return element('span', 'bild', ersatz());
-  const img = element('img');
-  img.alt = '';
-  img.loading = 'lazy';
-  img.addEventListener('error', () => img.replaceWith(ersatz()), { once: true });
-  img.src = posterUrl(titel.poster, breite);
-  return element('span', 'bild', img);
-}
 
 const typVon = (titel) => (istSerie(titel) ? 'serie' : 'film');
 const infoText = (titel) => [istSerie(titel) ? 'Serie' : 'Film', titel.jahr].filter(Boolean).join(', ');
@@ -120,17 +111,30 @@ function sichtbareKarten(sortierung) {
     .map(({ titel, grund }) => karte(titel, grund));
 }
 
+function zeichneReihenTab() {
+  zeichneReihen({
+    raster: $('#raster'),
+    melde: (text) => { $('#meldung').textContent = text; },
+    daten: { infosZu, reiheZu, sucheReihen: (begriff) => sucheReihen(liesSchluessel().tmdb, begriff) },
+    liste: zustand.liste,
+    filter: zustand.filter,
+    heute: heute(),
+    oeffne: oeffneReihe,
+  });
+}
+
 function zeichne() {
   const { liste, typ, ansicht, sortierung, geladen } = zustand;
   const vomTyp = liste.filter((t) => typVon(t) === typ);
   const merkliste = ansicht === 'merkliste';
   // Auf der Merkliste gibt es keine Noten, dort gilt stattdessen das Datum.
   const wirksam = merkliste && sortierung === 'note' ? 'datum' : sortierung;
-  const karten = sichtbareKarten(wirksam);
 
   $('#neu').hidden = !liesSchluessel().github;
   $('[data-ansicht=vorschlaege]').hidden = !liesSchluessel().github;
-  $('#sortierung').hidden = ansicht === 'vorschlaege';
+  $('[data-ansicht=reihen]').hidden = !liesSchluessel().github || typ !== 'film';
+  $('#sortierung').hidden = ansicht === 'vorschlaege' || ansicht === 'reihen';
+  $('#filter').placeholder = ansicht === 'reihen' ? 'Alle Filmreihen durchsuchen' : 'Sammlung durchsuchen';
   $('#sortierung').value = wirksam;
   $('#sortierung option[value="note"]').disabled = merkliste;
   for (const knopf of document.querySelectorAll('[data-typ]')) {
@@ -143,6 +147,9 @@ function zeichne() {
     if (anzahl) anzahl.textContent = geladen ? vomTyp.filter((t) => (t.note !== null) === gesehen).length : '';
   }
   $('#lieblinge').replaceChildren(...(ansicht === 'vorschlaege' ? zustand.schauspieler.map(personKnopf) : []));
+  beendeReihen();
+  if (ansicht === 'reihen' && geladen) return zeichneReihenTab();
+  const karten = sichtbareKarten(wirksam);
   $('#raster').replaceChildren(...karten);
   if (geladen) $('#meldung').textContent = karten.length ? '' : leerText();
 }
@@ -272,13 +279,41 @@ async function zeigeInfos(titel) {
 async function zeigeReihe(titel, sammlung) {
   const reihe = findeUniversum(titel.id) ?? (sammlung && await reiheZu(sammlung.id).catch(() => null));
   if (zustand.offen !== titel || !reihe || reihe.erscheinung.length < 2) return;
+  zeigeReihenansicht(reihe, titel.id);
+}
+
+function zeigeReihenansicht(reihe, aktuell) {
   $('#detail-reihe').replaceChildren(erstelleReihenansicht({
     reihe,
     liste: zustand.liste,
-    aktuell: titel.id,
+    aktuell,
     heute: heute(),
     oeffne: (film) => oeffneAusReihe(film, reihe),
   }));
+}
+
+// Eine Reihe ohne bestimmten Film öffnen, aus dem Tab «Reihen».
+async function oeffneReihe(eintrag) {
+  zustand = { ...zustand, offen: eintrag };
+  $('#detail-name').textContent = eintrag.name;
+  $('#detail-info').textContent = 'Reihe wird geladen …';
+  ['#trailer', '#detail-infos', '#detail-beschreibung', '#detail-reihe', '#detail-staffeln', '#detail-kommentar', '#detail-fehler']
+    .forEach((feld) => $(feld).replaceChildren());
+  $('#ansehen').hidden = false;
+  formular.hidden = true;
+  $('#bearbeiten').hidden = true;
+  $('#vorschlag-merken').hidden = true;
+  $('#detail').showModal();
+  try {
+    const reihe = await eintrag.lade();
+    if (zustand.offen !== eintrag) return;
+    $('#detail-info').textContent = 'Tippe einen Film an, um den Trailer zu sehen.';
+    zeigeReihenansicht(reihe, null);
+  } catch (fehler) {
+    if (zustand.offen !== eintrag) return;
+    $('#detail-info').textContent = '';
+    $('#detail-fehler').textContent = `Die Reihe lässt sich nicht laden. ${fehler.message}`;
+  }
 }
 
 async function oeffneAusReihe(film, reihe) {
@@ -523,7 +558,10 @@ $('#noten').append(...Array.from({ length: 10 }, (_, i) => {
 $('#filter').addEventListener('input', (e) => setze({ filter: e.target.value }));
 $('#sortierung').addEventListener('change', (e) => setze({ sortierung: e.target.value }));
 document.querySelectorAll('[data-typ]').forEach((k) =>
-  k.addEventListener('click', () => setze({ typ: k.dataset.typ })));
+  k.addEventListener('click', () => setze({
+    typ: k.dataset.typ,
+    ansicht: k.dataset.typ === 'serie' && zustand.ansicht === 'reihen' ? 'gesehen' : zustand.ansicht,
+  })));
 document.querySelectorAll('[data-ansicht]').forEach((k) =>
   k.addEventListener('click', () => setze({ ansicht: k.dataset.ansicht })));
 document.querySelectorAll('[data-schliessen]').forEach((k) =>

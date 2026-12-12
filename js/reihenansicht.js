@@ -1,5 +1,5 @@
-import { element, knopf } from './element.js?v=20261212001934';
-import { mitStand } from './reihen.js?v=20261212001934';
+import { element, knopf } from './element.js?v=20261212002446';
+import { mitStand } from './reihen.js?v=20261212002446';
 
 const ORDNUNGEN = { erscheinung: 'Nach Erscheinung (empfohlen)', handlung: 'Nach Handlung' };
 
@@ -43,7 +43,7 @@ export function erstelleReihenansicht({ reihe, liste, aktuell, heute, oeffne }) 
       ...(reihe.handlung ? [wahl] : []),
       filme,
     );
-    const hier = filme.querySelector('[aria-current]');
+    const hier = filme.querySelector('[aria-current]') ?? filme.querySelector('.naechster');
     if (hier) filme.scrollTop = hier.offsetTop - filme.clientHeight / 3;
   };
   // Scrollen geht erst, wenn die Liste auf der Seite steht.

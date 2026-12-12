@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212001934';
-import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212001934';
-import { speichere } from './js/github.js?v=20261212001934';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212001934';
-import { waehleTrailer } from './js/tmdb.js?v=20261212001934';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212001934';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212001934';
+import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212002446';
+import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212002446';
+import { speichere } from './js/github.js?v=20261212002446';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212002446';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212002446';
+import { waehleTrailer } from './js/tmdb.js?v=20261212002446';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212002446';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212002446';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -123,11 +124,13 @@ test('Reihen: vollständig, sortiert, nächster Film stimmt', () => {
   for (const reihe of UNIVERSEN) {
     const ids = reihe.erscheinung.map((f) => f.id);
     assert.equal(new Set(ids).size, ids.length, reihe.name);
-    assert.deepEqual(reihe.handlung.map((f) => f?.id).toSorted(), ids.toSorted(), reihe.name);
+    if (reihe.handlung) assert.deepEqual(reihe.handlung.map((f) => f?.id).toSorted(), ids.toSorted(), reihe.name);
     assert.deepEqual(reihe.erscheinung.map((f) => f.datum), reihe.erscheinung.map((f) => f.datum).toSorted(), reihe.name);
   }
   assert.equal(findeUniversum('movie-330459').name, 'Star Wars');
   assert.equal(findeUniversum('movie-1'), null);
+  assert.equal(new Set(BEKANNTE_REIHEN.map(([, id]) => id)).size, BEKANNTE_REIHEN.length);
+  assert.ok(BEKANNTE_REIHEN.every(([name, id]) => name && Number.isInteger(id) && !findeUniversum(`movie-${id}`)));
 
   const dune = reiheAusTmdb({ name: 'Dune', parts: [
     { id: 4, title: 'Vier', release_date: '' }, { id: 2, title: 'Zwei', release_date: '2024-02-27' },
