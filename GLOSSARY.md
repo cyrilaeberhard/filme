@@ -24,6 +24,10 @@ _Avoid_: Teaser, Clip, Video
 Die Titel, die noch nicht gesehen wurden, aber gesehen werden sollen. Titel auf der Merkliste haben keine Bewertung; mit der Bewertung verlässt ein Titel die Merkliste.
 _Avoid_: Watchlist, Favoriten
 
+**Reihe**:
+Zusammengehörige Filme mit einer Reihenfolge zum Schauen: nach Erscheinung oder nach Handlung.
+_Avoid_: Franchise, Saga, Universum
+
 **Vorschlag**:
 Ein Titel ausserhalb der Sammlung, der zu den Bewertungen, zur Merkliste und zu den Lieblingsschauspielern des Besitzers passt. Besucher sehen keine Vorschläge.
 _Avoid_: Empfehlung, Tipp

@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212001324';
-import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212001324';
-import { speichere } from './js/github.js?v=20261212001324';
-import { waehleTrailer } from './js/tmdb.js?v=20261212001324';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212001324';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212001324';
+import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212001934';
+import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212001934';
+import { speichere } from './js/github.js?v=20261212001934';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212001934';
+import { waehleTrailer } from './js/tmdb.js?v=20261212001934';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212001934';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212001934';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -116,6 +117,28 @@ test('Infos: Film und Serie, fehlende Angaben fallen weg', () => {
   }, true);
   assert.deepEqual(serie.angaben, [['Umfang', '1 Staffel, 8 Folgen, abgeschlossen'], ['Folgenlänge', '50 Min.']]);
   assert.deepEqual(bereiteInfosAuf({}, false), { angaben: [], besetzung: [], beschreibung: '' });
+});
+
+test('Reihen: vollständig, sortiert, nächster Film stimmt', () => {
+  for (const reihe of UNIVERSEN) {
+    const ids = reihe.erscheinung.map((f) => f.id);
+    assert.equal(new Set(ids).size, ids.length, reihe.name);
+    assert.deepEqual(reihe.handlung.map((f) => f?.id).toSorted(), ids.toSorted(), reihe.name);
+    assert.deepEqual(reihe.erscheinung.map((f) => f.datum), reihe.erscheinung.map((f) => f.datum).toSorted(), reihe.name);
+  }
+  assert.equal(findeUniversum('movie-330459').name, 'Star Wars');
+  assert.equal(findeUniversum('movie-1'), null);
+
+  const dune = reiheAusTmdb({ name: 'Dune', parts: [
+    { id: 4, title: 'Vier', release_date: '' }, { id: 2, title: 'Zwei', release_date: '2024-02-27' },
+    { id: 3, title: 'Drei', release_date: '2026-12-16' }, { id: 1, title: 'Eins', release_date: '2021-09-15' },
+  ] });
+  const stand = (liste, heute) => mitStand(dune.erscheinung, liste, heute);
+  const gesehen = [titel('movie-1', note(8)), titel('movie-2')];
+  assert.deepEqual(stand(gesehen, '2026-12-12').eintraege.map((f) => f.id), ['movie-1', 'movie-2', 'movie-3', 'movie-4']);
+  assert.equal(stand(gesehen, '2026-12-12').naechster.id, 'movie-2');
+  assert.equal(stand([titel('movie-1', note(8)), titel('movie-2', note(9))], '2026-12-12').naechster, null);
+  assert.equal(stand([titel('movie-1', note(8)), titel('movie-2', note(9))], '2026-12-16').naechster.id, 'movie-3');
 });
 
 test('Schauspieler markieren und entfernen', () => {

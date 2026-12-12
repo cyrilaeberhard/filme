@@ -119,6 +119,22 @@ dialog::backdrop { background: rgb(8 4 7 / .8); }
 #detail-staffeln li { padding: .3rem .7rem; background: var(--flaeche); border-radius: .4rem; color: var(--leise); font-size: .9rem; }
 #detail-staffeln b { margin-left: .5rem; color: var(--licht); }
 .klein { font-size: .9rem; }
+.klein[aria-pressed="true"] { background: var(--text); color: var(--grund); }
+h3 { font: 700 1.35rem/1.1 var(--schmal); }
+#detail-reihe { width: 100%; }
+#detail-reihe:empty { display: none; }
+.reihe { display: grid; gap: .6rem; }
+.reihe ol { position: relative; max-height: 22rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; counter-reset: folge; border: 1px solid var(--linie); border-radius: .4rem; }
+.reihe li { counter-increment: folge; }
+.reihe li + li { border-top: 1px solid var(--linie); }
+.folge { position: relative; display: block; width: 100%; padding: .5rem .8rem .5rem 3rem; border: 0; border-radius: 0; background: none; text-align: left; }
+.folge::before { content: counter(folge); position: absolute; left: .8rem; color: var(--leise); font: 700 1.3rem/1.2 var(--schmal); }
+.folge:focus-visible { outline-offset: -3px; }
+.folge .name { margin: 0; }
+.folge .info { display: block; }
+.reihe .gesehen .name { color: var(--leise); font-weight: 400; }
+.reihe [aria-current] { background: var(--flaeche); }
+.reihe .naechster .name, .reihe .naechster .folge::before { color: var(--licht); }
 summary { cursor: pointer; padding: .6rem 0; }
 #staffelmeldung { color: var(--leise); font-size: .9rem; }
 #staffelliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .7rem; padding-top: .4rem; }

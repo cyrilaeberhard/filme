@@ -1,10 +1,13 @@
-import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212001324';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212001324';
-import { bereiteInfosAuf } from './infos.js?v=20261212001324';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261212001324';
-import { holeEmpfehlungen, holeInfos, holeRollen, holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js?v=20261212001324';
-import { erstellePlayer } from './trailer.js?v=20261212001324';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212001324';
+import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212001934';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212001934';
+import { element } from './element.js?v=20261212001934';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212001934';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261212001934';
+import { bereiteInfosAuf } from './infos.js?v=20261212001934';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261212001934';
+import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, posterUrl, sucheTitel } from './tmdb.js?v=20261212001934';
+import { erstellePlayer } from './trailer.js?v=20261212001934';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212001934';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -24,13 +27,6 @@ const setze = (aenderung) => {
 };
 
 // --- Darstellung ---
-
-function element(name, klasse, ...kinder) {
-  const knoten = document.createElement(name);
-  if (klasse) knoten.className = klasse;
-  knoten.append(...kinder);
-  return knoten;
-}
 
 function bild(titel, breite) {
   const ersatz = () => element('span', 'ohne', titel.name);
@@ -199,6 +195,7 @@ const rollenVon = {
   film: einmalProId((id) => holeRollen(liesSchluessel().tmdb, id, 'film', heute())),
   serie: einmalProId((id) => holeRollen(liesSchluessel().tmdb, id, 'serie', heute())),
 };
+const reiheZu = einmalProId(async (id) => reiheAusTmdb(await holeReihe(liesSchluessel().tmdb, id)));
 const infosZu = einmalProId((id) => holeInfos(liesSchluessel().tmdb, id));
 
 async function aktualisiereVorschlaege() {
@@ -259,14 +256,39 @@ async function zeigeInfos(titel) {
     $('#detail-beschreibung').textContent = beschreibung;
   };
   zeichneInfos([], [], '');
+  $('#detail-reihe').replaceChildren();
   if (!liesSchluessel().tmdb) return;
   let infos;
   try {
-    infos = bereiteInfosAuf(await infosZu(titel.id), istSerie(titel));
+    const roh = await infosZu(titel.id);
+    infos = bereiteInfosAuf(roh, istSerie(titel));
+    if (!istSerie(titel)) zeigeReihe(titel, roh.belongs_to_collection);
   } catch {
     infos = { angaben: [], besetzung: [], beschreibung: 'Die Infos lassen sich nicht laden.' };
   }
   if (zustand.offen === titel) zeichneInfos(infos.angaben, infos.besetzung, infos.beschreibung);
+}
+
+async function zeigeReihe(titel, sammlung) {
+  const reihe = findeUniversum(titel.id) ?? (sammlung && await reiheZu(sammlung.id).catch(() => null));
+  if (zustand.offen !== titel || !reihe || reihe.erscheinung.length < 2) return;
+  $('#detail-reihe').replaceChildren(erstelleReihenansicht({
+    reihe,
+    liste: zustand.liste,
+    aktuell: titel.id,
+    heute: heute(),
+    oeffne: (film) => oeffneAusReihe(film, reihe),
+  }));
+}
+
+async function oeffneAusReihe(film, reihe) {
+  const vorher = zustand.offen;
+  try {
+    const titel = zustand.liste.find((t) => t.id === film.id) ?? filmAusInfos(await infosZu(film.id), heute());
+    if (zustand.offen === vorher && $('#detail').open) oeffneDetail(titel, `Teil der Reihe «${reihe.name}»`);
+  } catch (fehler) {
+    $('#detail-fehler').textContent = `«${film.name}» lässt sich nicht öffnen. ${fehler.message}`;
+  }
 }
 
 function staffelFeld(nummer, note) {
@@ -327,7 +349,7 @@ function oeffneDetail(gewaehlt, grund) {
   zustand = { ...zustand, offen: titel };
   $('#detail-name').textContent = titel.name;
   $('#detail-info').textContent = [infoText(titel), note, gesehen].filter(Boolean).join(', ');
-  $('#detail-kommentar').textContent = grund ?? (titel.kommentar && `Kommentar: ${titel.kommentar}`);
+  $('#detail-kommentar').textContent = (!vorhanden && grund) || (titel.kommentar && `Kommentar: ${titel.kommentar}`);
   $('#vorschlag-merken').hidden = !grund || Boolean(vorhanden);
   $('#detail-staffeln').replaceChildren(
     ...(titel.staffeln ?? []).map((s) => element('li', '', `Staffel ${s.nummer}`, element('b', '', String(s.note)))));
@@ -349,7 +371,8 @@ function oeffneDetail(gewaehlt, grund) {
   } else {
     bearbeite(titel);
   }
-  $('#detail').showModal();
+  if (!$('#detail').open) $('#detail').showModal();
+  $('#detail').scrollTop = 0;
 }
 
 async function mitTrailer(titel) {
