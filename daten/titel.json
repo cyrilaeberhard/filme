@@ -325,6 +325,23 @@
         12,
         53
       ]
+    },
+    {
+      "id": "movie-27205",
+      "name": "Inception",
+      "jahr": "2010",
+      "poster": "/t5WUY5ZSxwVIVExaMZmmIj88BKA.jpg",
+      "note": 10,
+      "gesehen": "2023-11-24",
+      "kommentar": "damn",
+      "hinzugefuegt": "2026-12-12",
+      "genres": [
+        28,
+        878,
+        80
+      ],
+      "trailer": "Jvurpf91omw",
+      "laenge": 148
     }
   ]
 }
