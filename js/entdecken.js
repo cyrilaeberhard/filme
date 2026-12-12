@@ -1,10 +1,10 @@
 // Der Tab «Entdecken»: eine Suche für Titel und Reihen. Ohne Suchbegriff stehen dort
 // persönliche Vorschläge, angefangene Reihen und bekannte Reihen zum Stöbern.
-import { bild } from './bild.js?v=20261212003024';
-import { element, knopf } from './element.js?v=20261212003024';
-import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261212003024';
-import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261212003024';
-import { istSerie } from './sammlung.js?v=20261212003024';
+import { bild } from './bild.js?v=20261212144155';
+import { element, knopf } from './element.js?v=20261212144155';
+import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261212144155';
+import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261212144155';
+import { istSerie } from './sammlung.js?v=20261212144155';
 
 const SUCHPAUSE = 300;
 const VORSCHLAEGE_KURZ = 8;
@@ -86,7 +86,7 @@ function titelTreffer(treffer, { liste, typ, titelKarte }) {
     const vorhanden = liste.find((t) => t.id === gefunden.id);
     const art = istSerie(gefunden) ? 'Serie' : 'Film';
     const stand = vorhanden && (vorhanden.note === null ? 'auf der Merkliste' : 'schon bewertet');
-    return { knoten: titelKarte(vorhanden ?? gefunden, [art, stand].filter(Boolean).join(', ')) };
+    return { knoten: titelKarte(vorhanden ?? gefunden, undefined, [art, stand].filter(Boolean).join(', ')) };
   });
 }
 

@@ -13,6 +13,14 @@ export function alsDauer(minuten) {
 const namen = (personen = [], anzahl = 4) => personen.slice(0, anzahl).map((p) => p.name).join(', ');
 const anzahl = (n, einzahl, mehrzahl) => (n ? `${n} ${n === 1 ? einzahl : mehrzahl}` : '');
 
+// Anbieter in der Schweiz, im Abo oder gratis. Leihen und Kaufen zählen nicht.
+const laeuftBei = (daten) => {
+  const anbieter = daten['watch/providers'];
+  if (!anbieter) return '';
+  const { flatrate = [], free = [] } = anbieter.results?.CH ?? {};
+  return [...new Set([...flatrate, ...free].map((a) => a.provider_name))].join(', ') || 'Kein Abo in der Schweiz bekannt';
+};
+
 const filmAngaben = (d) => [
   ['Länge', alsDauer(d.runtime)],
   ['Regie', namen(d.credits?.crew?.filter((p) => p.job === 'Director'))],
@@ -31,6 +39,7 @@ const serienAngaben = (d) => [
 // Leere Angaben fallen weg, TMDB kennt nicht zu jedem Titel alles.
 export const bereiteInfosAuf = (daten, serie) => ({
   angaben: [
+    ['Läuft bei', laeuftBei(daten)],
     ...(serie ? serienAngaben(daten) : filmAngaben(daten)),
     ['Genre', namen(daten.genres)],
     ['TMDB-Wertung', daten.vote_count ? `${daten.vote_average.toFixed(1)} von 10` : ''],

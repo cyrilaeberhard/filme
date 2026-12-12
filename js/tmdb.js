@@ -73,7 +73,7 @@ export const holeReihe = (schluessel, id) => anfrage(schluessel, `/collection/${
 export const filmAusInfos = (infos, heute) => zuTitel({ ...infos, media_type: 'movie' }, heute);
 
 export const holeInfos = (schluessel, id) =>
-  anfrage(schluessel, `/${id.replace('-', '/')}`, { language: 'de-DE', append_to_response: 'credits' });
+  anfrage(schluessel, `/${id.replace('-', '/')}`, { language: 'de-DE', append_to_response: 'credits,watch/providers' });
 
 const zuTreffer = (t, art, heute) => ({
   titel: zuTitel({ ...t, media_type: art }, heute),

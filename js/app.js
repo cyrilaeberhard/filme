@@ -1,15 +1,15 @@
-import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212003024';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212003024';
-import { bild } from './bild.js?v=20261212003024';
-import { element } from './element.js?v=20261212003024';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261212003024';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212003024';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261212003024';
-import { bereiteInfosAuf } from './infos.js?v=20261212003024';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261212003024';
-import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212003024';
-import { erstellePlayer } from './trailer.js?v=20261212003024';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212003024';
+import { bewerte, entferne, ergaenzeTrailer, istSerie, merke, waehleAus } from './sammlung.js?v=20261212144155';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261212144155';
+import { bild } from './bild.js?v=20261212144155';
+import { element } from './element.js?v=20261212144155';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261212144155';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261212144155';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261212144155';
+import { bereiteInfosAuf } from './infos.js?v=20261212144155';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261212144155';
+import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261212144155';
+import { erstellePlayer } from './trailer.js?v=20261212144155';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './vorschlaege.js?v=20261212144155';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -33,7 +33,8 @@ const setze = (aenderung) => {
 const typVon = (titel) => (istSerie(titel) ? 'serie' : 'film');
 const infoText = (titel) => [istSerie(titel) ? 'Serie' : 'Film', titel.jahr].filter(Boolean).join(', ');
 
-function karte(titel, grund) {
+// auszug: Text auf der Karte, falls er nicht auch im Detail als Grund stehen soll.
+function karte(titel, grund, auszug = grund ?? titel.kommentar) {
   const poster = bild(titel);
   const knopf = element('button', 'karte', poster, element('span', 'name', titel.name), element('span', 'info', titel.jahr ?? ''));
   if (titel.note !== null) {
@@ -42,7 +43,6 @@ function karte(titel, grund) {
     note.setAttribute('role', 'img');
     poster.append(note);
   }
-  const auszug = grund ?? titel.kommentar;
   if (auszug) knopf.append(element('span', 'auszug', auszug));
   knopf.type = 'button';
   knopf.addEventListener('click', () => oeffneDetail(titel, grund));

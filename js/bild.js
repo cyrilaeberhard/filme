@@ -1,5 +1,5 @@
-import { element } from './element.js?v=20261212003024';
-import { posterUrl } from './tmdb.js?v=20261212003024';
+import { element } from './element.js?v=20261212144155';
+import { posterUrl } from './tmdb.js?v=20261212144155';
 
 // Poster, oder der Name als Ersatz, wenn es keines gibt oder es nicht lädt.
 export function bild({ name, poster }, breite) {

@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212003024';
-import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212003024';
-import { speichere } from './js/github.js?v=20261212003024';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212003024';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212003024';
-import { waehleTrailer } from './js/tmdb.js?v=20261212003024';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212003024';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212003024';
+import { bewerte, ergaenzeTrailer, merke, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212144155';
+import { alsDauer, bereiteInfosAuf } from './js/infos.js?v=20261212144155';
+import { speichere } from './js/github.js?v=20261212144155';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212144155';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212144155';
+import { waehleTrailer } from './js/tmdb.js?v=20261212144155';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212144155';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleQuellen } from './js/vorschlaege.js?v=20261212144155';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -118,6 +118,16 @@ test('Infos: Film und Serie, fehlende Angaben fallen weg', () => {
   }, true);
   assert.deepEqual(serie.angaben, [['Umfang', '1 Staffel, 8 Folgen, abgeschlossen'], ['Folgenlänge', '50 Min.']]);
   assert.deepEqual(bereiteInfosAuf({}, false), { angaben: [], besetzung: [], beschreibung: '' });
+});
+
+test('Läuft bei: Schweizer Abos und Gratisanbieter, ohne Doppelte und Leihe', () => {
+  const laeuftBei = (results) => bereiteInfosAuf({ 'watch/providers': { results } }, false).angaben;
+  const netflix = { provider_name: 'Netflix' };
+  assert.deepEqual(
+    laeuftBei({ CH: { flatrate: [netflix], free: [netflix, { provider_name: 'Play Suisse' }], rent: [{ provider_name: 'Apple TV' }] } }),
+    [['Läuft bei', 'Netflix, Play Suisse']],
+  );
+  assert.deepEqual(laeuftBei({ DE: { flatrate: [netflix] } }), [['Läuft bei', 'Kein Abo in der Schweiz bekannt']]);
 });
 
 test('Reihen: vollständig, sortiert, nächster Film stimmt', () => {
