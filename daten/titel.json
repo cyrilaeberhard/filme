@@ -527,6 +527,23 @@
         16
       ],
       "trailer": null
+    },
+    {
+      "id": "movie-37724",
+      "name": "James Bond 007 - Skyfall",
+      "jahr": "2012",
+      "poster": "/AkpcDSA2NQb0tlNyOs2h00qX0K0.jpg",
+      "note": 8,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        12,
+        53
+      ],
+      "trailer": "6kw1UVovByw",
+      "laenge": 143
     }
   ]
 }
