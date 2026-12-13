@@ -629,6 +629,23 @@
       ],
       "trailer": "gMXuLObYidM",
       "laenge": 117
+    },
+    {
+      "id": "movie-668",
+      "name": "James Bond 007 - Im Geheimdienst Ihrer Majestät",
+      "jahr": "1969",
+      "poster": "/6DBLzErXDrPSqUEXSUDk0IQslLv.jpg",
+      "note": 5,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "U_-nD5r8dc0",
+      "laenge": 142
     }
   ]
 }
