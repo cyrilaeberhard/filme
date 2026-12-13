@@ -2607,6 +2607,325 @@
       ],
       "trailer": "HSzx-zryEgM",
       "laenge": 115
+    },
+    {
+      "id": "movie-1359",
+      "name": "American Psycho",
+      "jahr": "2000",
+      "poster": "/5Tx1PH4mejIhvC5mtAc94FtgueF.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        53,
+        18,
+        80
+      ],
+      "trailer": "5YnGhW4UEhc",
+      "laenge": 102
+    },
+    {
+      "id": "movie-594634",
+      "name": "Dem Horizont so nah",
+      "jahr": "2019",
+      "poster": "/c8K79975Xtoy0i715QLZVpIoPDe.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        10749,
+        18
+      ],
+      "trailer": null,
+      "laenge": 117
+    },
+    {
+      "id": "movie-1062722",
+      "name": "Frankenstein",
+      "jahr": "2025",
+      "poster": "/8p3WYNFIP6v4WfIL1JM3cwQzeV2.jpg",
+      "note": 9,
+      "gesehen": "2026-02-14",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18,
+        14,
+        27
+      ],
+      "trailer": "8aulMPhE12g",
+      "laenge": 149
+    },
+    {
+      "id": "movie-76493",
+      "name": "Der Diktator",
+      "jahr": "2012",
+      "poster": "/drOn9dDn8uIigE5cd18ZDqLWfaJ.jpg",
+      "note": 7,
+      "gesehen": "2026-02-04",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        35
+      ],
+      "trailer": "cYplvwBvGA4",
+      "laenge": 83
+    },
+    {
+      "id": "movie-1140066",
+      "name": "Paradise",
+      "jahr": "2023",
+      "poster": "/yGz88hNPcHUJkUx7MPm0Ue6GZt7.jpg",
+      "note": 7,
+      "gesehen": "2025-12-22",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        878,
+        53
+      ],
+      "trailer": "EikCPQ7Zc8U",
+      "laenge": 119
+    },
+    {
+      "id": "movie-1372",
+      "name": "Blood Diamond",
+      "jahr": "2006",
+      "poster": "/tnLxPpajkbVdbQl5B9CuD7sSpz9.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18,
+        53,
+        28
+      ],
+      "trailer": "stEtrTrDlrw",
+      "laenge": 143
+    },
+    {
+      "id": "movie-578",
+      "name": "Der weiße Hai",
+      "jahr": "1975",
+      "poster": "/jkchPeYVLZkGg40Co7t3FC0FUti.jpg",
+      "note": 5,
+      "gesehen": "2025-12-06",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        27,
+        53,
+        12
+      ],
+      "trailer": "N9hzLQUGr34",
+      "laenge": 124
+    },
+    {
+      "id": "movie-661374",
+      "name": "Glass Onion: A Knives Out Mystery",
+      "jahr": "2022",
+      "poster": "/oprUVNuV1aLeB7fffHqCNcrs1uT.jpg",
+      "note": 7,
+      "gesehen": "2025-11-02",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        35,
+        80,
+        9648
+      ],
+      "trailer": "gj5ibYSz8C0",
+      "laenge": 139
+    },
+    {
+      "id": "movie-433249",
+      "name": "IO",
+      "jahr": "2019",
+      "poster": "/pZJyETRgfu9iUwvdiDDpD55CYIK.jpg",
+      "note": 6,
+      "gesehen": "2025-09-12",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        878
+      ],
+      "trailer": "y3GLhAumiec",
+      "laenge": 96
+    },
+    {
+      "id": "movie-890825",
+      "name": "14 Gipfel - Nichts ist unmöglich",
+      "jahr": "2021",
+      "poster": "/imX4D0fgYOwNMA33vVpVxaaZdM4.jpg",
+      "note": 8,
+      "gesehen": "2025-07-28",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        99
+      ],
+      "trailer": "8QH5hBOoz08",
+      "laenge": 101
+    },
+    {
+      "id": "movie-453395",
+      "name": "Doctor Strange in the Multiverse of Madness",
+      "jahr": "2022",
+      "poster": "/nRDLWnkyMpG2OnI9ZsV11y7Dh28.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        14,
+        28,
+        12
+      ],
+      "trailer": "aWzlQ2N6qqg",
+      "laenge": 126
+    },
+    {
+      "id": "movie-9732",
+      "name": "Der König der Löwen 2 - Simbas Königreich",
+      "jahr": "1998",
+      "poster": "/vVel8ftJbNnfVrlLPO7n57YF9sv.jpg",
+      "note": 4,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        16,
+        18,
+        10751,
+        10749
+      ],
+      "trailer": "aylCi6thmHM",
+      "laenge": 81
+    },
+    {
+      "id": "movie-283995",
+      "name": "Guardians of the Galaxy Vol. 2",
+      "jahr": "2017",
+      "poster": "/ckujEWphKR2NG3vLLhUaLzJEGny.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        878,
+        12,
+        28
+      ],
+      "trailer": "dW1BIid8Osg",
+      "laenge": 137
+    },
+    {
+      "id": "movie-10195",
+      "name": "Thor",
+      "jahr": "2011",
+      "poster": "/wtHxoL3zFjIrjZBCGlRTb8ao1IW.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        14,
+        28
+      ],
+      "trailer": "JOddp-nlNvQ",
+      "laenge": 115
+    },
+    {
+      "id": "movie-284053",
+      "name": "Thor: Tag der Entscheidung",
+      "jahr": "2017",
+      "poster": "/8etFULS6CRN39vvXykQH1mUD1yB.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        12,
+        35,
+        878
+      ],
+      "trailer": "ue80QwXMRHg",
+      "laenge": 131
+    },
+    {
+      "id": "movie-135397",
+      "name": "Jurassic World",
+      "jahr": "2015",
+      "poster": "/7eXUkEqEpzKYDLfftEyS1Qbq7H4.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        878,
+        53,
+        28
+      ],
+      "trailer": "RFinNxS5KN4",
+      "laenge": 124
+    },
+    {
+      "id": "movie-102899",
+      "name": "Ant-Man",
+      "jahr": "2015",
+      "poster": "/myC8VQDoWIFq2WAnu9AAyJVTQRH.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        878,
+        12,
+        28
+      ],
+      "trailer": "xInh3VhAWs8",
+      "laenge": 117
+    },
+    {
+      "id": "movie-346364",
+      "name": "Es",
+      "jahr": "2017",
+      "poster": "/xrqfuDX1Ei4gdjcpYPufTWjBcVN.jpg",
+      "note": 3,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        27,
+        53,
+        18
+      ],
+      "trailer": "xKJmEC5ieOk",
+      "laenge": 135
+    },
+    {
+      "id": "movie-329865",
+      "name": "Arrival",
+      "jahr": "2016",
+      "poster": "/4gUgPIhPBoamMdbvqHyjMmb2K60.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18,
+        878,
+        9648
+      ],
+      "trailer": "tFMo3UJ4B4g",
+      "laenge": 116
     }
   ]
 }
