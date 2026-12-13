@@ -361,6 +361,23 @@
       ],
       "trailer": "CHekzSiZjrY",
       "laenge": 194
+    },
+    {
+      "id": "movie-954",
+      "name": "Mission: Impossible",
+      "jahr": "1996",
+      "poster": "/dNClI7niLaky8fS96fO5JF2UvgR.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "L8Pbjh4EZRk",
+      "laenge": 110
     }
   ]
 }
