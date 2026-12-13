@@ -2383,6 +2383,23 @@
       ],
       "trailer": "2b6SeTrXd8Y",
       "laenge": 118
+    },
+    {
+      "id": "movie-435",
+      "name": "The Day After Tomorrow",
+      "jahr": "2004",
+      "poster": "/fFd0762dYqehOUxgbNzulSKqRR2.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        878,
+        53,
+        12
+      ],
+      "trailer": "HUBDFoMNXzA",
+      "laenge": 124
     }
   ]
 }
