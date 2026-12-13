@@ -1183,6 +1183,22 @@
       ],
       "trailer": "pyM3z73oMAk",
       "laenge": 110
+    },
+    {
+      "id": "movie-829560",
+      "name": "365 Days - Noch ein Tag",
+      "jahr": "2022",
+      "poster": "/6IMnuSoCsXzw1UzVsLpkDcQe1w6.jpg",
+      "note": 1,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        10749,
+        18
+      ],
+      "trailer": "iXdw5wYI4cY",
+      "laenge": 114
     }
   ]
 }
