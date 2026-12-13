@@ -4,32 +4,10 @@
       "datum": "2026-12-14",
       "kandidaten": [
         {
-          "id": "movie-1576",
-          "name": "Resident Evil",
-          "jahr": "2002",
-          "poster": "/bcmBP1rR2YNfacBHIU1a2tB5ILO.jpg"
-        }
-      ]
-    },
-    {
-      "datum": "2026-12-14",
-      "kandidaten": [
-        {
           "id": "movie-1265609",
           "name": "War Machine",
           "jahr": "2026",
           "poster": "/sNnIZ06lIU8TnnlOT7tK87C9bPj.jpg"
-        }
-      ]
-    },
-    {
-      "datum": "2026-12-14",
-      "kandidaten": [
-        {
-          "id": "movie-760741",
-          "name": "Beast - Jäger ohne Gnade",
-          "jahr": "2022",
-          "poster": "/6ey3B3DR6A82oL0nxhTShdLn1ie.jpg"
         }
       ]
     },
