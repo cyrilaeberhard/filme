@@ -2400,6 +2400,23 @@
       ],
       "trailer": "HUBDFoMNXzA",
       "laenge": 124
+    },
+    {
+      "id": "movie-170",
+      "name": "28 Days Later",
+      "jahr": "2002",
+      "poster": "/7mSUDqA2Iwn1asMrPVl9FVapik3.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        27,
+        53,
+        878
+      ],
+      "trailer": "mWEhfF27O0c",
+      "laenge": 113
     }
   ]
 }
