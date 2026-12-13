@@ -86,6 +86,10 @@ export const filmAusInfos = (infos, heute) => zuTitel({ ...infos, media_type: 'm
 export const holeInfos = (schluessel, id) =>
   anfrage(schluessel, `/${id.replace('-', '/')}`, { language: 'de-DE', append_to_response: 'credits,watch/providers' });
 
+// Was passung.js braucht.
+export const holeMerkmale = (schluessel, id) =>
+  anfrage(schluessel, `/${id.replace('-', '/')}`, { language: 'de-DE', append_to_response: 'credits,recommendations' });
+
 const zuTreffer = (t, art, heute) => ({
   titel: zuTitel({ ...t, media_type: art }, heute),
   schnitt: t.vote_average,

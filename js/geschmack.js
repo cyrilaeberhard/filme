@@ -1,4 +1,4 @@
-import { GENRES } from './genres.js?v=20261213180112';
+import { GENRES } from './genres.js?v=20261213181218';
 
 // So viele gedachte Durchschnittsnoten zählen bei jedem Genre mit. Sonst würde ein einzelner Film zu viel entscheiden.
 const DAEMPFUNG = 2;
@@ -7,7 +7,7 @@ const DAEMPFUNG = 2;
 const BELIEBT = 0.3;
 
 // Vergleicht die Noten pro Genre mit der eigenen Durchschnittsnote.
-function baueVorlieben(liste) {
+export function baueVorlieben(liste) {
   const bewertet = liste.filter((t) => t.note !== null && t.genres?.length);
   const schnitt = bewertet.reduce((summe, t) => summe + t.note, 0) / (bewertet.length || 1);
   return new Map(Object.keys(GENRES).map(Number).map((genre) => {

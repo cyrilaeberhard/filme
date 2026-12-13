@@ -148,6 +148,7 @@ h3 { font: 700 1.35rem/1.1 var(--schmal); }
 #detail-reihe:empty, #detail-aehnlich:empty { display: none; }
 .filmografie h3 { margin: 1.2rem 0 .7rem; }
 .filmografie ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(7rem, 30%), 1fr)); gap: 1rem .8rem; }
+.passung { position: absolute; bottom: .5rem; left: .5rem; padding: .2rem .55rem; border: 1px solid var(--licht); border-radius: 1rem; background: rgb(22 13 19 / .85); color: var(--licht); font-size: .9rem; }
 .filmografie .note { font-size: 2.5rem; }
 .filmografie .ohne { padding: .4rem; font-size: 1rem; }
 .heute { display: grid; gap: 1rem; justify-items: start; }
