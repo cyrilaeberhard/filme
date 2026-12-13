@@ -1,3 +1,15 @@
 {
-  "importiert": []
+  "importiert": [
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "tv-69740",
+          "name": "Ozark",
+          "jahr": "2017",
+          "poster": "/pCGyPVrI9Fzw6rE1Pvi4BIXF6ET.jpg"
+        }
+      ]
+    }
+  ]
 }
