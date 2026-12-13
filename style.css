@@ -150,6 +150,14 @@ h3 { font: 700 1.35rem/1.1 var(--schmal); }
 .filmografie ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(7rem, 30%), 1fr)); gap: 1rem .8rem; }
 .filmografie .note { font-size: 2.5rem; }
 .filmografie .ohne { padding: .4rem; font-size: 1rem; }
+.heute { display: grid; gap: 1rem; justify-items: start; }
+.heute ul { width: 100%; grid-template-columns: repeat(3, 1fr); }
+.heute .auszug { display: block; white-space: pre-line; color: var(--leise); }
+.frage { display: flex; flex-wrap: wrap; gap: .4rem; }
+.frage legend { margin-bottom: .4rem; }
+.entscheid { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .5rem; }
+.entscheid button { padding: 0; font-size: 1.2rem; }
+.unsicher { display: flex; flex-wrap: wrap; gap: .4rem; padding-bottom: .9rem; border-bottom: 1px solid var(--linie); }
 #detail-aehnlich { width: 100%; min-width: 0; }
 #detail-aehnlich ul { display: flex; gap: .8rem; overflow-x: auto; padding: .6rem .25rem; }
 #detail-aehnlich li { flex: 0 0 7rem; }
@@ -200,5 +208,7 @@ legend { padding: 0; }
   .suche { flex-basis: 100%; }
   .wahlen select { flex: 1; min-width: 0; }
   .ansichten { flex: 1 1 100%; overflow-x: auto; }
+  /* Mit «Importiert» sind es vier. Enger gesetzt passen sie ohne Wischen. */
+  .ansichten:has([data-ansicht=importiert]:not([hidden])) button { flex: 1 0 auto; padding-inline: .2rem; font-size: .78rem; }
   .ansichten button { flex: 1 1 auto; padding-inline: .4rem; font-size: .9rem; }
 }

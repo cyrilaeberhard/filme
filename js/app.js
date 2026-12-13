@@ -1,57 +1,66 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, mische, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213165509';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereSchauspieler } from './github.js?v=20261213165509';
-import { bild } from './bild.js?v=20261213165509';
-import { einmalProId } from './einmal.js?v=20261213165509';
-import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213165509';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213165509';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213165509';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261213165509';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213165509';
-import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213165509';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261213165509';
-import { filmAusInfos, holeEmpfehlungen, holeFilmografie, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213165509';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213165509';
-import { baueGeschmack } from './geschmack.js?v=20261213165509';
-import { trailerInhalt } from './trailer.js?v=20261213165509';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213165509';
-import { erstelleAblage } from './ablage.js?v=20261213165509';
-import { erstelleChat } from './chat.js?v=20261213165509';
-import { erstelleHinweis } from './hinweis.js?v=20261213165509';
-import { liesEingabe } from './schnelleingabe.js?v=20261213165509';
-import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213165509';
-import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213165509';
-import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213165509';
-import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213165509';
-import { erstelleSchritte } from './schritte.js?v=20261213165509';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213165509';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213171609';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261213171609';
+import { bild } from './bild.js?v=20261213171609';
+import { einmalProId } from './einmal.js?v=20261213171609';
+import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213171609';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213171609';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213171609';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261213171609';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213171609';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213171609';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261213171609';
+import { filmAusInfos, holeEmpfehlungen, holeFilmografie, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213171609';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213171609';
+import { baueGeschmack } from './geschmack.js?v=20261213171609';
+import { trailerInhalt } from './trailer.js?v=20261213171609';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213171609';
+import { erstelleAblage, ladeAlle } from './ablage.js?v=20261213171609';
+import { erstelleChat } from './chat.js?v=20261213171609';
+import { erstelleHinweis } from './hinweis.js?v=20261213171609';
+import { liesEingabe } from './schnelleingabe.js?v=20261213171609';
+import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213171609';
+import { erstelleHeute } from './heute.js?v=20261213171609';
+import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213171609';
+import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213171609';
+import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213171609';
+import { mitTiteln, nochOffen } from './importiert.js?v=20261213171609';
+import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261213171609';
+import { erstelleImport } from './import.js?v=20261213171609';
+import { erstelleSchritte } from './schritte.js?v=20261213171609';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213171609';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const HINWEIS_DAUER = 8000;
 const ablage = erstelleAblage();
 const ablageAbgelehnt = erstelleAblage();
-// Wohin sichere() schreibt: in die Sammlung oder in die Liste der abgelehnten Titel.
+const ablageImportiert = erstelleAblage();
+const ABLAGEN = { liste: ablage, abgelehnt: ablageAbgelehnt, importiert: ablageImportiert };
+const vonAllen = (lies) => Object.fromEntries(Object.entries(ABLAGEN).map(([feld, eine]) => [feld, lies(eine)]));
+const setzeAlle = (daten) => Object.entries(ABLAGEN).forEach(([feld, eine]) => eine.setze(daten[feld]));
+// Wohin sichere() schreibt.
 const ZIELE = {
   sammlung: { ablage, speichere },
   abgelehnt: { ablage: ablageAbgelehnt, speichere: speichereAbgelehnt },
+  importiert: { ablage: ablageImportiert, speichere: speichereImportiert },
 };
 
-let zustand = { liste: [], schauspieler: [], abgelehnt: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', laenge: '', genre: '', filterOffen: false, offen: null, geladen: false, vorschlaege: null, alleVorschlaege: false };
+let zustand = { liste: [], schauspieler: [], abgelehnt: [], importiert: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', laenge: '', genre: '', filterOffen: false, offen: null, geladen: false, vorschlaege: null, alleVorschlaege: false };
 const setze = (aenderung) => {
   zustand = { ...zustand, ...aenderung };
+  // Ist alles bestätigt, geht es dort weiter, wo die Titel gelandet sind.
+  if (zustand.ansicht === 'importiert' && !nochOffen(zustand.importiert, zustand.liste).length) zustand = { ...zustand, ansicht: 'merkliste' };
   zeichne();
   if (['ansicht', 'typ', 'liste', 'schauspieler', 'abgelehnt'].some((feld) => feld in aenderung)) aktualisiereVorschlaege();
 };
 
 // Zeigt den Stand der Ablage und merkt sich den bestätigten für den nächsten Besuch.
 function uebernimm(aenderung = {}) {
-  const stand = { ...aenderung, liste: ablage.stand(), abgelehnt: ablageAbgelehnt.stand() };
+  const stand = { ...aenderung, ...vonAllen((eine) => eine.stand()) };
   // Nur was sich wirklich geändert hat, sonst würden die Vorschläge unnötig neu berechnet.
   const neu = Object.entries(stand).filter(([feld, wert]) => JSON.stringify(wert) !== JSON.stringify(zustand[feld]));
   setze({ ...Object.fromEntries(neu), geladen: true });
   if (!liesSchluessel().github) return;
-  merkeZwischenstand({
-    liste: ablage.bestaetigt(), schauspieler: zustand.schauspieler, abgelehnt: ablageAbgelehnt.bestaetigt(),
-  });
+  merkeZwischenstand({ schauspieler: zustand.schauspieler, ...vonAllen((eine) => eine.bestaetigt()) });
 }
 
 // --- Darstellung ---
@@ -208,6 +217,8 @@ function zeichneBewerten() {
 function zeichne() {
   const { liste, typ, ansicht, sortierung, filter, laenge, genre, geladen } = zustand;
   const entdecken = ansicht === 'entdecken';
+  const importiert = ansicht === 'importiert';
+  const offeneFunde = nochOffen(zustand.importiert, liste);
   const vomTyp = liste.filter((t) => typVon(t) === typ);
   const merkliste = ansicht === 'merkliste';
   // Auf der Merkliste gibt es keine Noten, dort gilt stattdessen das Datum.
@@ -217,6 +228,9 @@ function zeichne() {
   const kannTippen = !entdecken && liesSchluessel().github;
 
   $('[data-ansicht=entdecken]').hidden = !liesSchluessel().github;
+  $('[data-ansicht=importiert]').hidden = !liesSchluessel().github || !offeneFunde.length;
+  // Importiertes zeigt Filme und Serien zusammen. Suche und Filter gibt es dort nicht.
+  $('.suche').hidden = importiert;
   zeichneBewerten();
   $('#sortierung').hidden = entdecken;
   zeichneGenres(titelFuerGenres(vomTyp));
@@ -224,7 +238,7 @@ function zeichne() {
   const ohneFilter = entdecken && $('#genre').hidden;
   $('#filterknopf').hidden = ohneFilter;
   $('#filterknopf').setAttribute('aria-expanded', String(zustand.filterOffen));
-  $('#filterfeld').hidden = ohneFilter || !zustand.filterOffen;
+  $('#filterfeld').hidden = importiert || ohneFilter || !zustand.filterOffen;
   zeichneAktive();
   $('#laenge').hidden = entdecken || typ === 'serie';
   $('#laenge').value = laenge;
@@ -244,8 +258,13 @@ function zeichne() {
     const gesehen = knopf.dataset.ansicht === 'gesehen';
     if (anzahl) anzahl.textContent = geladen ? vomTyp.filter((t) => (t.note !== null) === gesehen).length : '';
   }
+  $('[data-ansicht=importiert] span').textContent = offeneFunde.length;
   $('#lieblinge').replaceChildren(...(entdecken && !filter.trim() ? zustand.schauspieler.map(personKnopf) : []));
   beendeEntdecken();
+  if (importiert && geladen) {
+    $('#meldung').textContent = '';
+    return zeichneImportiert({ raster: $('#raster'), funde: offeneFunde.map(mitTiteln), karte, uebernimm: importe.uebernimm, verwirf: importe.verwirfFund });
+  }
   if (entdecken && geladen) return zeichneEntdeckenTab();
   const karten = entdecken ? [] : waehleAus(liste, { typ, ansicht, sortierung: wirksam, filter, laenge, genre }).map((t) => karte(t));
   $('#raster').replaceChildren(...karten);
@@ -254,25 +273,24 @@ function zeichne() {
 
 // --- Was schaue ich heute? ---
 
-// Die Sammlung kennt nur das Jahr. Im laufenden Jahr entscheidet darum das genaue Datum von TMDB.
-async function istErschienen(titel) {
-  const jetzt = heute();
-  const jahr = jetzt.slice(0, 4);
-  if (titel.jahr !== jahr) return titel.jahr !== null && titel.jahr < jahr;
-  if (!liesSchluessel().tmdb) return true;
-  const infos = await infosZu(titel.id).catch(() => null);
-  const datum = infos?.release_date || infos?.first_air_date;
-  return !datum || datum <= jetzt;
+async function zeigeHeute(eintrag) {
+  beginneAnsicht(eintrag, 'Wird ausgesucht …');
+  const gilt = () => zustand.offen === eintrag;
+  await eintrag.zeige($('#detail-reihe'), gilt);
+  if (gilt()) $('#detail-info').textContent = 'Nur drei zur Wahl. Tippe an, worauf du Lust hast.';
 }
 
-async function schlageFuerHeuteVor() {
-  const { liste, typ, filter, laenge, genre, offen } = zustand;
-  const auswahl = waehleAus(liste, { typ, ansicht: 'merkliste', sortierung: 'name', filter, laenge, genre });
-  // Was zu den eigenen Noten passt, kommt häufiger.
-  for (const titel of mische(auswahl, { zuletzt: offen?.id, gewicht: baueGeschmack(liste) })) {
-    if (await istErschienen(titel)) return oeffneDetail(titel);
-  }
-  $('#meldung').textContent = auswahl.length ? 'Von diesen Titeln ist noch keiner erschienen.' : leerText();
+function oeffneHeute() {
+  const { typ } = zustand;
+  const zeige = erstelleHeute({
+    typ,
+    liste: () => zustand.liste,
+    holeInfos: (id) => (liesSchluessel().tmdb ? infosZu(id) : null),
+    heute: heute(),
+    karte: (titel, angaben) => karte(titel, undefined, angaben),
+  });
+  const eintrag = { name: $('#heute').textContent, zeige };
+  betrete(() => zeigeHeute(eintrag));
 }
 
 // --- Laden ---
@@ -281,22 +299,13 @@ async function lade() {
   const { github } = liesSchluessel();
   const zwischenstand = github ? liesZwischenstand() : null;
   if (zwischenstand) {
-    ablage.setze(zwischenstand.liste);
-    ablageAbgelehnt.setze(zwischenstand.abgelehnt);
+    setzeAlle(zwischenstand);
     uebernimm({ schauspieler: zwischenstand.schauspieler });
   }
   try {
-    let daten;
-    // Verschachtelt, damit während des Ladens keine der beiden Listen gespeichert wird.
-    await ablage.lade(async () => {
-      await ablageAbgelehnt.lade(async () => {
-        daten = await (github ? ladeAlsBesitzer(github) : ladeAlsBesucher());
-        return daten.abgelehnt;
-      });
-      return daten.liste;
-    });
+    const daten = await ladeAlle(ABLAGEN, () => (github ? ladeAlsBesitzer(github) : ladeAlsBesucher()));
     uebernimm({ schauspieler: daten.schauspieler });
-    if (github) ladeFehlendeAngaben();
+    if (github) beginneAlsBesitzer();
   } catch (fehler) {
     if (zwischenstand) {
       erstelleHinweis($('#hinweise')).zeige(`Stand vom letzten Besuch. ${fehler.message}`, { schliessbar: true });
@@ -721,10 +730,9 @@ schluesselFormular.addEventListener('submit', async (ereignis) => {
     const [daten] = await Promise.all([ladeAlsBesitzer(github), sucheTitel(tmdb, 'Dune', heute())]);
     merkeSchluessel({ github, tmdb });
     $('#einrichten').close();
-    ablage.setze(daten.liste);
-    ablageAbgelehnt.setze(daten.abgelehnt);
+    setzeAlle(daten);
     uebernimm({ schauspieler: daten.schauspieler });
-    ladeFehlendeAngaben();
+    beginneAlsBesitzer();
   } catch (fehler) {
     schluesselFormular.querySelector('.fehler').textContent = fehler.message;
   }
@@ -756,7 +764,7 @@ $('#skalen').append(...Object.entries(SKALEN).map(([name, text]) => {
 $('#sortierung').append(...Object.entries(SKALEN).map(([name, text]) => new Option(`${text} zuerst`, name)));
 $('#filter').addEventListener('input', (e) => setze({ filter: e.target.value }));
 $('#filterknopf').addEventListener('click', () => setze({ filterOffen: !zustand.filterOffen }));
-$('#heute').addEventListener('click', schlageFuerHeuteVor);
+$('#heute').addEventListener('click', oeffneHeute);
 $('#laenge').addEventListener('change', (e) => setze({ laenge: e.target.value }));
 $('#sortierung').addEventListener('change', (e) => setze({ sortierung: e.target.value }));
 document.querySelectorAll('[data-typ]').forEach((k) =>
@@ -775,7 +783,7 @@ $('#detail').addEventListener('click', (e) => {
   const daneben = e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom;
   if (e.target === $('#detail') && daneben && formular.hidden) $('#detail').close();
 });
-window.addEventListener('beforeunload', (e) => { if (ablage.wartet() || ablageAbgelehnt.wartet()) e.preventDefault(); });
+window.addEventListener('beforeunload', (e) => { if (Object.values(ABLAGEN).some((eine) => eine.wartet())) e.preventDefault(); });
 document.querySelectorAll('[data-schliessen]').forEach((k) =>
   k.addEventListener('click', () => k.closest('dialog').close()));
 
@@ -797,5 +805,35 @@ $('#filter').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.isComposing && !sucht && getippteBewertung()) schickeAb();
 });
 
+const importe = erstelleImport({
+  stand: () => zustand,
+  sichere,
+  speichereStill: async (aenderung, nachricht) => {
+    const { github } = liesSchluessel();
+    await ablageImportiert.sichere(aenderung, () => speichereImportiert(github, aenderung, nachricht));
+    uebernimm();
+  },
+  neuerHinweis: () => erstelleHinweis($('#hinweise')),
+  suche: (begriff, sprache) => importSuche(`${sprache} ${begriff}`),
+  mitAngaben,
+  heute,
+  oeffneTab: () => setze({ ansicht: 'importiert', filter: '', filterOffen: false }),
+});
+const importSuche = einmalProId((frage) =>
+  sucheKandidaten(liesSchluessel().tmdb, frage.slice(6), heute(), frage.slice(0, 5)));
+
+// Was bei jedem Besuch mit Schlüsseln im Hintergrund läuft.
+function beginneAlsBesitzer() {
+  ladeFehlendeAngaben();
+  importe.raeumeAuf();
+  importe.verarbeite();
+}
+// Ist die Seite schon offen, ändert der Kurzbefehl nur die Adresse.
+window.addEventListener('hashchange', () => {
+  nimmTextEntgegen();
+  if (zustand.geladen && liesSchluessel().github) importe.verarbeite();
+});
+
+nimmTextEntgegen();
 zeichne();
 lade();

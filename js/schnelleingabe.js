@@ -45,10 +45,10 @@ function aehnlichkeit(gesucht, name) {
 }
 
 // Auch «Dune 1984» soll gehen, darum zählt jeder Name zusätzlich mit Jahr.
-const naehe = (gesucht, { titel, namen }) =>
+export const naehe = (gesucht, { titel, namen }) =>
   Math.max(...namen.flatMap((name) => [name, `${name} ${titel.jahr ?? ''}`]).map((name) => aehnlichkeit(gesucht, name)));
 
-const vorsprung = ({ stimmen }) =>
+export const vorsprung = ({ stimmen }) =>
   VORSPRUNG_MAX * Math.min(1, Math.log10(1 + stimmen) / Math.log10(STIMMEN_VIELE));
 
 const ohneDoppelte = (kandidaten) => [...new Map(kandidaten.map((k) => [k.titel.id, k])).values()];

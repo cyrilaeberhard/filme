@@ -27,3 +27,15 @@ export function erstelleAblage() {
     },
   };
 }
+
+// Lädt mehrere Listen auf einmal. ablagen: { feld: ablage }, hole() liefert { feld: liste }.
+// Verschachtelt, damit währenddessen keine der Listen gespeichert wird.
+export async function ladeAlle(ablagen, hole) {
+  let daten;
+  const holeZuerst = async () => { daten = await hole(); };
+  await Object.entries(ablagen).reduce((innen, [feld, ablage]) => () => ablage.lade(async () => {
+    await innen();
+    return daten[feld];
+  }), holeZuerst)();
+  return daten;
+}

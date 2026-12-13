@@ -1,19 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213165509';
-import { erstelleAblage } from './js/ablage.js?v=20261213165509';
-import { vorhandeneGenres } from './js/genres.js?v=20261213165509';
-import { baueGeschmack } from './js/geschmack.js?v=20261213165509';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213165509';
-import { speichere } from './js/github.js?v=20261213165509';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213165509';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213165509';
-import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213165509';
-import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213165509';
-import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213165509';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213165509';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213165509';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213171609';
+import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213171609';
+import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213171609';
+import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213171609';
+import { vorhandeneGenres } from './js/genres.js?v=20261213171609';
+import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213171609';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213171609';
+import { speichere } from './js/github.js?v=20261213171609';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213171609';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213171609';
+import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213171609';
+import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213171609';
+import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213171609';
+import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213171609';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213171609';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213171609';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -350,4 +353,78 @@ test('Filmografie: alle Filme, keine Gastauftritte, nichts doppelt, Bekanntes zu
     rolle('tv', 5, 700, { episode_count: 9, genre_ids: [10767] }),
   ], '2026-01-01').map((t) => t.id);
   assert.deepEqual(ids, ['movie-2', 'tv-3', 'movie-1']);
+});
+
+test('Für heute: nur Erschienenes und eigene Abos, ohne TMDB zählen die Abos nicht', () => {
+  const info = (release_date, ...namen) =>
+    ({ release_date, 'watch/providers': { results: { CH: { flatrate: namen.map((provider_name) => ({ provider_name })) } } } });
+  const alle = ['1', '2', '3', '4'].map((n) => titel(`movie-${n}`, { jahr: '2026' }));
+  const infos = new Map([
+    ['movie-1', info('2026-01-01', 'Netflix Standard with Ads')],
+    ['movie-2', info('2026-12-24', 'Netflix')],
+    ['movie-3', info('2026-01-01', 'Sky')],
+  ]);
+  const ids = (abos, i = infos) => filtereFuerHeute(alle, { abos, infos: i, heute: '2026-06-01' }).map((t) => t.id);
+  assert.deepEqual(ids(['Netflix']), ['movie-1']);
+  assert.deepEqual(ids([]), ['movie-1', 'movie-3', 'movie-4']);
+  assert.equal(ids(['Netflix'], new Map()).length, 4);
+});
+
+test('Für heute: «3 andere» zeigt zuerst Neues, dann das am längsten Vergangene', () => {
+  const alle = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id }));
+  assert.deepEqual(waehleDrei(alle, []).map((t) => t.id), ['a', 'b', 'c']);
+  assert.deepEqual(waehleDrei(alle, ['a', 'b', 'c']).map((t) => t.id), ['d', 'e', 'a']);
+});
+
+test('Grund nennt nur ein wirklich beliebtes Genre', () => {
+  const film = (id, note, genres) => titel(id, { note, gesehen: '2026-01-01', genres });
+  const grund = grundAusGeschmack([film('movie-1', 10, [80]), film('movie-2', 9, [80]), film('movie-3', 2, [27]), film('movie-4', 3, [27])]);
+  assert.equal(grund({ genres: [27, 80] }), 'Krimi magst du meist');
+  assert.equal(grund({ genres: [27] }), '');
+  assert.equal(grund({}), '');
+});
+
+test('Textimport: erkennt Titel aus Bildschirmfotos, auch umgebrochen und auf Englisch', async () => {
+  const k = (id, name, jahr, stimmen, original = name) => ({ titel: titel(id, { name, jahr, poster: null }), namen: [name, original], stimmen });
+  const deutsch = {
+    Inception: [k('movie-1', 'Inception', '2010', 41000)],
+    'THE DARK KNIGHT': [k('movie-2', 'The Dark Knight', '2008', 37000)],
+    'THE DARK': [k('movie-2', 'The Dark Knight', '2008', 37000)],
+    KNIGHT: [k('movie-3', 'Knight', '2000', 5000)],
+    'Money Heist': [k('tv-4', 'Haus des Geldes', '2017', 19000, 'La casa de papel')],
+    Love: [k('movie-5', 'Love', '2015', 300)],
+    'Knives Our': [k('movie-6', 'Knives Out - Mord ist Familiensache', '2019', 14000, 'Knives Out')],
+    Dune: [k('movie-7', 'Dune', '2021', 13000), k('movie-8', 'Dune', '1984', 3000)],
+  };
+  const englisch = { 'Money Heist': [k('tv-4', 'Money Heist', '2017', 19000)] };
+  const suche = async (begriff, sprache) => (sprache === 'en-US' ? englisch : deutsch)[begriff] ?? [];
+  const text = ['9:41', 'Reels', 'movie.lover.ch', '1. Inception (2010)', 'THE DARK', 'KNIGHT', 'Gefällt mir', '🎬 Money Heist', 'Love',
+    '---', 'you need to watch this', 'Dune (1984)', 'Inception', 'Teil 2', '#filme'].join('\n');
+  const funde = await findeTitelImText(text, suche);
+  assert.deepEqual(funde.map((f) => f.map((t) => t.name + t.jahr)),
+    [['Inception2010'], ['Haus des Geldes2017'], ['The Dark Knight2008'], ['Dune1984']]);
+  const namen = moeglicheTitel(text).map((e) => e.name);
+  for (const unsinn of ['9:41', 'Reels', 'Gefällt mir', 'movie.lover.ch', 'Teil 2', 'Love you need to watch this']) assert.ok(!namen.includes(unsinn), unsinn);
+});
+
+test('Importiert: geprüft, ohne Doppelte, Bestätigtes fällt weg', () => {
+  const a = alsFund([titel('movie-1')], '2026-12-13');
+  const b = alsFund([titel('movie-2'), titel('movie-3')], '2026-12-13');
+  assert.deepEqual(Object.keys(a.kandidaten[0]), ['id', 'name', 'jahr', 'poster']);
+  const liste = nimmAuf([a, b, a])(nimmAuf([a])([]));
+  assert.equal(liste.length, 2);
+  assert.deepEqual(liesImportiert(schreibeImportiert(liste)), liste);
+  assert.deepEqual(nochOffen(liste, [titel('movie-3')]), [a]);
+  assert.deepEqual(verwirf(['movie-1'])(liste), [b]);
+  assert.throws(() => alsFund([], '2026-12-13'));
+  assert.throws(() => liesImportiert('{"importiert":[{"datum":"x","kandidaten":[]}]}'));
+  liesImportiert(readFileSync('daten/importiert.json', 'utf8'));
+});
+
+test('ladeAlle füllt jede Ablage und lässt Gespeichertes danach gelten', async () => {
+  const ablagen = { liste: erstelleAblage(), abgelehnt: erstelleAblage() };
+  const laden = ladeAlle(ablagen, async () => ({ liste: ['a'], abgelehnt: ['x'] }));
+  const sichern = ablagen.abgelehnt.sichere((l) => [...l, 'y'], async () => ['x', 'y']);
+  await Promise.all([laden, sichern]);
+  assert.deepEqual([ablagen.liste.stand(), ablagen.abgelehnt.stand()], [['a'], ['x', 'y']]);
 });

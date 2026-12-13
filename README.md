@@ -15,6 +15,15 @@ Nur nötig, um selbst zu bewerten. Auf jedem Gerät einmal.
 
 Die Schlüssel bleiben im Browser und gehören nie ins Repo. Gerät verloren? Token auf GitHub löschen.
 
+## Filme aus Reels importieren
+
+Zwei Kurzbefehle auf dem iPhone, kein Zugriff auf Instagram:
+
+- **Film merken**: macht ein Bildschirmfoto, liest den Text und hängt ihn an `filme-import.txt` im Ordner *Kurzbefehle* an. Am schnellsten über *Einstellungen, Bedienungshilfen, Tippen, Auf Rückseite tippen*.
+- **Filme importieren**: öffnet die Seite mit dem gesammelten Text hinter `#import=` und löscht die Datei.
+
+Die Seite gleicht den Text mit TMDB ab. Erkannte Titel warten im Tab *Importiert*, bis sie bestätigt sind. Ins Repo kommen nur Titel und Datum (`daten/importiert.json`), nie der gelesene Text.
+
 ## Entwickeln
 
 ```bash

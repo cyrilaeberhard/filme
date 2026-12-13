@@ -14,12 +14,14 @@ const namen = (personen = [], anzahl = 4) => personen.slice(0, anzahl).map((p) =
 const anzahl = (n, einzahl, mehrzahl) => (n ? `${n} ${n === 1 ? einzahl : mehrzahl}` : '');
 
 // Anbieter in der Schweiz, im Abo oder gratis. Leihen und Kaufen zählen nicht.
-const laeuftBei = (daten) => {
-  const anbieter = daten['watch/providers'];
-  if (!anbieter) return '';
-  const { flatrate = [], free = [] } = anbieter.results?.CH ?? {};
-  return [...new Set([...flatrate, ...free].map((a) => a.provider_name))].join(', ') || 'Kein Abo in der Schweiz bekannt';
-};
+// Das günstigere Abo mit Werbung ist derselbe Anbieter.
+export function anbieterIn(daten) {
+  const { flatrate = [], free = [] } = daten?.['watch/providers']?.results?.CH ?? {};
+  return [...new Set([...flatrate, ...free].map((a) => a.provider_name.replace(/ (Standard |Basic )?with Ads$/i, '')))];
+}
+
+const laeuftBei = (daten) =>
+  (daten['watch/providers'] ? anbieterIn(daten).join(', ') || 'Kein Abo in der Schweiz bekannt' : '');
 
 const filmAngaben = (d) => [
   ['Länge', alsDauer(d.runtime)],

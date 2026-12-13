@@ -1,12 +1,14 @@
-import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261213165509';
-import { liesAbgelehnt, schreibeAbgelehnt } from './abgelehnt.js?v=20261213165509';
-import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261213165509';
+import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261213171609';
+import { liesAbgelehnt, schreibeAbgelehnt } from './abgelehnt.js?v=20261213171609';
+import { liesImportiert, schreibeImportiert } from './importiert.js?v=20261213171609';
+import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261213171609';
 
 // ponytail: Die Contents-API liefert Dateien bis 1 MB, das reicht für einige tausend Titel.
 const ORDNER = 'https://api.github.com/repos/cyrilaeberhard/filme/contents/daten';
 const SAMMLUNG = { url: `${ORDNER}/titel.json`, lies: liesSammlung, schreibe: schreibeSammlung };
 const SCHAUSPIELER = { url: `${ORDNER}/schauspieler.json`, lies: liesSchauspieler, schreibe: schreibeSchauspieler };
 const ABGELEHNT = { url: `${ORDNER}/abgelehnt.json`, lies: liesAbgelehnt, schreibe: schreibeAbgelehnt };
+const IMPORTIERT = { url: `${ORDNER}/importiert.json`, lies: liesImportiert, schreibe: schreibeImportiert };
 const COMMITTER = {
   name: 'cyrilaeberhard',
   email: '153180967+cyrilaeberhard@users.noreply.github.com',
@@ -51,15 +53,17 @@ async function ladeMitSha(token, datei) {
 }
 
 export async function ladeAlsBesitzer(token) {
-  const [titel, schauspieler, abgelehnt] = await Promise.all(
-    [SAMMLUNG, SCHAUSPIELER, ABGELEHNT].map((datei) => ladeMitSha(token, datei)));
-  return { liste: titel.liste, schauspieler: schauspieler.liste, abgelehnt: abgelehnt.liste };
+  const [titel, schauspieler, abgelehnt, importiert] = await Promise.all(
+    [SAMMLUNG, SCHAUSPIELER, ABGELEHNT, IMPORTIERT].map((datei) => ladeMitSha(token, datei)));
+  return {
+    liste: titel.liste, schauspieler: schauspieler.liste, abgelehnt: abgelehnt.liste, importiert: importiert.liste,
+  };
 }
 
 export async function ladeAlsBesucher() {
   const antwort = await fetch('daten/titel.json', { cache: 'no-cache' });
   if (!antwort.ok) throw new Error(`Die Sammlung lässt sich nicht laden (Fehler ${antwort.status}).`);
-  return { liste: liesSammlung(await antwort.text()), schauspieler: [], abgelehnt: [] };
+  return { liste: liesSammlung(await antwort.text()), schauspieler: [], abgelehnt: [], importiert: [] };
 }
 
 // Wendet die Änderung immer auf den neusten Stand an. Hat ein anderes Gerät
@@ -84,3 +88,4 @@ async function speichereIn(datei, token, aenderung, nachricht) {
 export const speichere = (...angaben) => speichereIn(SAMMLUNG, ...angaben);
 export const speichereSchauspieler = (...angaben) => speichereIn(SCHAUSPIELER, ...angaben);
 export const speichereAbgelehnt = (...angaben) => speichereIn(ABGELEHNT, ...angaben);
+export const speichereImportiert = (...angaben) => speichereIn(IMPORTIERT, ...angaben);
