@@ -2349,6 +2349,23 @@
       ],
       "trailer": "sFNPNT_4Qww",
       "laenge": 101
+    },
+    {
+      "id": "movie-14161",
+      "name": "2012",
+      "jahr": "2009",
+      "poster": "/iAr1gmE7U9c45i9s2LTZ7fNOweK.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        12,
+        878
+      ],
+      "trailer": "sFXGrTng0gQ",
+      "laenge": 158
     }
   ]
 }
