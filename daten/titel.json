@@ -345,6 +345,22 @@
       ],
       "trailer": "Jvurpf91omw",
       "laenge": 148
+    },
+    {
+      "id": "movie-597",
+      "name": "Titanic",
+      "jahr": "1997",
+      "poster": "/MlnPG3oxhfmuiDwcoeElQWui9m.jpg",
+      "note": 10,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18,
+        10749
+      ],
+      "trailer": "CHekzSiZjrY",
+      "laenge": 194
     }
   ]
 }
