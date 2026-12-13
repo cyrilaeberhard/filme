@@ -1002,6 +1002,24 @@
       ],
       "trailer": "suAZVUatuH0",
       "laenge": 65
+    },
+    {
+      "id": "movie-420818",
+      "name": "Der König der Löwen",
+      "jahr": "2019",
+      "poster": "/umzkw2NE36UR9IaEHLAp9dqGWsF.jpg",
+      "note": 7,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        18,
+        10751,
+        16
+      ],
+      "trailer": "7TavVZMewpY",
+      "laenge": 118
     }
   ]
 }
