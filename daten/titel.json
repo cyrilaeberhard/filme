@@ -612,6 +612,23 @@
       ],
       "trailer": "7JowkFmI1Fo",
       "laenge": 130
+    },
+    {
+      "id": "movie-667",
+      "name": "James Bond 007 - Man lebt nur zweimal",
+      "jahr": "1967",
+      "poster": "/ytGRF5H5A5VNBUZqUv6rsVPqqpm.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        53,
+        12
+      ],
+      "trailer": "gMXuLObYidM",
+      "laenge": 117
     }
   ]
 }
