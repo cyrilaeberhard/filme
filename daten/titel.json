@@ -1391,6 +1391,21 @@
         80
       ],
       "trailer": null
+    },
+    {
+      "id": "movie-979097",
+      "name": "Memory",
+      "jahr": "2023",
+      "poster": "/5o3dsk3ohX0FDI6NXONiQae8YRx.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18
+      ],
+      "trailer": "0JwDmI5onf0",
+      "laenge": 103
     }
   ]
 }
