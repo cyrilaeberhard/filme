@@ -918,6 +918,23 @@
       ],
       "trailer": "GTznf1x4khc",
       "laenge": 133
+    },
+    {
+      "id": "movie-36557",
+      "name": "James Bond 007 - Casino Royale",
+      "jahr": "2006",
+      "poster": "/uvigE215SzXdsEFPN0XRFR9RPiA.jpg",
+      "note": 10,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "p7D4U5YsZlM",
+      "laenge": 144
     }
   ]
 }
