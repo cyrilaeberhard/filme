@@ -713,6 +713,23 @@
       ],
       "trailer": "QUvKxtSrHJs",
       "laenge": 125
+    },
+    {
+      "id": "movie-691",
+      "name": "James Bond 007 - Der Spion, der mich liebte",
+      "jahr": "1977",
+      "poster": "/3z50Zw7ryke1e8BZOoCqTmlfsLt.jpg",
+      "note": 5,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "TqhzdF8m6q4",
+      "laenge": 125
     }
   ]
 }
