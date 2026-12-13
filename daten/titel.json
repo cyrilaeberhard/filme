@@ -378,6 +378,23 @@
       ],
       "trailer": "L8Pbjh4EZRk",
       "laenge": 110
+    },
+    {
+      "id": "movie-955",
+      "name": "Mission: Impossible II",
+      "jahr": "2000",
+      "poster": "/egqhogOAaR5nuljs89mVRJWCSyL.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "hSPtsCQq52k",
+      "laenge": 118
     }
   ]
 }
