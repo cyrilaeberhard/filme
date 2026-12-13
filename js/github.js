@@ -1,6 +1,6 @@
-import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261213162635';
-import { liesAbgelehnt, schreibeAbgelehnt } from './abgelehnt.js?v=20261213162635';
-import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261213162635';
+import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261213165509';
+import { liesAbgelehnt, schreibeAbgelehnt } from './abgelehnt.js?v=20261213165509';
+import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261213165509';
 
 // ponytail: Die Contents-API liefert Dateien bis 1 MB, das reicht für einige tausend Titel.
 const ORDNER = 'https://api.github.com/repos/cyrilaeberhard/filme/contents/daten';

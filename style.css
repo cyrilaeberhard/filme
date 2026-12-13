@@ -60,6 +60,7 @@ button:disabled { opacity: .5; cursor: progress; }
 .ansichten [aria-pressed="true"] { background: var(--text); color: var(--grund); }
 .suche { display: flex; flex: 1 1 16rem; gap: .5rem; min-width: 0; }
 #filter { flex: 1; min-width: 0; }
+#bewerten { flex: 1 1 100%; overflow-wrap: anywhere; }
 #filterknopf[aria-expanded="true"], #genre [aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--grund); }
 #filterfeld { display: grid; gap: .75rem; padding-bottom: 1.5rem; }
 .wahlen { display: flex; gap: .5rem; }
@@ -75,9 +76,6 @@ button:disabled { opacity: .5; cursor: progress; }
 .hinweis { display: flex; align-items: center; gap: .8rem; max-width: 34rem; padding: .6rem 1rem; background: var(--flaeche); border: 1px solid var(--licht); border-radius: .4rem; pointer-events: auto; }
 .hinweis { flex-wrap: wrap; }
 .hinweis p { flex: 1 1 12rem; }
-#chat { position: sticky; bottom: 0; z-index: 1; display: flex; gap: .5rem; width: 100%; max-width: 34rem; margin: 0 auto; padding: .6rem 0 max(.6rem, env(safe-area-inset-bottom)); background: var(--grund); }
-#chat input { flex: 1; min-width: 0; }
-body:has(#chat:not([hidden])) #hinweise { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 
 main { flex: 1; }
 #meldung { padding: 3rem 0; color: var(--leise); max-width: 40rem; }
@@ -87,7 +85,7 @@ main { flex: 1; }
 #lieblinge { padding-bottom: 1.5rem; }
 #lieblinge:empty { display: none; }
 .person { min-height: 2.25rem; padding: .25rem .7rem; font-size: .9rem; }
-.person[aria-pressed="true"] { border-color: var(--licht); color: var(--licht); }
+.person.markiert, #detail-reihe > [aria-pressed="true"] { background: var(--flaeche); border-color: var(--licht); color: var(--licht); }
 .abschnitt { grid-column: 1 / -1; }
 #raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 44%), 1fr)); gap: 1.5rem 1rem; }
 .karte { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
@@ -148,6 +146,10 @@ dialog::backdrop { background: rgb(8 4 7 / .8); }
 h3 { font: 700 1.35rem/1.1 var(--schmal); }
 #detail-reihe { width: 100%; }
 #detail-reihe:empty, #detail-aehnlich:empty { display: none; }
+.filmografie h3 { margin: 1.2rem 0 .7rem; }
+.filmografie ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(7rem, 30%), 1fr)); gap: 1rem .8rem; }
+.filmografie .note { font-size: 2.5rem; }
+.filmografie .ohne { padding: .4rem; font-size: 1rem; }
 #detail-aehnlich { width: 100%; min-width: 0; }
 #detail-aehnlich ul { display: flex; gap: .8rem; overflow-x: auto; padding: .6rem .25rem; }
 #detail-aehnlich li { flex: 0 0 7rem; }

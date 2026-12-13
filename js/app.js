@@ -1,27 +1,31 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, mische, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213162635';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereSchauspieler } from './github.js?v=20261213162635';
-import { bild } from './bild.js?v=20261213162635';
-import { einmalProId } from './einmal.js?v=20261213162635';
-import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213162635';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213162635';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213162635';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261213162635';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213162635';
-import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213162635';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261213162635';
-import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213162635';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213162635';
-import { baueGeschmack } from './geschmack.js?v=20261213162635';
-import { trailerInhalt } from './trailer.js?v=20261213162635';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213162635';
-import { erstelleAblage } from './ablage.js?v=20261213162635';
-import { starteChat } from './chat.js?v=20261213162635';
-import { erstelleHinweis } from './hinweis.js?v=20261213162635';
-import { erstelleSchritte } from './schritte.js?v=20261213162635';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213162635';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, mische, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213165509';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereSchauspieler } from './github.js?v=20261213165509';
+import { bild } from './bild.js?v=20261213165509';
+import { einmalProId } from './einmal.js?v=20261213165509';
+import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213165509';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213165509';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213165509';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261213165509';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213165509';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213165509';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261213165509';
+import { filmAusInfos, holeEmpfehlungen, holeFilmografie, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213165509';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213165509';
+import { baueGeschmack } from './geschmack.js?v=20261213165509';
+import { trailerInhalt } from './trailer.js?v=20261213165509';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213165509';
+import { erstelleAblage } from './ablage.js?v=20261213165509';
+import { erstelleChat } from './chat.js?v=20261213165509';
+import { erstelleHinweis } from './hinweis.js?v=20261213165509';
+import { liesEingabe } from './schnelleingabe.js?v=20261213165509';
+import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213165509';
+import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213165509';
+import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213165509';
+import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213165509';
+import { erstelleSchritte } from './schritte.js?v=20261213165509';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213165509';
 
 const $ = (auswahl) => document.querySelector(auswahl);
-const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
 const HINWEIS_DAUER = 8000;
 const ablage = erstelleAblage();
 const ablageAbgelehnt = erstelleAblage();
@@ -30,13 +34,6 @@ const ZIELE = {
   sammlung: { ablage, speichere },
   abgelehnt: { ablage: ablageAbgelehnt, speichere: speichereAbgelehnt },
 };
-const liesSchluessel = () => ({
-  github: localStorage.getItem(SPEICHER.github),
-  tmdb: localStorage.getItem(SPEICHER.tmdb),
-});
-// sv-SE schreibt das lokale Datum als JJJJ-MM-TT.
-const heute = () => new Date().toLocaleDateString('sv-SE');
-const alsDatum = (iso) => iso.split('-').map(Number).reverse().join('.');
 
 let zustand = { liste: [], schauspieler: [], abgelehnt: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', laenge: '', genre: '', filterOffen: false, offen: null, geladen: false, vorschlaege: null, alleVorschlaege: false };
 const setze = (aenderung) => {
@@ -59,8 +56,6 @@ function uebernimm(aenderung = {}) {
 
 // --- Darstellung ---
 
-const typVon = (titel) => (istSerie(titel) ? 'serie' : 'film');
-const infoText = (titel) => [istSerie(titel) ? 'Serie' : 'Film', titel.jahr].filter(Boolean).join(', ');
 
 // auszug: Text auf der Karte, falls er nicht auch im Detail als Grund stehen soll.
 function karte(titel, grund, auszug = grund ?? titel.kommentar) {
@@ -98,25 +93,8 @@ function leerText() {
 
 const istMarkiert = (person) => zustand.schauspieler.some((p) => p.id === person.id);
 
-function personKnopf(person) {
-  const knopf = element('button', 'person');
-  const zeige = () => {
-    const markiert = istMarkiert(person);
-    knopf.textContent = `${markiert ? '★' : '☆'} ${person.name}`;
-    knopf.title = markiert ? 'Nicht mehr markieren' : 'Als Lieblingsschauspieler markieren';
-    knopf.setAttribute('aria-pressed', String(markiert));
-    knopf.setAttribute('aria-label', person.name);
-  };
-  knopf.type = 'button';
-  knopf.addEventListener('click', async () => {
-    knopf.disabled = true;
-    await schalteSchauspieler(person);
-    knopf.disabled = false;
-    zeige();
-  });
-  zeige();
-  return knopf;
-}
+const personKnopf = (person) => neuerKnopf(istMarkiert(person) ? 'person markiert' : 'person', () => oeffnePerson(person),
+  istMarkiert(person) ? `★ ${person.name}` : person.name);
 
 async function schalteSchauspieler(person) {
   const fehlerfeld = $('#detail').open ? $('#detail-fehler') : $('#meldung');
@@ -217,6 +195,16 @@ function zeichneAktive() {
   }));
 }
 
+// Steht im Suchfeld ein Titel mit Note, z. B. «breaking bad 8», bietet die Seite an, ihn zu bewerten.
+const getippteBewertung = () =>
+  (zustand.geladen && liesSchluessel().github ? liesEingabe(zustand.filter) : null);
+
+function zeichneBewerten() {
+  const eingabe = getippteBewertung();
+  $('#bewerten').hidden = !eingabe;
+  if (eingabe) $('#bewerten').textContent = `«${eingabe.name}» mit ${eingabe.note} bewerten`;
+}
+
 function zeichne() {
   const { liste, typ, ansicht, sortierung, filter, laenge, genre, geladen } = zustand;
   const entdecken = ansicht === 'entdecken';
@@ -226,9 +214,10 @@ function zeichne() {
   const wirksam = merkliste && brauchtBewertung(sortierung) ? 'datum' : sortierung;
 
   const suchtext = SUCHTEXTE[ansicht];
+  const kannTippen = !entdecken && liesSchluessel().github;
 
   $('[data-ansicht=entdecken]').hidden = !liesSchluessel().github;
-  $('#chat').hidden = !liesSchluessel().github || !geladen;
+  zeichneBewerten();
   $('#sortierung').hidden = entdecken;
   zeichneGenres(titelFuerGenres(vomTyp));
   // In «Entdecken» gibt es nur Kategorien. Ohne sie wäre das Filterfeld leer.
@@ -241,8 +230,8 @@ function zeichne() {
   $('#laenge').value = laenge;
   $('#heute').hidden = !merkliste || !vomTyp.some((t) => t.note === null);
   $('#heute').textContent = typ === 'film' ? 'Film für heute' : 'Serie für heute';
-  $('#filter').placeholder = suchtext;
-  $('#filter').setAttribute('aria-label', suchtext);
+  $('#filter').placeholder = kannTippen ? 'Suchen oder «Dune 8»' : suchtext;
+  $('#filter').setAttribute('aria-label', kannTippen ? `${suchtext} oder Titel mit Note eingeben` : suchtext);
   if ($('#filter').value !== filter) $('#filter').value = filter;
   $('#sortierung').value = wirksam;
   for (const wahl of $('#sortierung').options) wahl.disabled = merkliste && brauchtBewertung(wahl.value);
@@ -260,7 +249,7 @@ function zeichne() {
   if (entdecken && geladen) return zeichneEntdeckenTab();
   const karten = entdecken ? [] : waehleAus(liste, { typ, ansicht, sortierung: wirksam, filter, laenge, genre }).map((t) => karte(t));
   $('#raster').replaceChildren(...karten);
-  if (geladen) $('#meldung').textContent = karten.length ? '' : leerText();
+  if (geladen) $('#meldung').textContent = karten.length || getippteBewertung() ? '' : leerText();
 }
 
 // --- Was schaue ich heute? ---
@@ -355,6 +344,7 @@ const rollenVon = {
 const reiheZu = einmalProId(async (id) => reiheAusTmdb(await holeReihe(liesSchluessel().tmdb, id)));
 const titelZu = einmalProId((begriff) => sucheTitel(liesSchluessel().tmdb, begriff, heute()));
 const reihenZu = einmalProId((begriff) => sucheReihen(liesSchluessel().tmdb, begriff));
+const filmografieVon = einmalProId((id) => holeFilmografie(liesSchluessel().tmdb, id, heute()));
 const infosZu = einmalProId((id) => holeInfos(liesSchluessel().tmdb, id));
 
 const ohneAbgelehnte = (treffer) => treffer.filter(({ titel }) => !istAbgelehnt(titel));
@@ -384,6 +374,7 @@ async function aktualisiereVorschlaege() {
 
 const betrete = erstelleSchritte($('#detail'), (tiefe) => { $('#zurueck').hidden = tiefe < 2; });
 const oeffneDetail = (titel, grund) => betrete(() => zeigeDetail(titel, grund));
+const oeffnePerson = (person) => betrete(() => zeigePerson(person));
 const oeffneReihe = (eintrag) => betrete(() => zeigeReiheAllein(eintrag));
 
 const formular = $('#bewertung');
@@ -451,20 +442,40 @@ function zeigeReihenansicht(reihe, aktuell) {
   }));
 }
 
-// Eine Reihe ohne bestimmten Film öffnen, aus dem Tab «Reihen».
-async function zeigeReiheAllein(eintrag) {
+// Leert den Dialog für eine Ansicht, die keinen einzelnen Titel zeigt.
+function beginneAnsicht(eintrag, info) {
   zustand = { ...zustand, offen: eintrag };
   $('#detail-name').textContent = eintrag.name;
-  $('#detail-info').textContent = 'Reihe wird geladen …';
+  $('#detail-info').textContent = info;
   ['#trailer', '#detail-infos', '#detail-beschreibung', '#detail-reihe', '#detail-aehnlich', '#detail-skalen', '#detail-staffeln', '#detail-kommentar', '#detail-fehler']
     .forEach((feld) => $(feld).replaceChildren());
   $('#ansehen').hidden = false;
-  formular.hidden = true;
-  $('#bearbeiten').hidden = true;
-  $('#merken').hidden = true;
-  $('#ablehnen').hidden = true;
-  $('#schnellnote').hidden = true;
+  ['#bewertung', '#bearbeiten', '#merken', '#ablehnen', '#schnellnote'].forEach((feld) => { $(feld).hidden = true; });
   if (!$('#detail').open) $('#detail').showModal();
+  $('#detail').scrollTop = 0;
+}
+
+async function zeigePerson(person) {
+  beginneAnsicht(person, 'Filme werden geladen …');
+  const stern = markierKnopf({ istMarkiert: () => istMarkiert(person), schalte: () => schalteSchauspieler(person) });
+  $('#detail-reihe').replaceChildren(stern);
+  try {
+    const titel = await filmografieVon(person.id);
+    if (zustand.offen !== person) return;
+    $('#detail-info').textContent = titel.length ? 'Die bekanntesten zuerst.' : 'TMDB kennt keine Filme oder Serien.';
+    $('#detail-reihe').append(erstelleFilmografie({
+      titel, liste: zustand.liste, karte: (t, stand) => karte(t, `Mit ${person.name}`, stand),
+    }));
+  } catch (fehler) {
+    if (zustand.offen !== person) return;
+    $('#detail-info').textContent = '';
+    $('#detail-fehler').textContent = `Die Filme lassen sich nicht laden. ${fehler.message}`;
+  }
+}
+
+// Eine Reihe ohne bestimmten Film öffnen, aus dem Tab «Entdecken».
+async function zeigeReiheAllein(eintrag) {
+  beginneAnsicht(eintrag, 'Reihe wird geladen …');
   try {
     const reihe = await eintrag.lade();
     if (zustand.offen !== eintrag) return;
@@ -487,28 +498,10 @@ async function oeffneAusReihe(film, reihe) {
   }
 }
 
-function staffelFeld(nummer, note) {
-  const wahl = element('select', '', new Option('keine Note', ''), ...Array.from({ length: 10 }, (_, i) => new Option(i + 1)));
-  wahl.dataset.staffel = nummer;
-  wahl.value = note ?? '';
-  return element('label', '', `Staffel ${nummer}`, wahl);
-}
-
-const liesStaffeln = () =>
-  [...document.querySelectorAll('[data-staffel]')]
-    .filter((wahl) => wahl.value)
-    .map((wahl) => ({ nummer: Number(wahl.dataset.staffel), note: Number(wahl.value) }));
-
 const liesSkalen = () =>
   Object.fromEntries(Object.keys(SKALEN)
     .map((name) => [name, Number(formular.elements[name].value)])
     .filter(([, wert]) => wert));
-
-function zeichneStaffeln(nummern, noten) {
-  const alle = [...new Set([...nummern, ...noten.map((s) => s.nummer)])].sort((a, b) => a - b);
-  $('#staffelliste').replaceChildren(
-    ...alle.map((nummer) => staffelFeld(nummer, noten.find((s) => s.nummer === nummer)?.note)));
-}
 
 async function bereiteStaffelnVor(titel) {
   const noten = titel.staffeln ?? [];
@@ -726,8 +719,7 @@ schluesselFormular.addEventListener('submit', async (ereignis) => {
   const tmdb = schluesselFormular.elements.tmdb.value.trim();
   try {
     const [daten] = await Promise.all([ladeAlsBesitzer(github), sucheTitel(tmdb, 'Dune', heute())]);
-    localStorage.setItem(SPEICHER.github, github);
-    localStorage.setItem(SPEICHER.tmdb, tmdb);
+    merkeSchluessel({ github, tmdb });
     $('#einrichten').close();
     ablage.setze(daten.liste);
     ablageAbgelehnt.setze(daten.abgelehnt);
@@ -738,7 +730,7 @@ schluesselFormular.addEventListener('submit', async (ereignis) => {
   }
 });
 $('#abmelden').addEventListener('click', () => {
-  Object.values(SPEICHER).forEach((name) => localStorage.removeItem(name));
+  vergissSchluessel();
   $('#einrichten').close();
   vergissZwischenstand();
   setze({ ansicht: 'gesehen', filter: '', genre: '' });
@@ -787,12 +779,22 @@ window.addEventListener('beforeunload', (e) => { if (ablage.wartet() || ablageAb
 document.querySelectorAll('[data-schliessen]').forEach((k) =>
   k.addEventListener('click', () => k.closest('dialog').close()));
 
-starteChat({
-  formular: $('#chat'),
+const bewerteGetippt = erstelleChat({
   neueAntwort: () => erstelleHinweis($('#hinweise')),
   liste: () => zustand.liste,
   suche: (begriff) => sucheKandidaten(liesSchluessel().tmdb, begriff, heute()),
   bewerte: bewerteDirekt,
+});
+function schickeAb() {
+  const eingabe = getippteBewertung();
+  setze({ filter: '' });
+  bewerteGetippt(eingabe);
+}
+$('#bewerten').addEventListener('click', schickeAb);
+// Enter bewertet nur, wenn es nichts zu suchen gab: «Dune 2» kann auch ein Titel sein.
+$('#filter').addEventListener('keydown', (e) => {
+  const sucht = zustand.ansicht === 'entdecken' || $('#raster').childElementCount > 0;
+  if (e.key === 'Enter' && !e.isComposing && !sucht && getippteBewertung()) schickeAb();
 });
 
 zeichne();

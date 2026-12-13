@@ -1,14 +1,11 @@
-import { findeTitel, liesEingabe } from './schnelleingabe.js?v=20261213162635';
+import { findeTitel } from './schnelleingabe.js?v=20261213165509';
 
-const ANLEITUNG = 'Schreib den Titel und am Schluss die Note von 1 bis 10, z. B. «Breaking Bad 8».';
 const beschrifte = (titel) => [titel.name, titel.jahr].filter(Boolean).join(', ');
 
-// Das Eingabefeld am unteren Rand: «breaking bad 8» bewertet ohne weiteren Klick.
+// Bewertet einen getippten Titel, z. B. «breaking bad 8», ohne ihn zu öffnen.
 // Jede Eingabe hat ihre eigene Antwort, man muss also nicht auf die vorherige warten.
-export function starteChat({ formular, neueAntwort, liste, suche, bewerte }) {
-  const feld = formular.elements.eingabe;
-
-  async function beantworte(text, { name, note }) {
+export function erstelleChat({ neueAntwort, liste, suche, bewerte }) {
+  async function beantworte({ name, note }) {
     const antwort = neueAntwort();
     antwort.zeige(`«${name}» wird gesucht …`);
     try {
@@ -23,21 +20,11 @@ export function starteChat({ formular, neueAntwort, liste, suche, bewerte }) {
       });
     } catch (fehler) {
       const grund = fehler instanceof TypeError ? 'TMDB ist nicht erreichbar. Bist du online?' : fehler.message;
-      antwort.zeige(`«${text}» ist nicht bewertet. ${grund}`, {
-        aktionen: [['Nochmals', () => beantworte(text, { name, note })]], schliessbar: true,
+      antwort.zeige(`«${name}» ist nicht bewertet. ${grund}`, {
+        aktionen: [['Nochmals', () => beantworte({ name, note })]], schliessbar: true,
       });
     }
   }
 
-  formular.addEventListener('submit', (ereignis) => {
-    ereignis.preventDefault();
-    const text = feld.value.trim();
-    if (!text) return;
-    const eingabe = liesEingabe(text);
-    feld.setCustomValidity(eingabe ? '' : ANLEITUNG);
-    if (!eingabe) return feld.reportValidity();
-    feld.value = '';
-    beantworte(text, eingabe);
-  });
-  feld.addEventListener('input', () => feld.setCustomValidity(''));
+  return beantworte;
 }

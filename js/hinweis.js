@@ -1,4 +1,4 @@
-import { element, knopf } from './element.js?v=20261213162635';
+import { element, knopf } from './element.js?v=20261213165509';
 
 // Eine Meldung am unteren Rand. Jede Änderung hat ihre eigene, damit kein Fehler überdeckt wird.
 export function erstelleHinweis(ort) {

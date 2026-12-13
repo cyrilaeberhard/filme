@@ -119,3 +119,17 @@ export async function holeRollen(schluessel, person, typ, heute) {
 }
 
 export const posterUrl = (pfad, breite = 342) => `https://image.tmdb.org/t/p/w${breite}${pfad}`;
+
+// Alle Filme und Serien einer Person, die bekanntesten zuerst. Auftritte als Gast in Serien und Talkshows fehlen.
+export function ordneFilmografie(rollen, heute) {
+  const passende = rollen.filter((rolle) => rolle.media_type === 'movie'
+    || (rolle.media_type === 'tv' && istRichtigeRolle(rolle, 'tv')));
+  // Wer in einem Film zwei Rollen spielt, steht bei TMDB zweimal.
+  const einzelne = [...new Map(passende.map((rolle) => [`${rolle.media_type}-${rolle.id}`, rolle])).values()];
+  return einzelne.sort((a, b) => b.vote_count - a.vote_count).map((rolle) => zuTitel(rolle, heute));
+}
+
+export async function holeFilmografie(schluessel, person, heute) {
+  const { cast } = await anfrage(schluessel, `/person/${person}/combined_credits`, { language: 'de-DE' });
+  return ordneFilmografie(cast, heute);
+}
