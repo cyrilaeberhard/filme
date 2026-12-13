@@ -595,6 +595,23 @@
       ],
       "trailer": "MA65V-oLKa8",
       "laenge": 110
+    },
+    {
+      "id": "movie-660",
+      "name": "James Bond 007 - Feuerball",
+      "jahr": "1965",
+      "poster": "/re3zKpNdDDRnaT1YkqMBo8N5tlF.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "7JowkFmI1Fo",
+      "laenge": 130
     }
   ]
 }
