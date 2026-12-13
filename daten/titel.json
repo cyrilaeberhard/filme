@@ -1467,6 +1467,23 @@
         80,
         18
       ]
+    },
+    {
+      "id": "movie-1458099",
+      "name": "The Only Living Pickpocket in New York",
+      "jahr": "2026",
+      "poster": "/rTcZdmReszWMhV6ON7SE5D3gC1c.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "iXA7BmrBBxs",
+      "laenge": 88,
+      "genres": [
+        80,
+        18,
+        53
+      ]
     }
   ]
 }
