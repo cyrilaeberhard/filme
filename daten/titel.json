@@ -561,6 +561,23 @@
       ],
       "trailer": "Wcv8-HoCroU",
       "laenge": 110
+    },
+    {
+      "id": "movie-657",
+      "name": "James Bond 007 - Liebesgrüße aus Moskau",
+      "jahr": "1963",
+      "poster": "/vmrQOory7HiGII0cZqZLMGpbsUD.jpg",
+      "note": 4,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        53,
+        12
+      ],
+      "trailer": "t9AeIdMQqR8",
+      "laenge": 115
     }
   ]
 }
