@@ -816,6 +816,23 @@
       ],
       "trailer": "pxQS8iAlr9w",
       "laenge": 131
+    },
+    {
+      "id": "movie-708",
+      "name": "James Bond 007 - Der Hauch des Todes",
+      "jahr": "1987",
+      "poster": "/10Od1LGlmBbz4EVjPTyTtDV8zuU.jpg",
+      "note": 7,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        12,
+        53
+      ],
+      "trailer": "2m7VT6zXCmE",
+      "laenge": 130
     }
   ]
 }
