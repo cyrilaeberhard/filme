@@ -1265,6 +1265,23 @@
       ],
       "trailer": "827FNDpQWrQ",
       "laenge": 169
+    },
+    {
+      "id": "movie-577922",
+      "name": "Tenet",
+      "jahr": "2020",
+      "poster": "/jutsxphSGbnpxpGr23xzbf2ziQZ.jpg",
+      "note": 9,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        53,
+        878
+      ],
+      "trailer": "LdOM0x0XDMo",
+      "laenge": 150
     }
   ]
 }
