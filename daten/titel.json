@@ -2453,6 +2453,160 @@
         18
       ],
       "trailer": "AL9zLctDJaU"
+    },
+    {
+      "id": "movie-24428",
+      "name": "Marvel's The Avengers",
+      "jahr": "2012",
+      "poster": "/hGTqvK9WaI74szUDPMHXrrHfiH3.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        878,
+        28,
+        12
+      ],
+      "trailer": "eOrNdBpGMv8",
+      "laenge": 143
+    },
+    {
+      "id": "movie-68721",
+      "name": "Iron Man 3",
+      "jahr": "2013",
+      "poster": "/h0vJ6sTYWQmqenNqRa1IiW1t0Ys.jpg",
+      "note": 7,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        12,
+        878
+      ],
+      "trailer": "f_h95mEd4TI",
+      "laenge": 140
+    },
+    {
+      "id": "movie-10138",
+      "name": "Iron Man 2",
+      "jahr": "2010",
+      "poster": "/nAhGVbqwWXjUMAaZvlmPr6nJOfR.jpg",
+      "note": 7,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        878
+      ],
+      "trailer": "5fUQkLdJ2kE",
+      "laenge": 125
+    },
+    {
+      "id": "movie-950",
+      "name": "Ice Age 2 - Jetzt taut's",
+      "jahr": "2006",
+      "poster": "/5eJmKYyYIhJgwUo8YkVe6kiY5h6.jpg",
+      "note": 4,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        16,
+        10751,
+        35,
+        12
+      ],
+      "trailer": "kDP8ERAUnZc",
+      "laenge": 91
+    },
+    {
+      "id": "movie-299536",
+      "name": "Avengers: Infinity War",
+      "jahr": "2018",
+      "poster": "/lJGZlz0lGzd8nuplkkiLXG9yCbr.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        878
+      ],
+      "trailer": "6ZfuNTqbHE8",
+      "laenge": 150
+    },
+    {
+      "id": "movie-299534",
+      "name": "Avengers: Endgame",
+      "jahr": "2019",
+      "poster": "/ibO8Pj0aA1nwj3Q9FMpMcYZkdCA.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        878,
+        28
+      ],
+      "trailer": "hA6hldpSTF8",
+      "laenge": 181
+    },
+    {
+      "id": "movie-99861",
+      "name": "Avengers: Age of Ultron",
+      "jahr": "2015",
+      "poster": "/1XtBHlsmSquIxaeF3ArUnC8tQWd.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        12,
+        878
+      ],
+      "trailer": "tmeOjFno6Do",
+      "laenge": 141
+    },
+    {
+      "id": "movie-271110",
+      "name": "The First Avenger: Civil War",
+      "jahr": "2016",
+      "poster": "/7iB1ow4vPLRJ9UOnIwvEFQwRHHr.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        878
+      ],
+      "trailer": "43NWzay3W4s",
+      "laenge": 147
+    },
+    {
+      "id": "movie-284052",
+      "name": "Doctor Strange",
+      "jahr": "2016",
+      "poster": "/mzPnP190YLV4KFL3ZgsP7AsPEd2.jpg",
+      "note": 8,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        14,
+        12,
+        28
+      ],
+      "trailer": "HSzx-zryEgM",
+      "laenge": 115
     }
   ]
 }
