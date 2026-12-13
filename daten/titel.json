@@ -696,6 +696,23 @@
       ],
       "trailer": "KTzsm9-XWQo",
       "laenge": 121
+    },
+    {
+      "id": "movie-682",
+      "name": "James Bond 007 - Der Mann mit dem goldenen Colt",
+      "jahr": "1974",
+      "poster": "/pBS0mJTBAFmdzn0UNV4uNe9M4u5.jpg",
+      "note": 7,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "QUvKxtSrHJs",
+      "laenge": 125
     }
   ]
 }
