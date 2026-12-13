@@ -2366,6 +2366,23 @@
       ],
       "trailer": "sFXGrTng0gQ",
       "laenge": 158
+    },
+    {
+      "id": "movie-20504",
+      "name": "The Book of Eli",
+      "jahr": "2010",
+      "poster": "/3FS8kFTkXOiDc60FAf0NzHuJFPj.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        53,
+        878
+      ],
+      "trailer": "2b6SeTrXd8Y",
+      "laenge": 118
     }
   ]
 }
