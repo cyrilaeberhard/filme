@@ -3,6 +3,8 @@
 // Ein Klick hält an und gibt die normale Bedienung frei.
 // Meldet YouTube seinen Zustand nicht, bleibt es einfach beim gewöhnlichen Player.
 
+import { element, knopf } from './element.js?v=20261213155305';
+
 const YOUTUBE = 'https://www.youtube-nocookie.com';
 const LAEUFT = 1;
 
@@ -14,7 +16,7 @@ function liesZustand(text) {
   }
 }
 
-export function erstellePlayer(kennung, titel) {
+function erstellePlayer(kennung, titel) {
   const film = document.createElement('iframe');
   const huelle = document.createElement('div');
   const sende = (nachricht) => film.contentWindow?.postMessage(JSON.stringify(nachricht), YOUTUBE);
@@ -41,4 +43,19 @@ export function erstellePlayer(kennung, titel) {
   };
   window.addEventListener('message', hoere);
   return huelle;
+}
+
+// Standbild mit Abspielknopf. Der Player lädt erst auf Tipp, das spart Zeit und Daten.
+export function erstelleVorschau(kennung, titel) {
+  const standbild = element('img');
+  standbild.alt = '';
+  standbild.addEventListener('error', () => standbild.remove(), { once: true });
+  standbild.src = `https://i.ytimg.com/vi/${kennung}/hqdefault.jpg`;
+  const vorschau = knopf('vorschau', () => {
+    const player = erstellePlayer(kennung, titel);
+    vorschau.replaceWith(player);
+    player.firstChild.focus();
+  }, standbild, element('span', '', '▶ Trailer'));
+  vorschau.setAttribute('aria-label', `Trailer zu ${titel} abspielen`);
+  return vorschau;
 }

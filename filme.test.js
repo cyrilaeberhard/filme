@@ -1,16 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261212173732';
-import { vorhandeneGenres } from './js/genres.js?v=20261212173732';
-import { baueGeschmack } from './js/geschmack.js?v=20261212173732';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261212173732';
-import { speichere } from './js/github.js?v=20261212173732';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261212173732';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261212173732';
-import { waehleTrailer } from './js/tmdb.js?v=20261212173732';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261212173732';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261212173732';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213155305';
+import { erstelleAblage } from './js/ablage.js?v=20261213155305';
+import { vorhandeneGenres } from './js/genres.js?v=20261213155305';
+import { baueGeschmack } from './js/geschmack.js?v=20261213155305';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213155305';
+import { speichere } from './js/github.js?v=20261213155305';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213155305';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213155305';
+import { waehleTrailer } from './js/tmdb.js?v=20261213155305';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213155305';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213155305';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -261,4 +262,30 @@ test('gleichzeitiges Speichern verliert nichts, Umlaute bleiben heil', async (t)
   });
   await speichere('token', merke(titel('tv-2', { name: 'Für Elise 🎬' })), 'test');
   assert.deepEqual(liesSammlung(datei).map((x) => x.name), ['Vom Handy', 'Für Elise 🎬']);
+});
+
+test('Schnellnote behält Kommentar des neusten Stands, Rückgängig stellt alles wieder her', () => {
+  const titel = { id: 'movie-1', name: 'A', jahr: '2020', poster: null, note: null, gesehen: null, kommentar: '', hinzugefuegt: '2026-01-01' };
+  const [anderswo] = bewerte(titel, { note: 4, gesehen: '2026-02-01', kommentar: 'gut', skalen: { brutal: 2 } })([titel]);
+  const [neu] = bewerteSchnell(titel, 9, '2026-03-01')([anderswo]);
+  assert.deepEqual([neu.note, neu.gesehen, neu.kommentar, neu.skalen], [9, '2026-03-01', 'gut', { brutal: 2 }]);
+  assert.deepEqual(stelleWiederHer('movie-1', anderswo)([neu]), [anderswo]);
+  assert.deepEqual(stelleWiederHer('movie-1', anderswo)([]), [anderswo]);
+  assert.deepEqual(stelleWiederHer('movie-1', undefined)([neu]), []);
+});
+
+test('Ablage: sofort sichtbar, der Reihe nach, ein Fehler nimmt nur seine Änderung zurück', async () => {
+  const ablage = erstelleAblage();
+  const plus = (x) => (liste) => [...liste, x];
+  let server = ['a'];
+  const speichere = (x) => async () => { server = plus(x)(server); return server; };
+  const laden = ablage.lade(async () => server);
+  const b = ablage.sichere(plus('b'), speichere('b'));
+  const kaputt = ablage.sichere(plus('x'), async () => { throw new Error('offline'); });
+  const c = ablage.sichere(plus('c'), speichere('c'));
+  assert.deepEqual(ablage.stand(), ['b', 'x', 'c']);
+  assert.equal(ablage.wartet(), true);
+  await Promise.all([laden, b, assert.rejects(kaputt, /offline/), c]);
+  assert.deepEqual(ablage.stand(), ['a', 'b', 'c']);
+  assert.equal(ablage.wartet(), false);
 });

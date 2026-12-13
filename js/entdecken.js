@@ -1,16 +1,19 @@
 // Der Tab «Entdecken»: eine Suche für Titel und Reihen. Ohne Suchbegriff stehen dort
 // persönliche Vorschläge, angefangene Reihen und bekannte Reihen zum Stöbern.
-import { bild } from './bild.js?v=20261212173732';
-import { element, knopf } from './element.js?v=20261212173732';
-import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261212173732';
-import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261212173732';
-import { istSerie } from './sammlung.js?v=20261212173732';
+import { bild } from './bild.js?v=20261213155305';
+import { element, knopf } from './element.js?v=20261213155305';
+import { hatGenre } from './genres.js?v=20261213155305';
+import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261213155305';
+import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261213155305';
+import { istSerie } from './sammlung.js?v=20261213155305';
 
 const SUCHPAUSE = 300;
 const VORSCHLAEGE_KURZ = 8;
 
 // Jede Zeichnung bekommt eine Nummer. Kommt eine Antwort für eine ältere zurück, verfällt sie.
 let lauf = 0;
+// Die Suche, deren Treffer gerade dastehen. Sie werden nach dem Speichern ohne Flackern erneuert.
+let gezeigteSuche = '';
 export const beendeEntdecken = () => { lauf += 1; };
 
 // daten: { infosZu, reiheZu, sucheReihen, sucheTitel }, alle mit Promise.
@@ -92,10 +95,14 @@ function titelTreffer(treffer, { liste, typ, titelKarte }) {
 
 async function zeigeSuche(begriff, angaben, gilt) {
   const { raster, melde, daten, typ } = angaben;
-  raster.replaceChildren();
-  melde('Wird gesucht …');
-  await new Promise((fertig) => setTimeout(fertig, SUCHPAUSE));
-  if (!gilt()) return;
+  const suche = `${typ} ${begriff}`;
+  if (suche !== gezeigteSuche) {
+    gezeigteSuche = '';
+    raster.replaceChildren();
+    melde('Wird gesucht …');
+    await new Promise((fertig) => setTimeout(fertig, SUCHPAUSE));
+    if (!gilt()) return;
+  }
   const [titel, reihen] = await Promise.allSettled([
     daten.sucheTitel(begriff),
     typ === 'film' ? daten.sucheReihen(begriff) : [],
@@ -103,6 +110,7 @@ async function zeigeSuche(begriff, angaben, gilt) {
   if (!gilt()) return;
   if (titel.status === 'rejected') return melde(fehlerText(titel.reason));
 
+  gezeigteSuche = suche;
   const klein = begriff.toLocaleLowerCase('de');
   const welten = typ === 'film' ? UNIVERSEN.filter((u) => u.name.toLocaleLowerCase('de').includes(klein)) : [];
   const gefundeneReihen = [
@@ -117,7 +125,7 @@ async function zeigeSuche(begriff, angaben, gilt) {
   melde(treffer.length + gefundeneReihen.length ? '' : 'Nichts gefunden.');
 }
 
-function vorschlagsKarten({ liste, typ, vorschlaege, alleVorschlaege, zeigeAlle, titelKarte }) {
+function vorschlagsKarten({ liste, typ, genre, vorschlaege, alleVorschlaege, zeigeAlle, titelKarte }) {
   if (vorschlaege?.typ !== typ) return [volleBreite('Vorschläge werden gesucht …')];
   if (vorschlaege.fehler) return [volleBreite(vorschlaege.fehler)];
   // Eben Gemerktes verschwindet sofort, auch wenn die neue Berechnung noch läuft.
@@ -126,9 +134,11 @@ function vorschlagsKarten({ liste, typ, vorschlaege, alleVorschlaege, zeigeAlle,
     const art = typ === 'film' ? 'Filme' : 'Serien';
     return [volleBreite(`Noch keine Vorschläge. Bewerte ein paar ${art} mit 6 oder mehr, oder markiere Schauspieler.`)];
   }
-  const sichtbar = alleVorschlaege ? offene : offene.slice(0, VORSCHLAEGE_KURZ);
-  const mehr = offene.length > sichtbar.length
-    ? [volleBreite(knopf('', zeigeAlle, `Alle ${offene.length} Vorschläge zeigen`))]
+  const passende = offene.filter(({ titel }) => hatGenre(titel, genre));
+  if (!passende.length) return [volleBreite('Keine Vorschläge in dieser Kategorie.')];
+  const sichtbar = alleVorschlaege ? passende : passende.slice(0, VORSCHLAEGE_KURZ);
+  const mehr = passende.length > sichtbar.length
+    ? [volleBreite(knopf('', zeigeAlle, `Alle ${passende.length} Vorschläge zeigen`))]
     : [];
   return [...sichtbar.map(({ titel, grund }) => ({ knoten: titelKarte(titel, grund) })), ...mehr];
 }
@@ -152,21 +162,24 @@ function reihenAbschnitte(angefangene, filme, angaben) {
 }
 
 export async function zeichneEntdecken(angaben) {
-  const { raster, melde, daten, liste, typ, filter } = angaben;
+  const { raster, melde, daten, liste, typ, filter, genre } = angaben;
   lauf += 1;
   const meiner = lauf;
   const gilt = () => meiner === lauf;
   const begriff = filter.trim();
   if (begriff.length >= 2) return zeigeSuche(begriff, angaben, gilt);
 
+  gezeigteSuche = '';
+  // Reihen haben keine Kategorie. Ist eine gewählt, stehen nur die Vorschläge da.
+  const mitReihen = typ === 'film' && !genre;
   const filme = liste.filter((t) => !istSerie(t));
   const zeichne = (angefangene) => zeige(raster, [
     ['Für dich', vorschlagsKarten(angaben)],
-    ...(typ === 'film' ? reihenAbschnitte(angefangene, filme, angaben) : []),
+    ...(mitReihen ? reihenAbschnitte(angefangene, filme, angaben) : []),
   ]);
   melde('');
   zeichne([]);
-  if (typ !== 'film') return;
+  if (!mitReihen) return;
   const angefangene = await holeAngefangene(filme, daten);
   if (gilt() && angefangene.length) zeichne(angefangene);
 }

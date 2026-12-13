@@ -7,6 +7,8 @@ export const GENRES = {
   10766: 'Soap', 10767: 'Talkshow', 10768: 'Krieg & Politik',
 };
 
+export const hatGenre = (titel, genre) => !genre || (titel.genres ?? []).includes(Number(genre));
+
 // Genres, die in der Liste vorkommen, als [Nummer, Name] nach Namen sortiert.
 export const vorhandeneGenres = (liste) =>
   [...new Set(liste.flatMap((t) => t.genres ?? []))]

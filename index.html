@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://image.tmdb.org; connect-src 'self' https://api.github.com https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://image.tmdb.org https://i.ytimg.com; connect-src 'self' https://api.github.com https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#160d13">
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
   <title>Filme</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261212173732">
-  <script type="module" src="js/app.js?v=20261212173732"></script>
+  <link rel="stylesheet" href="style.css?v=20261213155305">
+  <script type="module" src="js/app.js?v=20261213155305"></script>
 </head>
 <body>
   <header>
@@ -20,6 +20,7 @@
         <button type="button" data-typ="film" aria-pressed="true">Filme</button>
         <button type="button" data-typ="serie" aria-pressed="false">Serien</button>
       </div>
+      <button type="button" id="heute" class="haupt" hidden></button>
     </div>
     <div class="leiste">
       <div class="ansichten" role="group" aria-label="Ansicht">
@@ -27,21 +28,28 @@
         <button type="button" data-ansicht="merkliste" aria-pressed="false">Merkliste <span></span></button>
         <button type="button" data-ansicht="entdecken" aria-pressed="false" hidden>Entdecken</button>
       </div>
-      <input type="search" id="filter" placeholder="Sammlung durchsuchen" aria-label="Sammlung durchsuchen">
-      <select id="sortierung" aria-label="Sortieren nach">
-        <option value="note">Beste zuerst</option>
-        <option value="datum">Neuste zuerst</option>
-        <option value="name">Titel A bis Z</option>
-      </select>
-      <select id="laenge" aria-label="Nach Länge filtern">
-        <option value="">Jede Länge</option>
-        <option value="90">Bis 90 Min.</option>
-        <option value="120">Bis 2 Std.</option>
-        <option value="lang">Über 2 Std.</option>
-      </select>
-      <select id="genre" aria-label="Nach Genre filtern" hidden></select>
-      <button type="button" id="heute" class="haupt" hidden>Was schaue ich heute?</button>
+      <div class="suche">
+        <input type="search" id="filter">
+        <button type="button" id="filterknopf" aria-expanded="false" aria-controls="filterfeld">Filter</button>
+      </div>
     </div>
+    <div id="filterfeld" hidden>
+      <div class="wahlen">
+        <select id="sortierung" aria-label="Sortieren nach">
+          <option value="note">Beste zuerst</option>
+          <option value="datum">Neuste zuerst</option>
+          <option value="name">Titel A bis Z</option>
+        </select>
+        <select id="laenge" aria-label="Nach Länge filtern">
+          <option value="">Jede Länge</option>
+          <option value="90">Bis 90 Min.</option>
+          <option value="120">Bis 2 Std.</option>
+          <option value="lang">Über 2 Std.</option>
+        </select>
+      </div>
+      <div id="genre" role="group" aria-label="Nach Kategorie filtern" hidden></div>
+    </div>
+    <div id="aktive" role="group" aria-label="Aktive Filter" hidden></div>
   </header>
 
   <main>
@@ -55,9 +63,12 @@
     <button type="button" id="einrichten-oeffnen" class="still">Einrichten</button>
   </footer>
 
+  <div id="hinweise" role="status"></div>
+
   <dialog id="detail" aria-labelledby="detail-name">
     <div class="dialogkopf">
       <div>
+        <button type="button" id="zurueck" class="still" hidden>Zurück</button>
         <h2 id="detail-name"></h2>
         <p id="detail-info"></p>
       </div>
@@ -65,6 +76,10 @@
     </div>
     <div id="ansehen">
       <div id="trailer"></div>
+      <div id="schnellnote" role="group" aria-labelledby="schnellnote-text" hidden>
+        <p id="schnellnote-text">Gesehen? Ein Tipp auf die Note speichert.</p>
+        <div id="schnellnoten" class="stufen zehn"></div>
+      </div>
       <dl id="detail-infos"></dl>
       <p id="detail-beschreibung"></p>
       <div id="detail-reihe"></div>
@@ -80,7 +95,7 @@
     <form id="bewertung">
       <fieldset>
         <legend>Note</legend>
-        <div id="noten" class="stufen"></div>
+        <div id="noten" class="stufen zehn"></div>
       </fieldset>
       <div id="einordnung">
         <p>Einordnen: 1 gar nicht, 5 sehr (freiwillig)</p>

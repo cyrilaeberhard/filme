@@ -52,13 +52,28 @@ button:disabled { opacity: .5; cursor: progress; }
 .typen { display: flex; gap: clamp(.9rem, 3vw, 1.75rem); min-width: 0; }
 .typen button { padding: 0; border: 0; background: none; color: #8d7380; font: 700 clamp(2.25rem, 8vw, 4.5rem)/1.1 var(--schmal); }
 .typen [aria-pressed="true"] { color: var(--text); }
-.leiste { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: 1.5rem; }
+.leiste { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: 1rem; }
 .ansichten { display: flex; overflow: hidden; border: 1px solid var(--linie); border-radius: .4rem; }
 .ansichten button { border: 0; border-radius: 0; color: var(--leise); white-space: nowrap; }
 .ansichten button + button { border-left: 1px solid var(--linie); }
 .ansichten button:focus-visible { outline-offset: -3px; }
 .ansichten [aria-pressed="true"] { background: var(--text); color: var(--grund); }
-#filter { flex: 1 1 10rem; min-width: 0; }
+.suche { display: flex; flex: 1 1 16rem; gap: .5rem; min-width: 0; }
+#filter { flex: 1; min-width: 0; }
+#filterknopf[aria-expanded="true"], #genre [aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--grund); }
+#filterfeld { display: grid; gap: .75rem; padding-bottom: 1.5rem; }
+.wahlen { display: flex; gap: .5rem; }
+.wahlen:not(:has(> :not([hidden]))) { display: none; }
+#aktive { display: flex; flex-wrap: wrap; gap: .4rem; padding-bottom: 1.5rem; }
+#aktive button { border-color: var(--text); }
+#genre { display: flex; flex-wrap: wrap; gap: .4rem; }
+#genre button { flex: none; white-space: nowrap; }
+#genre button:focus-visible { outline-offset: -3px; }
+#genre span { opacity: .7; font-size: .8rem; }
+
+#hinweise { position: fixed; inset: auto var(--rand) max(1rem, env(safe-area-inset-bottom)); z-index: 1; display: grid; gap: .5rem; justify-items: center; pointer-events: none; }
+.hinweis { display: flex; align-items: center; gap: .8rem; max-width: 34rem; padding: .6rem 1rem; background: var(--flaeche); border: 1px solid var(--licht); border-radius: .4rem; pointer-events: auto; }
+.hinweis button { flex: none; }
 
 main { flex: 1; }
 #meldung { padding: 3rem 0; color: var(--leise); max-width: 40rem; }
@@ -113,6 +128,9 @@ dialog::backdrop { background: rgb(8 4 7 / .8); }
 #ansehen { display: grid; gap: 1rem; justify-items: start; }
 #trailer { width: 100%; }
 #trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .4rem; background: #000; }
+.vorschau { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; background: #000; }
+.vorschau img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vorschau span { position: absolute; left: .7rem; bottom: .7rem; padding: .4rem .9rem; border-radius: .4rem; background: rgb(22 13 19 / .88); font-weight: 600; }
 .player.laeuft { cursor: pointer; }
 .player.laeuft iframe { pointer-events: none; }
 #trailer p { color: var(--leise); font-size: .9rem; margin-top: .4rem; }
@@ -150,11 +168,15 @@ label input, label textarea { width: 100%; color: var(--text); font-size: 1rem; 
 fieldset { border: 0; padding: 0; min-width: 0; }
 legend { padding: 0; }
 .stufen { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin-top: .4rem; }
-.stufen label { position: relative; display: grid; place-items: center; height: 3.25rem; border: 1px solid var(--linie); border-radius: .4rem; background: var(--flaeche); color: var(--text); font: 700 1.5rem/1 var(--schmal); cursor: pointer; }
+.stufen label, .stufen button { position: relative; padding: 0; display: grid; place-items: center; height: 3.25rem; border: 1px solid var(--linie); border-radius: .4rem; background: var(--flaeche); color: var(--text); font: 700 1.5rem/1 var(--schmal); cursor: pointer; }
 .stufen input { position: absolute; inset: 0; opacity: 0; min-height: 0; height: 100%; cursor: pointer; }
 .stufen label:has(:checked) { background: var(--licht); border-color: var(--licht); color: #21120a; }
 .stufen label:has(:focus-visible) { outline: 3px solid var(--licht); outline-offset: 2px; }
-#noten { grid-template-columns: repeat(10, 1fr); }
+@media (hover: hover) { .stufen button:hover { border-color: var(--licht); color: var(--licht); } }
+.zehn { grid-template-columns: repeat(10, 1fr); }
+#schnellnote { width: 100%; }
+#schnellnote p { color: var(--leise); font-size: .9rem; }
+#zurueck { margin: -.6rem 0 0; padding-inline: 0; }
 #einordnung p { color: var(--leise); font-size: .9rem; }
 #skalen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .8rem 1.2rem; margin-top: .6rem; }
 #skalen label { height: 2.75rem; font-size: 1.2rem; }
@@ -163,7 +185,12 @@ legend { padding: 0; }
 
 
 @media (max-width: 30rem) {
-  #noten { grid-template-columns: repeat(5, 1fr); }
+  .zehn { grid-template-columns: repeat(5, 1fr); }
+  .leiste { gap: .5rem; }
+  .kopf { padding: 1rem 0 .75rem; gap: .5rem; flex-wrap: wrap; }
+  #heute { font-size: .9rem; padding-inline: .7rem; }
+  .suche { flex-basis: 100%; }
+  .wahlen select { flex: 1; min-width: 0; }
   .ansichten { flex: 1 1 100%; overflow-x: auto; }
   .ansichten button { flex: 1 1 auto; padding-inline: .4rem; font-size: .9rem; }
 }

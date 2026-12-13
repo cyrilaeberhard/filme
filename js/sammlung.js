@@ -1,5 +1,7 @@
 // Reine Logik der Sammlung: prüfen, ändern, sortieren. Keine Funktion verändert ihre Eingaben.
 
+import { hatGenre } from './genres.js?v=20261213155305';
+
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const KOMMENTAR_MAX = 1000;
 
@@ -81,6 +83,19 @@ export const bewerte = (titel, { note, gesehen, kommentar, staffeln = [], skalen
   return (liste) => ersetze(liste, neu);
 };
 
+// Nur die Note, mit einem Tipp. Kommentar, Skalen und Staffelnoten des neusten Stands bleiben.
+export const bewerteSchnell = (titel, note, gesehen) => (liste) => {
+  const vorhanden = liste.find((t) => t.id === titel.id);
+  const { kommentar = '', staffeln, skalen } = vorhanden ?? {};
+  return bewerte({ ...titel, ...vorhanden }, { note, gesehen, kommentar, staffeln, skalen })(liste);
+};
+
+// Macht eine Änderung rückgängig. Ohne vorher war der Titel noch nicht in der Sammlung.
+export const stelleWiederHer = (id, vorher) => (liste) => {
+  if (!vorher) return entferne(id)(liste);
+  return liste.some((t) => t.id === id) ? liste.map((t) => (t.id === id ? vorher : t)) : [...liste, vorher];
+};
+
 // Ist der Titel schon da (z. B. auf einem anderen Gerät bewertet), bleibt er unverändert.
 export const merke = (titel) => {
   const neu = pruefeTitel({ ...titel, note: null, gesehen: null, kommentar: '' });
@@ -130,6 +145,6 @@ export function waehleAus(liste, { typ, ansicht, sortierung, filter, laenge = ''
     .filter((t) => (ansicht === 'gesehen') === (t.note !== null))
     .filter((t) => t.name.toLocaleLowerCase('de').includes(gesucht))
     .filter((t) => !laenge || (t.laenge !== undefined && LAENGEN[laenge](t.laenge)))
-    .filter((t) => !genre || (t.genres ?? []).includes(Number(genre)))
+    .filter((t) => hatGenre(t, genre))
     .sort(SORTIERUNGEN[sortierung]);
 }
