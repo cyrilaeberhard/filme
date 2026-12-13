@@ -1484,6 +1484,23 @@
         18,
         53
       ]
+    },
+    {
+      "id": "movie-72190",
+      "name": "World War Z",
+      "jahr": "2013",
+      "poster": "/8FSoyuxvUT2HiomWjWA3qIBjQ6Q.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "slfrrjPndV4",
+      "laenge": 116,
+      "genres": [
+        28,
+        27,
+        878
+      ]
     }
   ]
 }
