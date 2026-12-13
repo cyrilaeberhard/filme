@@ -1020,6 +1020,23 @@
       ],
       "trailer": "7TavVZMewpY",
       "laenge": 118
+    },
+    {
+      "id": "movie-8587",
+      "name": "Der König der Löwen",
+      "jahr": "1994",
+      "poster": "/2yiOlsfujLV3uiMd0VbbT8QBHFX.jpg",
+      "note": 5,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        16,
+        10751,
+        18
+      ],
+      "trailer": "_YZ9qZSIjo0",
+      "laenge": 89
     }
   ]
 }
