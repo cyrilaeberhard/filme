@@ -41,3 +41,7 @@ node stempel.js
 ```
 
 Die Begriffe stehen in [GLOSSARY.md](GLOSSARY.md), die Entscheidungen in [docs/adr](docs/adr).
+
+## Schon gesehen?
+
+Der Knopf im Bereich *Gesehen* zeigt bekannte Titel einzeln zum Bewerten. Er nimmt auch den Titelverlauf von Netflix als CSV-Datei. Der Verlauf und «Nicht gesehen» bleiben im Browser, ins Repo kommen nur Noten und Gemerktes.

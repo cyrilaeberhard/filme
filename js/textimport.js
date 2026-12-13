@@ -1,5 +1,6 @@
 // Findet Film- und Serientitel in Text, den das Handy aus Bildschirmfotos gelesen hat.
-import { findeTitel, naehe, vorsprung } from './schnelleingabe.js?v=20261213181454';
+import { inGruppen } from './gruppen.js?v=20261213182343';
+import { findeTitel, naehe, vorsprung } from './schnelleingabe.js?v=20261213182343';
 
 export const TEXT_MAX = 20000;
 // So schickt die App einen von Hand getippten Titel. Dort sind Tippfehler erlaubt.
@@ -79,12 +80,6 @@ export function bewerteTreffer({ name, jahr }, treffer) {
   return { sicher, kandidaten: moegliche.slice(0, sicher ? 1 : AUSWAHL_MAX).map(({ kandidat }) => kandidat.titel) };
 }
 
-// Mehrere Abfragen gleichzeitig, aber nicht alle auf einmal.
-async function inGruppen(eintraege, tue) {
-  const gruppen = Array.from({ length: Math.ceil(eintraege.length / GLEICHZEITIG) }, (_, i) => eintraege.slice(i * GLEICHZEITIG, (i + 1) * GLEICHZEITIG));
-  return gruppen.reduce(async (bisher, gruppe) => [...await bisher, ...await Promise.all(gruppe.map(tue))], Promise.resolve([]));
-}
-
 // Reels nennen oft den englischen Namen, z. B. «Money Heist». Der Titel selbst bleibt deutsch.
 const verbinde = (deutsch, englisch) => englisch.map((k) => {
   const gleicher = deutsch.find((d) => d.titel.id === k.titel.id);
@@ -102,14 +97,14 @@ async function pruefeZeile(eintrag, suche) {
 // suche(begriff, sprache) liefert Kandidaten von TMDB. Ergebnis: [[titel], [titel, titel]], eine Liste pro Fund.
 export async function findeTitelImText(text, suche) {
   const getippte = [...text.matchAll(GETIPPT)].map(([, name]) => name.trim());
-  const antworten = await inGruppen(getippte, (name) => findeTitel(name, [], (begriff) => suche(begriff, 'de-DE')));
+  const antworten = await inGruppen(getippte, GLEICHZEITIG, (name) => findeTitel(name, [], (begriff) => suche(begriff, 'de-DE')));
   const ausTippen = antworten.map(({ titel, auswahl }) => (titel ? [titel] : auswahl)).filter((k) => k.length);
   const ausBildern = await findeInBildern(text.replace(GETIPPT, ''), suche);
   return [...new Map([...ausTippen, ...ausBildern].map((k) => [k[0].id, k])).values()];
 }
 
 async function findeInBildern(text, suche) {
-  const funde = (await inGruppen(moeglicheTitel(text), async (eintrag) => {
+  const funde = (await inGruppen(moeglicheTitel(text), GLEICHZEITIG, async (eintrag) => {
     const fund = await pruefeZeile(eintrag, suche);
     return fund && { ...eintrag, ...fund };
   })).filter(Boolean);

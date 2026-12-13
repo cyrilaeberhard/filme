@@ -9,8 +9,8 @@
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
   <title>Filme</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261213181454">
-  <script type="module" src="js/app.js?v=20261213181454"></script>
+  <link rel="stylesheet" href="style.css?v=20261213182343">
+  <script type="module" src="js/app.js?v=20261213182343"></script>
 </head>
 <body>
   <header>
@@ -21,6 +21,7 @@
         <button type="button" data-typ="serie" aria-pressed="false">Serien</button>
       </div>
       <button type="button" id="heute" class="haupt" hidden></button>
+      <button type="button" id="rueckblick" class="haupt" hidden>Schon gesehen?</button>
     </div>
     <div class="leiste">
       <div class="ansichten" role="group" aria-label="Ansicht">
@@ -111,7 +112,7 @@
         <p id="staffelmeldung" role="status"></p>
         <div id="staffelliste"></div>
       </details>
-      <label>Zuletzt gesehen <input type="date" name="gesehen" required></label>
+      <label>Zuletzt gesehen (leer, wenn du es nicht mehr weisst) <input type="date" name="gesehen"></label>
       <label>Kommentar (öffentlich, freiwillig) <textarea name="kommentar" rows="3" maxlength="1000"></textarea></label>
       <div class="knoepfe">
         <button type="submit" class="haupt">Bewertung speichern</button>

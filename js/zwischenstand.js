@@ -1,8 +1,8 @@
 // Der letzte Stand im Browser, damit die Seite beim Öffnen nicht auf GitHub warten muss.
-import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261213181454';
-import { liesAbgelehnt, schreibeAbgelehnt } from './abgelehnt.js?v=20261213181454';
-import { liesImportiert, schreibeImportiert } from './importiert.js?v=20261213181454';
-import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261213181454';
+import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261213182343';
+import { liesAbgelehnt, schreibeAbgelehnt } from './abgelehnt.js?v=20261213182343';
+import { liesImportiert, schreibeImportiert } from './importiert.js?v=20261213182343';
+import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261213182343';
 
 const SCHLUESSEL = 'filme.stand';
 

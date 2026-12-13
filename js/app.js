@@ -1,34 +1,36 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213181454';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261213181454';
-import { bild } from './bild.js?v=20261213181454';
-import { einmalProId } from './einmal.js?v=20261213181454';
-import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213181454';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213181454';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213181454';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261213181454';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213181454';
-import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213181454';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261213181454';
-import { filmAusInfos, holeEmpfehlungen, holeFilmografie, holeInfos, holeMerkmale, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213181454';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213181454';
-import { baueGeschmack } from './geschmack.js?v=20261213181454';
-import { trailerInhalt } from './trailer.js?v=20261213181454';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213181454';
-import { erstelleAblage, ladeAlle } from './ablage.js?v=20261213181454';
-import { erstelleChat } from './chat.js?v=20261213181454';
-import { erstelleHinweis } from './hinweis.js?v=20261213181454';
-import { liesEingabe } from './schnelleingabe.js?v=20261213181454';
-import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213181454';
-import { erstelleHeute } from './heute.js?v=20261213181454';
-import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213181454';
-import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213181454';
-import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213181454';
-import { bauePassung, ladeMerkmale, nachPassung } from './passung.js?v=20261213181454';
-import { mitTiteln, nochOffen } from './importiert.js?v=20261213181454';
-import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261213181454';
-import { erstelleImport } from './import.js?v=20261213181454';
-import { erstelleSchritte } from './schritte.js?v=20261213181454';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213181454';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213182343';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261213182343';
+import { bild } from './bild.js?v=20261213182343';
+import { einmalProId } from './einmal.js?v=20261213182343';
+import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213182343';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213182343';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213182343';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261213182343';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213182343';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213182343';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261213182343';
+import { filmAusInfos, holeBekannte, holeEmpfehlungen, holeFilmografie, holeInfos, holeMerkmale, holeReihe, holeRollen, holeStaffelnummern, holeTeile, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213182343';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213182343';
+import { baueGeschmack } from './geschmack.js?v=20261213182343';
+import { trailerInhalt } from './trailer.js?v=20261213182343';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213182343';
+import { erstelleAblage, ladeAlle } from './ablage.js?v=20261213182343';
+import { erstelleChat } from './chat.js?v=20261213182343';
+import { erstelleHinweis } from './hinweis.js?v=20261213182343';
+import { liesEingabe } from './schnelleingabe.js?v=20261213182343';
+import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213182343';
+import { erstelleHeute } from './heute.js?v=20261213182343';
+import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213182343';
+import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213182343';
+import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213182343';
+import { bauePassung, ladeMerkmale, nachPassung } from './passung.js?v=20261213182343';
+import { mitTiteln, nochOffen } from './importiert.js?v=20261213182343';
+import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261213182343';
+import { erstelleImport } from './import.js?v=20261213182343';
+import { inGruppen } from './gruppen.js?v=20261213182343';
+import { erstelleAbschluss, erstelleRueckblick } from './rueckblickansicht.js?v=20261213182343';
+import { erstelleSchritte } from './schritte.js?v=20261213182343';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213182343';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const HINWEIS_DAUER = 8000;
@@ -262,6 +264,7 @@ function zeichne() {
   $('#laenge').hidden = entdecken || typ === 'serie';
   $('#laenge').value = laenge;
   $('#heute').hidden = !merkliste || !vomTyp.some((t) => t.note === null);
+  $('#rueckblick').hidden = ansicht !== 'gesehen' || !geladen || !liesSchluessel().github;
   $('#heute').textContent = typ === 'film' ? 'Film für heute' : 'Serie für heute';
   $('#filter').placeholder = kannTippen ? 'Suchen oder «Dune 8»' : suchtext;
   $('#filter').setAttribute('aria-label', kannTippen ? `${suchtext} oder Titel mit Note eingeben` : suchtext);
@@ -401,6 +404,46 @@ async function aktualisiereVorschlaege() {
     },
   });
 }
+
+// --- Schon gesehen? ---
+
+const seiteVon = einmalProId((id) => {
+  const [typ, seite] = id.split(' ');
+  return holeBekannte(liesSchluessel().tmdb, typ, seite, heute());
+});
+const teileVon = einmalProId((id) => holeTeile(liesSchluessel().tmdb, id, heute()));
+
+// Nebensache: Was nicht lädt, fehlt nur in der Auswahl.
+function ladeFuerRueckblick(typ, nimmAuf) {
+  zustand.schauspieler.forEach((person) =>
+    rollenVon[typ](person.id).then((treffer) => nimmAuf(treffer, 'person', `mit ${person.name}`), () => {}));
+  if (typ === 'serie') return;
+  const reihen = new Set();
+  inGruppen(zustand.liste.filter((t) => t.note !== null && !istSerie(t)), 6, async (titel) => {
+    const reihe = await infosZu(titel.id).then((d) => d.belongs_to_collection, () => null);
+    if (!reihe || reihen.has(reihe.id)) return;
+    reihen.add(reihe.id);
+    nimmAuf(await teileVon(reihe.id).catch(() => []), 'reihe', `Gleiche Reihe wie «${titel.name}»`);
+  });
+}
+
+function oeffneRueckblick() {
+  const { typ } = zustand;
+  const zeige = erstelleRueckblick({
+    typ,
+    liste: () => zustand.liste,
+    istAbgelehnt,
+    holeSeite: (seite) => seiteVon(`${typ} ${seite}`),
+    ladeWeitere: (nimmAuf) => ladeFuerRueckblick(typ, nimmAuf),
+    suche: (begriff, sprache) => importSuche(`${sprache} ${begriff}`),
+  });
+  const eintrag = { name: 'Schon gesehen?' };
+  betrete(() => {
+    beginneAnsicht(eintrag, typ === 'film' ? 'Kennst du den Film? Tippe deine Note an.' : 'Kennst du die Serie? Tippe deine Note an.');
+    zeige($('#detail-reihe'));
+  });
+}
+$('#rueckblick').addEventListener('click', oeffneRueckblick);
 
 // --- Titel ansehen und bewerten ---
 
@@ -596,7 +639,7 @@ function zeigeDetail(gewaehlt, grund) {
   // Ohne Angabe bleibt «–» gewählt, das setzt reset().
   for (const [name, wert] of Object.entries(titel.skalen ?? {})) formular.elements[name].value = wert;
   formular.elements.gesehen.max = heute();
-  formular.elements.gesehen.value = titel.gesehen ?? heute();
+  formular.elements.gesehen.value = titel.gesehen ?? (titel.note === null ? heute() : '');
   formular.elements.kommentar.value = titel.kommentar;
   $('#loeschen').hidden = !vorhanden;
   zeigeTrailer(titel);
@@ -622,8 +665,9 @@ async function mitAngaben(titel) {
 
 // Zeigt die Änderung sofort und speichert im Hintergrund.
 // baueAenderung: was gespeichert wird, falls dafür zuerst noch Angaben von TMDB nötig sind.
+// erledigt: läuft, sobald die Änderung gespeichert ist.
 // umkehr: die Gegenänderung für «Rückgängig», sonst kommt der vorherige Titel zurück.
-function sichere({ titel, text, nachricht, sofort, baueAenderung = () => sofort, umkehr, umkehrbar = true, ziel = 'sammlung' }) {
+function sichere({ titel, text, nachricht, sofort, baueAenderung = () => sofort, umkehr, umkehrbar = true, ziel = 'sammlung', erledigt = () => {} }) {
   const { github } = liesSchluessel();
   const vorher = zustand.liste.find((t) => t.id === titel.id);
   const hinweis = erstelleHinweis($('#hinweise'));
@@ -641,6 +685,7 @@ function sichere({ titel, text, nachricht, sofort, baueAenderung = () => sofort,
     uebernimm();
     try {
       await lauf;
+      erledigt();
       hinweis.zeige(text, { dauer: HINWEIS_DAUER, aktionen: umkehrbar ? [['Rückgängig', nimmZurueck]] : [] });
     } catch (fehler) {
       hinweis.zeige(`${text} Nicht gespeichert. ${fehler.message}`, { aktionen: [['Nochmals', versuche]], schliessbar: true });
@@ -668,7 +713,7 @@ function schalteInteresse(titel) {
 // Wer eine Note nur ändert, hat den Titel nicht unbedingt heute gesehen. Das alte Datum bleibt darum.
 function bewerteDirekt(titel, note) {
   const vorhanden = zustand.liste.find((t) => t.id === titel.id);
-  const datum = vorhanden?.gesehen ?? heute();
+  const datum = vorhanden?.note ? vorhanden.gesehen : heute();
   const bisher = vorhanden?.note ? `, bisher ${vorhanden.note}` : '';
   sichere({
     titel,
@@ -685,7 +730,7 @@ formular.addEventListener('submit', (ereignis) => {
   const note = Number(formular.elements.note.value);
   const angaben = {
     note,
-    gesehen: formular.elements.gesehen.value,
+    gesehen: formular.elements.gesehen.value || null,
     kommentar: formular.elements.kommentar.value,
     staffeln: liesStaffeln(),
     skalen: liesSkalen(),
@@ -721,7 +766,9 @@ $('#bearbeiten').addEventListener('click', () => {
 // Ohne das liefe der Ton nach dem Schliessen weiter. Das Ereignis kommt verzögert:
 // Ist schon der nächste Titel offen, gehört der Trailer zu ihm.
 $('#detail').addEventListener('close', () => {
-  if (!$('#detail').open) $('#trailer').replaceChildren();
+  if ($('#detail').open) return;
+  $('#trailer').replaceChildren();
+  schliesseRueckblickAb();
 });
 // Ohne Nachfrage, denn «Rückgängig» holt den Titel zurück.
 $('#vergessen').addEventListener('click', () => {
@@ -855,6 +902,7 @@ const importe = erstelleImport({
   heute,
   oeffneTab: () => setze({ ansicht: 'importiert', filter: '', filterOffen: false }),
 });
+const schliesseRueckblickAb = erstelleAbschluss({ liste: () => zustand.liste, sichere, mitAngaben });
 const importSuche = einmalProId((frage) =>
   sucheKandidaten(liesSchluessel().tmdb, frage.slice(6), heute(), frage.slice(0, 5)));
 
@@ -875,6 +923,8 @@ function beginneAlsBesitzer() {
   ladeFehlendeAngaben();
   importe.raeumeAuf();
   importe.verarbeite();
+  // Antworten, die beim letzten Besuch nicht mehr gespeichert wurden.
+  schliesseRueckblickAb();
 }
 // Ist die Seite schon offen, ändert der Kurzbefehl nur die Adresse.
 window.addEventListener('hashchange', () => {

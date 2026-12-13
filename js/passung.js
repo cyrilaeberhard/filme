@@ -1,7 +1,8 @@
 // Schätzt, welche Note ein Titel bekommen würde: aus den eigenen Noten und Angaben von TMDB.
 // Geprüft im Dezember 2026 an 68 Noten, jede ohne sie selbst und ohne Teile derselben Reihe vorhergesagt:
 // im Schnitt 1,4 daneben. Immer den eigenen Durchschnitt zu raten liegt 1,9 daneben.
-import { baueVorlieben } from './geschmack.js?v=20261213181454';
+import { baueVorlieben } from './geschmack.js?v=20261213182343';
+import { inGruppen } from './gruppen.js?v=20261213182343';
 
 const SPEICHER = 'filme.merkmale';
 const BEWERTET_MIN = 10;
@@ -68,12 +69,7 @@ function liesGemerkte() {
 export async function ladeMerkmale(liste, hole) {
   const bekannt = liesGemerkte();
   const fehlende = liste.map((t) => t.id).filter((id) => !bekannt[id]);
-  const gruppen = Array.from({ length: Math.ceil(fehlende.length / GLEICHZEITIG) }, (_, i) =>
-    fehlende.slice(i * GLEICHZEITIG, (i + 1) * GLEICHZEITIG));
-  const neue = await gruppen.reduce(async (bisher, gruppe) => [
-    ...await bisher,
-    ...await Promise.all(gruppe.map((id) => hole(id).then((d) => [[id, merkmaleAus(d, id)]], () => []))),
-  ], Promise.resolve([]));
+  const neue = await inGruppen(fehlende, GLEICHZEITIG, (id) => hole(id).then((d) => [[id, merkmaleAus(d, id)]], () => []));
   const alle = { ...bekannt, ...Object.fromEntries(neue.flat()) };
   // Nur was noch in der Sammlung steht, sonst wächst der Speicher immer weiter.
   const merkmale = Object.fromEntries(liste.filter((t) => alle[t.id]).map((t) => [t.id, alle[t.id]]));

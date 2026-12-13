@@ -1,24 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213181454';
-import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213181454';
-import { bauePassung, merkmaleAus, nachPassung } from './js/passung.js?v=20261213181454';
-import { teileAuf } from './js/importansicht.js?v=20261213181454';
-import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213181454';
-import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213181454';
-import { vorhandeneGenres } from './js/genres.js?v=20261213181454';
-import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213181454';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213181454';
-import { speichere } from './js/github.js?v=20261213181454';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213181454';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213181454';
-import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213181454';
-import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213181454';
-import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213181454';
-import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213181454';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213181454';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213181454';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213182343';
+import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213182343';
+import { bauePassung, merkmaleAus, nachPassung } from './js/passung.js?v=20261213182343';
+import { findeImVerlauf, liesVerlauf } from './js/netflix.js?v=20261213182343';
+import { ausAntworten, erstelleStapel, nimmZurueck } from './js/rueckblick.js?v=20261213182343';
+import { teileAuf } from './js/importansicht.js?v=20261213182343';
+import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213182343';
+import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213182343';
+import { vorhandeneGenres } from './js/genres.js?v=20261213182343';
+import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213182343';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213182343';
+import { speichere } from './js/github.js?v=20261213182343';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213182343';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213182343';
+import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213182343';
+import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213182343';
+import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213182343';
+import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213182343';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213182343';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213182343';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -463,4 +465,59 @@ test('Passung: Lieblingsgenre, beliebte Schauspieler und ähnliche Titel zählen
   assert.equal(bauePassung(gute, merkmale)(offen[0]), null);
   assert.deepEqual(merkmaleAus({ vote_count: 3, vote_average: 9, created_by: [{ id: 5 }], recommendations: { results: [{ id: 8 }] } }, 'tv-1'),
     { wertung: null, besetzung: [], regie: [5], aehnliche: ['tv-8'] });
+});
+
+test('Netflix-Verlauf: Folgen werden zu Serien, Filme bleiben, das Datum stimmt in jeder Sprache', () => {
+  const csv = '﻿Title,Date\r\n"Dark: Staffel 1: Lügen","2.12.21"\r\n"Dark: Staffel 2: Anfang, ""Ende""","13.12.21"\r\n"Dune: Part Two","1.1.24"\r\n'
+    + '"Alf: A","1.1.20"\r\n"Alf: B","2.1.20"\r\n"Alf: C","3.1.20"\r\n"Fear Street: Teil 1: 1994","5.1.22"\r\nHeat,6.1.22\r\n';
+  const liste = liesVerlauf(csv);
+  const eintrag = (name) => liste.find((e) => e.name === name);
+  assert.deepEqual(liste.map((e) => e.name), ['Dune: Part Two', 'Heat', 'Fear Street', 'Dark', 'Alf']);
+  assert.deepEqual([eintrag('Dark').serie, eintrag('Dark').folgen, eintrag('Dark').gesehen], [true, 2, '2021-12-13']);
+  assert.deepEqual([eintrag('Alf').serie, eintrag('Dune: Part Two').serie, eintrag('Heat').gesehen], [true, false, '2022-01-06']);
+  const daten = (...tage) => liesVerlauf(`Title,Date\n${tage.map((t, i) => `"F${i}","${t}"`).join('\n')}`).map((e) => e.gesehen);
+  assert.deepEqual(daten('12/31/21', '1/2/21'), ['2021-12-31', '2021-01-02']);
+  assert.deepEqual(daten('31/12/2021', '1/2/2021'), ['2021-12-31', '2021-02-01']);
+  assert.deepEqual(daten('1/2/21'), [null]);
+  assert.throws(() => liesVerlauf('Name,Alter\nA,3'));
+});
+
+test('Netflix-Verlauf: sucht Serien als Serie und sonst als Film', async () => {
+  const k = (id, name) => ({ titel: titel(id), namen: [name], stimmen: 900 });
+  const welt = { Dark: [k('movie-1', 'Dark'), k('tv-2', 'Dark')], 'Fear Street': [], 'Fear Street: Teil 1: 1994': [k('movie-3', 'Fear Street - Teil 1: 1994')] };
+  const suche = async (begriff) => welt[begriff] ?? [];
+  const finde = async (name, serie, original = name) => (await findeImVerlauf({ name, serie, original }, suche))?.id;
+  assert.equal(await finde('Dark', true), 'tv-2');
+  assert.equal(await finde('Dark', false), 'movie-1');
+  assert.equal(await finde('Fear Street', true, 'Fear Street: Teil 1: 1994'), 'movie-3');
+  assert.equal(await finde('Gibt es nicht', false), undefined);
+});
+
+test('Rückblick: Bekanntes zuerst, Reihen rücken vor, Seiten laden erst bei Bedarf', async () => {
+  const treffer = (id, stimmen) => ({ titel: titel(id, { poster: '/a.jpg' }), stimmen });
+  const seiten = [[treffer('movie-1', 100), treffer('movie-2', 90)], [treffer('movie-3', 80)], []];
+  let geholt = 0;
+  const stapel = erstelleStapel({ holeSeite: async (n) => { geholt = n; return seiten[n - 1] ?? []; } });
+  stapel.nimmAuf([treffer('movie-4', 19)], 5, 'Reihe');
+  const fertig = new Set();
+  const reihenfolge = [];
+  for (let [naechster] = await stapel.naechste((t) => fertig.has(t.id)); naechster; [naechster] = await stapel.naechste((t) => fertig.has(t.id))) {
+    reihenfolge.push(naechster.titel.id);
+    if (reihenfolge.length === 2) assert.equal(geholt, 1);
+    fertig.add(naechster.titel.id);
+  }
+  assert.deepEqual(reihenfolge, ['movie-1', 'movie-4', 'movie-2', 'movie-3']);
+});
+
+test('Rückblick: speichert alles auf einmal, überschreibt keine Note und lässt sich zurücknehmen', () => {
+  const vorher = [titel('movie-1', { note: 4, gesehen: '2026-01-01' }), titel('movie-2')];
+  const antworten = [
+    { titel: titel('movie-1'), antwort: 9, gesehen: null }, { titel: titel('movie-2'), antwort: 8, gesehen: null },
+    { titel: titel('movie-3'), antwort: 'merken', gesehen: null }, { titel: titel('tv-4'), antwort: 7, gesehen: '2021-12-13' },
+  ];
+  const nachher = ausAntworten(antworten)(vorher);
+  assert.deepEqual(nachher.map((t) => [t.id, t.note, t.gesehen]),
+    [['movie-1', 4, '2026-01-01'], ['movie-2', 8, null], ['movie-3', null, null], ['tv-4', 7, '2021-12-13']]);
+  assert.equal(liesSammlung(schreibeSammlung(nachher)).length, 4);
+  assert.deepEqual(nimmZurueck(antworten, vorher)(nachher), vorher);
 });

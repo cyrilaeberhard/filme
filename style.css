@@ -152,6 +152,14 @@ h3 { font: 700 1.35rem/1.1 var(--schmal); }
 .passung { position: absolute; bottom: .5rem; left: .5rem; padding: .2rem .55rem; border: 1px solid var(--licht); border-radius: 1rem; background: rgb(22 13 19 / .85); color: var(--licht); font-size: .9rem; }
 .filmografie .note { font-size: 2.5rem; }
 .filmografie .ohne { padding: .4rem; font-size: 1rem; }
+.rueckblick { display: grid; gap: .6rem; }
+.rueckblick .poster { display: grid; justify-content: center; align-items: center; height: min(35dvh, 24rem); }
+.rueckblick .bild { width: auto; height: min(35dvh, 24rem); aspect-ratio: 2 / 3; }
+.rueckblick h3 { margin: 0; text-align: center; }
+.rueckblick > .info { text-align: center; }
+.rueckblick .stufen { margin: 0; }
+.rueckblick details { display: grid; gap: .5rem; }
+.rueckblick input[type=file] { width: 100%; }
 .heute { display: grid; gap: 1rem; justify-items: start; }
 .heute ul { width: 100%; grid-template-columns: repeat(3, 1fr); }
 .heute .auszug { display: block; white-space: pre-line; color: var(--leise); }
@@ -210,7 +218,7 @@ legend { padding: 0; }
   .zehn { grid-template-columns: repeat(5, 1fr); }
   .leiste { gap: .5rem; }
   .kopf { padding: 1rem 0 .75rem; gap: .5rem; flex-wrap: wrap; }
-  #heute { font-size: .9rem; padding-inline: .7rem; }
+  #heute, #rueckblick { font-size: .9rem; padding-inline: .7rem; }
   .suche { flex-basis: 100%; }
   .wahlen select { flex: 1; min-width: 0; }
   .ansichten { flex: 1 1 100%; overflow-x: auto; }

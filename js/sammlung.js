@@ -1,6 +1,6 @@
 // Reine Logik der Sammlung: prüfen, ändern, sortieren. Keine Funktion verändert ihre Eingaben.
 
-import { hatGenre } from './genres.js?v=20261213181454';
+import { hatGenre } from './genres.js?v=20261213182343';
 
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const KOMMENTAR_MAX = 1000;
@@ -37,7 +37,8 @@ const istGueltig = (t) =>
   (t.jahr === null || /^\d{4}$/.test(t.jahr)) &&
   (t.poster === null || /^\/[\w.-]+$/.test(t.poster)) &&
   (t.note === null || istNote(t.note)) &&
-  (t.note === null ? t.gesehen === null : DATUM.test(t.gesehen)) &&
+  // Bei lange zurückliegenden Titeln weiss man das Datum oft nicht mehr.
+  (t.gesehen === null || (t.note !== null && DATUM.test(t.gesehen))) &&
   typeof t.kommentar === 'string' && t.kommentar.length <= KOMMENTAR_MAX &&
   DATUM.test(t.hinzugefuegt) &&
   istTrailerGueltig(t.trailer) &&

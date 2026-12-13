@@ -96,6 +96,22 @@ const zuTreffer = (t, art, heute) => ({
   stimmen: t.vote_count,
 });
 
+// Seitenweise die Titel mit den meisten Stimmen, also die bekanntesten. Ohne Nachrichten und Talkshows.
+export async function holeBekannte(schluessel, typ, seite, heute) {
+  const art = typ === 'serie' ? 'tv' : 'movie';
+  const { results } = await anfrage(schluessel, `/discover/${art}`, {
+    language: 'de-DE', sort_by: 'vote_count.desc', page: seite, include_adult: 'false',
+    ...(art === 'tv' && { without_genres: GAST_GENRES.join(',') }),
+  });
+  return results.map((t) => zuTreffer(t, art, heute));
+}
+
+// Alle schon erschienenen Teile einer Filmreihe.
+export async function holeTeile(schluessel, id, heute) {
+  const { parts } = await holeReihe(schluessel, id);
+  return parts.filter((t) => t.release_date && t.release_date <= heute).map((t) => zuTreffer(t, 'movie', heute));
+}
+
 export async function holeEmpfehlungen(schluessel, id, heute) {
   const [art] = id.split('-');
   const { results } = await anfrage(schluessel, `/${id.replace('-', '/')}/recommendations`, { language: 'de-DE' });
