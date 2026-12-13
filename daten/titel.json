@@ -867,6 +867,23 @@
       ],
       "trailer": "8Zw8ylP4buA",
       "laenge": 130
+    },
+    {
+      "id": "movie-714",
+      "name": "James Bond 007 - Der Morgen stirbt nie",
+      "jahr": "1997",
+      "poster": "/tDfR8AXJO1MglZm1o1BewO22Y7u.jpg",
+      "note": 9,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "QP1FMpIo-uQ",
+      "laenge": 119
     }
   ]
 }
