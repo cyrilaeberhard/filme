@@ -1501,6 +1501,22 @@
         27,
         878
       ]
+    },
+    {
+      "id": "movie-97367",
+      "name": "The Place Beyond the Pines",
+      "jahr": "2013",
+      "poster": "/7q7cZq0j95QN3UvWeQeM4gKR3M4.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18,
+        80
+      ],
+      "trailer": "KepnbJT5nBw",
+      "laenge": 140
     }
   ]
 }
