@@ -1,5 +1,5 @@
-import { element, knopf } from './element.js?v=20261213181218';
-import { istSerie } from './sammlung.js?v=20261213181218';
+import { element, knopf } from './element.js?v=20261213181454';
+import { istSerie } from './sammlung.js?v=20261213181454';
 
 function standVon(titel) {
   if (!titel) return '';

@@ -1,34 +1,34 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213181218';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261213181218';
-import { bild } from './bild.js?v=20261213181218';
-import { einmalProId } from './einmal.js?v=20261213181218';
-import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213181218';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213181218';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213181218';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261213181218';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213181218';
-import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213181218';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261213181218';
-import { filmAusInfos, holeEmpfehlungen, holeFilmografie, holeInfos, holeMerkmale, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213181218';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213181218';
-import { baueGeschmack } from './geschmack.js?v=20261213181218';
-import { trailerInhalt } from './trailer.js?v=20261213181218';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213181218';
-import { erstelleAblage, ladeAlle } from './ablage.js?v=20261213181218';
-import { erstelleChat } from './chat.js?v=20261213181218';
-import { erstelleHinweis } from './hinweis.js?v=20261213181218';
-import { liesEingabe } from './schnelleingabe.js?v=20261213181218';
-import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213181218';
-import { erstelleHeute } from './heute.js?v=20261213181218';
-import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213181218';
-import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213181218';
-import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213181218';
-import { bauePassung, ladeMerkmale, nachPassung } from './passung.js?v=20261213181218';
-import { mitTiteln, nochOffen } from './importiert.js?v=20261213181218';
-import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261213181218';
-import { erstelleImport } from './import.js?v=20261213181218';
-import { erstelleSchritte } from './schritte.js?v=20261213181218';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213181218';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213181454';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261213181454';
+import { bild } from './bild.js?v=20261213181454';
+import { einmalProId } from './einmal.js?v=20261213181454';
+import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213181454';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213181454';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213181454';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261213181454';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213181454';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213181454';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261213181454';
+import { filmAusInfos, holeEmpfehlungen, holeFilmografie, holeInfos, holeMerkmale, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213181454';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213181454';
+import { baueGeschmack } from './geschmack.js?v=20261213181454';
+import { trailerInhalt } from './trailer.js?v=20261213181454';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213181454';
+import { erstelleAblage, ladeAlle } from './ablage.js?v=20261213181454';
+import { erstelleChat } from './chat.js?v=20261213181454';
+import { erstelleHinweis } from './hinweis.js?v=20261213181454';
+import { liesEingabe } from './schnelleingabe.js?v=20261213181454';
+import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213181454';
+import { erstelleHeute } from './heute.js?v=20261213181454';
+import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213181454';
+import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213181454';
+import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213181454';
+import { bauePassung, ladeMerkmale, nachPassung } from './passung.js?v=20261213181454';
+import { mitTiteln, nochOffen } from './importiert.js?v=20261213181454';
+import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261213181454';
+import { erstelleImport } from './import.js?v=20261213181454';
+import { erstelleSchritte } from './schritte.js?v=20261213181454';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213181454';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const HINWEIS_DAUER = 8000;
@@ -226,6 +226,10 @@ function zeichneBewerten() {
   if (eingabe) $('#bewerten').textContent = `«${eingabe.name}» mit ${eingabe.note} bewerten`;
 }
 
+// Gibt es nur in der iPhone-App. Sie öffnet die Fotos, liest den Text und übergibt ihn wie beim Teilen.
+const fotoauswahl = window.webkit?.messageHandlers?.fotos;
+$('#fotos').addEventListener('click', () => fotoauswahl.postMessage(''));
+
 function zeichne() {
   const { liste, typ, ansicht, sortierung, filter, laenge, genre, geladen } = zustand;
   const entdecken = ansicht === 'entdecken';
@@ -245,6 +249,7 @@ function zeichne() {
   $('[data-ansicht=importiert]').hidden = !liesSchluessel().github || !offeneFunde.length;
   // Importiertes zeigt Filme und Serien zusammen. Suche und Filter gibt es dort nicht.
   $('.suche').hidden = importiert;
+  $('#fotos').hidden = !fotoauswahl || !liesSchluessel().github || ansicht === 'gesehen';
   zeichneBewerten();
   $('#sortierung').hidden = entdecken;
   zeichneGenres(titelFuerGenres(vomTyp));

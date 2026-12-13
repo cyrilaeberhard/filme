@@ -1,24 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213181218';
-import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213181218';
-import { bauePassung, merkmaleAus, nachPassung } from './js/passung.js?v=20261213181218';
-import { teileAuf } from './js/importansicht.js?v=20261213181218';
-import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213181218';
-import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213181218';
-import { vorhandeneGenres } from './js/genres.js?v=20261213181218';
-import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213181218';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213181218';
-import { speichere } from './js/github.js?v=20261213181218';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213181218';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213181218';
-import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213181218';
-import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213181218';
-import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213181218';
-import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213181218';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213181218';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213181218';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213181454';
+import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213181454';
+import { bauePassung, merkmaleAus, nachPassung } from './js/passung.js?v=20261213181454';
+import { teileAuf } from './js/importansicht.js?v=20261213181454';
+import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213181454';
+import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213181454';
+import { vorhandeneGenres } from './js/genres.js?v=20261213181454';
+import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213181454';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213181454';
+import { speichere } from './js/github.js?v=20261213181454';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213181454';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213181454';
+import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213181454';
+import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213181454';
+import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213181454';
+import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213181454';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213181454';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213181454';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
