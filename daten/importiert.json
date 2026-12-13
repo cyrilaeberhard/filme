@@ -1,3 +1,510 @@
 {
-  "importiert": []
+  "importiert": [
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-447332",
+          "name": "A Quiet Place",
+          "jahr": "2018",
+          "poster": "/m6OdNzxFMU4CCZIFThzLP8Hj00L.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-146233",
+          "name": "Prisoners",
+          "jahr": "2013",
+          "poster": "/d7DS20nwYT6WzbN2IvTvXvKPWjT.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-76341",
+          "name": "Mad Max: Fury Road",
+          "jahr": "2015",
+          "poster": "/6zI7lI5Usf5z6wXH9KPWvGWvKS7.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-300669",
+          "name": "Don't Breathe",
+          "jahr": "2016",
+          "poster": "/h4DnjlSSdIHehjdejnR1mCRsabR.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-273481",
+          "name": "Sicario",
+          "jahr": "2015",
+          "poster": "/s9v9EMtparHlLEF43u4gZMielu8.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-49047",
+          "name": "Gravity",
+          "jahr": "2013",
+          "poster": "/4h7YZtlvjXijWkvorbirHzJRlyh.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-109424",
+          "name": "Captain Phillips",
+          "jahr": "2013",
+          "poster": "/8Td0kkocW6sD3uRpzwfMfkqMWhx.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-473033",
+          "name": "Der schwarze Diamant",
+          "jahr": "2019",
+          "poster": "/aTEynVjVFT3Fizr2yxD3Ai5sAiA.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-1579",
+          "name": "Apocalypto",
+          "jahr": "2006",
+          "poster": "/oCG3GYXIdwW1oQNz61a21xkVjuG.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-396535",
+          "name": "Train to Busan",
+          "jahr": "2016",
+          "poster": "/y4fPRPoevK7vySyDV5Tic7G914j.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-570670",
+          "name": "Der Unsichtbare",
+          "jahr": "2020",
+          "poster": "/q2I1yFqDFyuIT3wfmv7fPIV05DV.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-374720",
+          "name": "Dunkirk",
+          "jahr": "2017",
+          "poster": "/pcVC6wvEVodaUxkTsUkXlgVrXHF.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-1637",
+          "name": "Speed",
+          "jahr": "1994",
+          "poster": "/y1pTveMf0kpIQOPvrdj6SGWfJ0z.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-333371",
+          "name": "10 Cloverfield Lane",
+          "jahr": "2016",
+          "poster": "/kbrhW3WfutKdIPd70orhh1gVZ8n.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-376570",
+          "name": "Still",
+          "jahr": "2016",
+          "poster": "/ppy81E2a1fCQsQVKOZuoy8yFS0B.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-6977",
+          "name": "No Country for Old Men",
+          "jahr": "2007",
+          "poster": "/nVaCwvzqy14tj5mBwzjWPZdDL02.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-9392",
+          "name": "The Descent - Abgrund des Grauens",
+          "jahr": "2005",
+          "poster": "/iMNvwfAFTqvQwMbQp7XE2gFgVxZ.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-1817",
+          "name": "Nicht auflegen!",
+          "jahr": "2003",
+          "poster": "/mTDhpaAMmqWw5C2hnFftmnNHL8e.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-4547",
+          "name": "Panic Room",
+          "jahr": "2002",
+          "poster": "/g0QKf4bQmG4lkuadfjJ6A5fIQlk.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-313922",
+          "name": "Green Room",
+          "jahr": "2016",
+          "poster": "/sx2LspEzjc2oPC6HeAooS87HCtV.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-489999",
+          "name": "Searching",
+          "jahr": "2018",
+          "poster": "/wbJQquzn9pYvgWQL5et9gmgRffQ.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-520763",
+          "name": "A Quiet Place 2",
+          "jahr": "2021",
+          "poster": "/8Du4fXM0erTW6g7HPIMq1v4L54M.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-244786",
+          "name": "Whiplash",
+          "jahr": "2014",
+          "poster": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-278",
+          "name": "Die Verurteilten",
+          "jahr": "1994",
+          "poster": "/78Pb6FMLMfpm1jUOKTniwREYgAN.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-329",
+          "name": "Jurassic Park",
+          "jahr": "1993",
+          "poster": "/zgvLWNSKBrufJM8OAtVxJ2s7Nf8.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-745",
+          "name": "The Sixth Sense",
+          "jahr": "1999",
+          "poster": "/mItbnCncatYHCwV2w7gXUw3xmxB.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-497",
+          "name": "The Green Mile",
+          "jahr": "1999",
+          "poster": "/frsZNikjMbp1gfidAl3zm1PAMHk.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-603",
+          "name": "Matrix",
+          "jahr": "1999",
+          "poster": "/iVmDLujHcV1zaMnaahKWn4TcCS6.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-98",
+          "name": "Gladiator",
+          "jahr": "2000",
+          "poster": "/32wJunadteAxUkXnbQ1lHjjp5pa.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-37165",
+          "name": "Die Truman Show",
+          "jahr": "1998",
+          "poster": "/7JxsQZbcUZiYhAKeTorrFyFptQv.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-1124",
+          "name": "Prestige - Die Meister der Magie",
+          "jahr": "2006",
+          "poster": "/rN2eGbRpbJw8ZFVDiQfDxsknirP.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-13",
+          "name": "Forrest Gump",
+          "jahr": "1994",
+          "poster": "/2rNjLWhb9hjv2ZmKAZVItjuJsCP.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-550",
+          "name": "Fight Club",
+          "jahr": "1999",
+          "poster": "/5sLBZtBzmL9Xd5MdGyqymgM9kPY.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-155",
+          "name": "The Dark Knight",
+          "jahr": "2008",
+          "poster": "/z1DfRQf2CgnROyhVZ6ch8FbWt71.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-274",
+          "name": "Das Schweigen der Lämmer",
+          "jahr": "1991",
+          "poster": "/yyW5OFz5r8S81R2Afj9ILiEa70w.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-1422",
+          "name": "Departed - Unter Feinden",
+          "jahr": "2006",
+          "poster": "/zqGdG5pcK7WZFgP9ynXd8jM7Bic.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-11324",
+          "name": "Shutter Island",
+          "jahr": "2010",
+          "poster": "/mm07ImVjMcrBFhcepmy63toBfax.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-105",
+          "name": "Zurück in die Zukunft",
+          "jahr": "1985",
+          "poster": "/i9cmMivQ8cgTYUjfrzznsFJ0GYg.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-857",
+          "name": "Der Soldat James Ryan",
+          "jahr": "1998",
+          "poster": "/g0QGqHG2fjaIyWLtKWMqleGD27o.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-629",
+          "name": "Die üblichen Verdächtigen",
+          "jahr": "1995",
+          "poster": "/v15wi7bC5b0YRiOFTpq8hAdQem5.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-2649",
+          "name": "The Game - Das Geschenk seines Lebens",
+          "jahr": "1997",
+          "poster": "/bnxXqCAinEI0WQtHId2SeyEMBye.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-77",
+          "name": "Memento",
+          "jahr": "2000",
+          "poster": "/qaXfDrZCdd3wix2XYor5HDDpFrT.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-1933",
+          "name": "The Others",
+          "jahr": "2001",
+          "poster": "/6EsxHO8RpSAaiKxdRhmZnpWKCaQ.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-11216",
+          "name": "Cinema Paradiso",
+          "jahr": "1988",
+          "poster": "/pVJAStFPfdLD25DEhv410PZumOM.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-565",
+          "name": "Ring",
+          "jahr": "2002",
+          "poster": "/fePjuZ4YtSulGVQ4AhIstugGZx8.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-120",
+          "name": "Der Herr der Ringe - Die Gefährten",
+          "jahr": "2001",
+          "poster": "/k6lw7hhaMDzJ170bfZfBbnipxcW.jpg"
+        }
+      ]
+    }
+  ]
 }
