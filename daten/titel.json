@@ -1282,6 +1282,22 @@
       ],
       "trailer": "LdOM0x0XDMo",
       "laenge": 150
+    },
+    {
+      "id": "movie-1516698",
+      "name": "The Last Sunrise",
+      "jahr": "2026",
+      "poster": "/3PWJqDfygN0YNNjWsDUOXclCp3h.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        10749,
+        18
+      ],
+      "trailer": "NhI2UpkFAFw",
+      "laenge": 107
     }
   ]
 }
