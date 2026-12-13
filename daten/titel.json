@@ -1232,6 +1232,22 @@
       ],
       "trailer": "6FDTMRK7-24",
       "laenge": 125
+    },
+    {
+      "id": "movie-341174",
+      "name": "Fifty Shades of Grey - Gefährliche Liebe",
+      "jahr": "2017",
+      "poster": "/mXmlhftXLye1mrLWSCtcbxPWfG9.jpg",
+      "note": 1,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18,
+        10749
+      ],
+      "trailer": "n6BVyk7hty8",
+      "laenge": 118
     }
   ]
 }
