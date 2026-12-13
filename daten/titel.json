@@ -1215,6 +1215,23 @@
       ],
       "trailer": "nJCc5HRPxYA",
       "laenge": 110
+    },
+    {
+      "id": "movie-216015",
+      "name": "Fifty Shades of Grey",
+      "jahr": "2015",
+      "poster": "/dGSRdCV5OlCmQvxwqRJa11tqBcF.jpg",
+      "note": 1,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18,
+        10749,
+        53
+      ],
+      "trailer": "6FDTMRK7-24",
+      "laenge": 125
     }
   ]
 }
