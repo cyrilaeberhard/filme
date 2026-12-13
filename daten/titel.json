@@ -985,6 +985,23 @@
       ],
       "trailer": "FdObIxS1CPk",
       "laenge": 84
+    },
+    {
+      "id": "movie-3170",
+      "name": "Bambi",
+      "jahr": "1942",
+      "poster": "/c5Lw0BoumNWZwlhQ9ygh8egww3j.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        16,
+        18,
+        10751
+      ],
+      "trailer": "suAZVUatuH0",
+      "laenge": 65
     }
   ]
 }
