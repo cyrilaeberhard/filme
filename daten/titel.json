@@ -2332,6 +2332,23 @@
         18
       ],
       "trailer": "s9APLXM9Ei8"
+    },
+    {
+      "id": "movie-6479",
+      "name": "I Am Legend",
+      "jahr": "2007",
+      "poster": "/9rb7n00Q6KDsWH2jZOdeSHe0mvL.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        18,
+        878,
+        53
+      ],
+      "trailer": "sFNPNT_4Qww",
+      "laenge": 101
     }
   ]
 }
