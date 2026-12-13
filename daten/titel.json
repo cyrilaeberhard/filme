@@ -901,6 +901,23 @@
       ],
       "trailer": "Mc-ZkzZrfIQ",
       "laenge": 128
+    },
+    {
+      "id": "movie-36669",
+      "name": "James Bond 007 - Stirb an einem anderen Tag",
+      "jahr": "2002",
+      "poster": "/tAWx4Ju69rzDTMkntblMRhuCy.jpg",
+      "note": 8,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "GTznf1x4khc",
+      "laenge": 133
     }
   ]
 }
