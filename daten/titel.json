@@ -765,6 +765,23 @@
       ],
       "trailer": "27EeX86rj2g",
       "laenge": 127
+    },
+    {
+      "id": "movie-700",
+      "name": "James Bond 007 - Octopussy",
+      "jahr": "1983",
+      "poster": "/ezfTabPy2lhS2qZA6pByq4Hz8To.jpg",
+      "note": 5,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "q1hLWZzgZvU",
+      "laenge": 131
     }
   ]
 }
