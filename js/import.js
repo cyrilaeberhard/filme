@@ -1,8 +1,8 @@
 // Vom Text des Kurzbefehls bis zur Merkliste: erkennen, zwischenlagern, bestätigen oder verwerfen.
-import { vergissText, wartenderText } from './importansicht.js?v=20261213173823';
-import { alsFund, kennungVon, nimmAuf, nochOffen, verwirf } from './importiert.js?v=20261213173823';
-import { merke } from './sammlung.js?v=20261213173823';
-import { findeTitelImText } from './textimport.js?v=20261213173823';
+import { vergissText, wartenderText } from './importansicht.js?v=20261213180112';
+import { alsFund, kennungVon, nimmAuf, nochOffen, verwirf } from './importiert.js?v=20261213180112';
+import { merke } from './sammlung.js?v=20261213180112';
+import { findeTitelImText } from './textimport.js?v=20261213180112';
 
 const anzahlText = (n) => (n === 1 ? 'Ein Titel' : `${n} Titel`);
 
@@ -61,17 +61,18 @@ export function erstelleImport({ stand, sichere, speichereStill, neuerHinweis, s
     });
   }
 
-  function verwirfFund(fund) {
-    const { name, id } = fund.kandidaten[0];
+  function verwirfFunde(funde) {
+    const [{ name: erster, id }] = funde[0].kandidaten;
+    const name = funde.length === 1 ? erster : anzahlText(funde.length);
     sichere({
       titel: { id, name },
-      text: fund.kandidaten.length === 1 ? `«${name}» verworfen.` : 'Unsicherer Treffer verworfen.',
+      text: `${funde.length === 1 ? `«${name}»` : name} verworfen.`,
       nachricht: `chore: Import ${name} verwerfen`,
-      sofort: verwirf([kennungVon(fund)]),
-      umkehr: nimmAuf([alsFund(fund.kandidaten, fund.datum)]),
+      sofort: verwirf(funde.map(kennungVon)),
+      umkehr: nimmAuf(funde.map((fund) => alsFund(fund.kandidaten, fund.datum))),
       ziel: 'importiert',
     });
   }
 
-  return { verarbeite, raeumeAuf, uebernimm, verwirfFund };
+  return { verarbeite, raeumeAuf, uebernimm, verwirfFunde };
 }

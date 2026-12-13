@@ -1,4 +1,4 @@
-import { istSerie } from './sammlung.js?v=20261213173823';
+import { istSerie } from './sammlung.js?v=20261213180112';
 
 const QUELLEN_MAX = 25;
 const VORSCHLAEGE_MAX = 24;

@@ -1,6 +1,6 @@
 // Reine Logik der Sammlung: prüfen, ändern, sortieren. Keine Funktion verändert ihre Eingaben.
 
-import { hatGenre } from './genres.js?v=20261213173823';
+import { hatGenre } from './genres.js?v=20261213180112';
 
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const KOMMENTAR_MAX = 1000;

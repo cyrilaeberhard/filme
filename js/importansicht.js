@@ -1,6 +1,7 @@
 // Der Tab «Importiert» und die Übergabe des Textes vom Kurzbefehl.
-import { element, knopf } from './element.js?v=20261213173823';
-import { TEXT_MAX } from './textimport.js?v=20261213173823';
+import { element, knopf } from './element.js?v=20261213180112';
+import { kennungVon } from './importiert.js?v=20261213180112';
+import { TEXT_MAX } from './textimport.js?v=20261213180112';
 
 const SPEICHER = 'filme.import';
 const ADRESSE = '#import=';
@@ -28,34 +29,65 @@ export function vergissText(verarbeitet) {
 
 const beschrifte = (titel) => [titel.name, titel.jahr].filter(Boolean).join(', ');
 
-function runderKnopf(klasse, zeichen, text, beiKlick) {
-  const neu = knopf(klasse, beiKlick, zeichen);
-  neu.title = text;
-  neu.setAttribute('aria-label', text);
-  return neu;
+// Was von Hand umgestellt wurde. Bleibt erhalten, wenn die Seite neu zeichnet.
+const gewaehlt = new Map();
+
+// Liefert die Kennung des gewählten Titels, null für «keiner» und undefined, solange nichts entschieden ist.
+// Ein sicherer Treffer ist von Anfang an angehakt.
+const wahlVon = (fund) => (gewaehlt.has(kennungVon(fund))
+  ? gewaehlt.get(kennungVon(fund))
+  : fund.kandidaten.length === 1 ? kennungVon(fund) : undefined);
+
+// Teilt die Funde so auf, wie sie angehakt sind.
+export function teileAuf(funde, wahl) {
+  const titel = funde.flatMap((fund) => fund.kandidaten.filter((t) => t.id === wahl(fund)));
+  return { titel, verworfene: funde.filter((fund) => wahl(fund) === null) };
 }
 
-// funde: mit vollständigen Titeln. uebernimm([titel]) setzt auf die Merkliste, verwirf(fund) entfernt den Fund.
+// funde: mit vollständigen Titeln. uebernimm(titel) setzt auf die Merkliste, verwirf(funde) entfernt den Rest.
 export function zeichneImportiert({ raster, funde, karte, uebernimm, verwirf }) {
   const sichere = funde.filter((fund) => fund.kandidaten.length === 1);
   const unsichere = funde.filter((fund) => fund.kandidaten.length > 1);
+  const schalter = [];
+  const fertig = knopf('haupt', () => {
+    const { titel, verworfene } = teileAuf(funde, wahlVon);
+    gewaehlt.clear();
+    if (verworfene.length) verwirf(verworfene);
+    if (titel.length) uebernimm(titel);
+  }, '');
+
+  const zeigeWahl = () => {
+    schalter.forEach(({ knoten, fund, wert }) => knoten.setAttribute('aria-pressed', String(wahlVon(fund) === wert)));
+    const { titel, verworfene } = teileAuf(funde, wahlVon);
+    fertig.textContent = titel.length
+      ? `${titel.length} auf die Merkliste${verworfene.length ? `, ${verworfene.length} weg` : ''}`
+      : `${verworfene.length} verwerfen`;
+    fertig.hidden = !titel.length && !verworfene.length;
+  };
+  const schalte = (fund, wert) => () => {
+    const aus = fund.kandidaten.length === 1 ? null : undefined;
+    gewaehlt.set(kennungVon(fund), wahlVon(fund) === wert ? aus : wert);
+    zeigeWahl();
+  };
+  const merkeSchalter = (knoten, fund, wert) => {
+    schalter.push({ knoten, fund, wert });
+    return knoten;
+  };
 
   const sichereKarte = (fund) => {
     const [titel] = fund.kandidaten;
-    const knoten = karte(titel);
-    knoten.append(element('div', 'entscheid',
-      runderKnopf('', '✕', `${titel.name} verwerfen`, () => verwirf(fund)),
-      runderKnopf('haupt', '✓', `${titel.name} auf die Merkliste`, () => uebernimm([titel]))));
-    return knoten;
+    const zeile = karte(titel, schalte(fund, titel.id));
+    merkeSchalter(zeile.querySelector('.karte'), fund, titel.id).classList.add('haken');
+    return zeile;
   };
-  const unsichereZeile = (fund) => element('li', 'abschnitt unsicher',
-    ...fund.kandidaten.map((titel) => knopf('klein', () => uebernimm([titel]), beschrifte(titel))),
-    knopf('still', () => verwirf(fund), 'Keiner davon'));
+  const unsichereZeile = (fund) => element('li', 'abschnitt unsicher', ...[
+    ...fund.kandidaten.map((titel) => [titel.id, beschrifte(titel)]), [null, 'Keiner davon'],
+  ].map(([wert, text]) => merkeSchalter(knopf('klein', schalte(fund, wert), text), fund, wert)));
 
   raster.replaceChildren(
-    ...(sichere.length > 1 ? [element('li', 'abschnitt',
-      knopf('haupt', () => uebernimm(sichere.map((fund) => fund.kandidaten[0])), `Alle ${sichere.length} übernehmen`))] : []),
+    element('li', 'abschnitt', ...(sichere.length ? [element('p', 'info', 'Tippe an, was du nicht willst.')] : []), fertig),
     ...sichere.map(sichereKarte),
     ...(unsichere.length ? [element('li', 'abschnitt', element('h2', '', 'Welcher ist gemeint?'))] : []),
     ...unsichere.map(unsichereZeile));
+  zeigeWahl();
 }

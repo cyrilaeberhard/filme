@@ -155,8 +155,12 @@ h3 { font: 700 1.35rem/1.1 var(--schmal); }
 .heute .auszug { display: block; white-space: pre-line; color: var(--leise); }
 .frage { display: flex; flex-wrap: wrap; gap: .4rem; }
 .frage legend { margin-bottom: .4rem; }
-.entscheid { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .5rem; }
-.entscheid button { padding: 0; font-size: 1.2rem; }
+/* Vorschau im Tab «Importiert»: Antippen hakt an und ab. */
+.haken { position: relative; }
+.haken::after { content: '✓'; position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center; width: 2rem; height: 2rem; border: 2px solid var(--licht); border-radius: 50%; background: var(--licht); color: var(--grund); font-weight: 700; }
+.haken[aria-pressed="false"] { opacity: .45; }
+.haken[aria-pressed="false"]::after { content: ''; background: var(--grund); }
+.unsicher [aria-pressed="true"] { border-color: var(--licht); background: var(--licht); color: var(--grund); }
 .unsicher { display: flex; flex-wrap: wrap; gap: .4rem; padding-bottom: .9rem; border-bottom: 1px solid var(--linie); }
 #detail-aehnlich { width: 100%; min-width: 0; }
 #detail-aehnlich ul { display: flex; gap: .8rem; overflow-x: auto; padding: .6rem .25rem; }

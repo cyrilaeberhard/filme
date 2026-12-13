@@ -1,33 +1,33 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213173823';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261213173823';
-import { bild } from './bild.js?v=20261213173823';
-import { einmalProId } from './einmal.js?v=20261213173823';
-import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213173823';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213173823';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213173823';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261213173823';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213173823';
-import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213173823';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261213173823';
-import { filmAusInfos, holeEmpfehlungen, holeFilmografie, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213173823';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213173823';
-import { baueGeschmack } from './geschmack.js?v=20261213173823';
-import { trailerInhalt } from './trailer.js?v=20261213173823';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213173823';
-import { erstelleAblage, ladeAlle } from './ablage.js?v=20261213173823';
-import { erstelleChat } from './chat.js?v=20261213173823';
-import { erstelleHinweis } from './hinweis.js?v=20261213173823';
-import { liesEingabe } from './schnelleingabe.js?v=20261213173823';
-import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213173823';
-import { erstelleHeute } from './heute.js?v=20261213173823';
-import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213173823';
-import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213173823';
-import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213173823';
-import { mitTiteln, nochOffen } from './importiert.js?v=20261213173823';
-import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261213173823';
-import { erstelleImport } from './import.js?v=20261213173823';
-import { erstelleSchritte } from './schritte.js?v=20261213173823';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213173823';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213180112';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261213180112';
+import { bild } from './bild.js?v=20261213180112';
+import { einmalProId } from './einmal.js?v=20261213180112';
+import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213180112';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213180112';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213180112';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261213180112';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213180112';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213180112';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261213180112';
+import { filmAusInfos, holeEmpfehlungen, holeFilmografie, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213180112';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213180112';
+import { baueGeschmack } from './geschmack.js?v=20261213180112';
+import { trailerInhalt } from './trailer.js?v=20261213180112';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213180112';
+import { erstelleAblage, ladeAlle } from './ablage.js?v=20261213180112';
+import { erstelleChat } from './chat.js?v=20261213180112';
+import { erstelleHinweis } from './hinweis.js?v=20261213180112';
+import { liesEingabe } from './schnelleingabe.js?v=20261213180112';
+import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261213180112';
+import { erstelleHeute } from './heute.js?v=20261213180112';
+import { erstelleFilmografie, markierKnopf } from './person.js?v=20261213180112';
+import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261213180112';
+import { alsDatum, heute, infoText, typVon } from './text.js?v=20261213180112';
+import { mitTiteln, nochOffen } from './importiert.js?v=20261213180112';
+import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261213180112';
+import { erstelleImport } from './import.js?v=20261213180112';
+import { erstelleSchritte } from './schritte.js?v=20261213180112';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213180112';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const HINWEIS_DAUER = 8000;
@@ -67,7 +67,7 @@ function uebernimm(aenderung = {}) {
 
 
 // auszug: Text auf der Karte, falls er nicht auch im Detail als Grund stehen soll.
-function karte(titel, grund, auszug = grund ?? titel.kommentar) {
+function karte(titel, grund, auszug = grund ?? titel.kommentar, beiKlick = () => oeffneDetail(titel, grund)) {
   const poster = bild(titel);
   const knopf = element('button', 'karte', poster, element('span', 'name', titel.name), element('span', 'info', titel.jahr ?? ''));
   if (titel.note !== null) {
@@ -78,7 +78,7 @@ function karte(titel, grund, auszug = grund ?? titel.kommentar) {
   }
   if (auszug) knopf.append(element('span', 'auszug', auszug));
   knopf.type = 'button';
-  knopf.addEventListener('click', () => oeffneDetail(titel, grund));
+  knopf.addEventListener('click', beiKlick);
   return element('li', '', knopf);
 }
 
@@ -263,7 +263,7 @@ function zeichne() {
   beendeEntdecken();
   if (importiert && geladen) {
     $('#meldung').textContent = '';
-    return zeichneImportiert({ raster: $('#raster'), funde: offeneFunde.map(mitTiteln), karte, uebernimm: importe.uebernimm, verwirf: importe.verwirfFund });
+    return zeichneImportiert({ raster: $('#raster'), funde: offeneFunde.map(mitTiteln), karte: (titel, beiKlick) => karte(titel, '', '', beiKlick), uebernimm: importe.uebernimm, verwirf: importe.verwirfFunde });
   }
   if (entdecken && geladen) return zeichneEntdeckenTab();
   const karten = entdecken ? [] : waehleAus(liste, { typ, ansicht, sortierung: wirksam, filter, laenge, genre }).map((t) => karte(t));
