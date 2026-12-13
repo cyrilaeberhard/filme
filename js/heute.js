@@ -1,9 +1,9 @@
 // «Film für heute»: drei Vorschläge aus der Merkliste, passend zu Zeit, Lust und Streaming-Abos.
-import { element, knopf } from './element.js?v=20261213171609';
-import { baueGeschmack, grundAusGeschmack } from './geschmack.js?v=20261213171609';
-import { GENRES, vorhandeneGenres } from './genres.js?v=20261213171609';
-import { alsDauer, anbieterIn } from './infos.js?v=20261213171609';
-import { mische, waehleAus } from './sammlung.js?v=20261213171609';
+import { element, knopf } from './element.js?v=20261213173823';
+import { baueGeschmack, grundAusGeschmack } from './geschmack.js?v=20261213173823';
+import { GENRES, vorhandeneGenres } from './genres.js?v=20261213173823';
+import { alsDauer, anbieterIn } from './infos.js?v=20261213173823';
+import { mische, waehleAus } from './sammlung.js?v=20261213173823';
 
 const ANZAHL = 3;
 const GENRES_MAX = 6;

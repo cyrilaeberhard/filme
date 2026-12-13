@@ -1,7 +1,9 @@
 // Findet Film- und Serientitel in Text, den das Handy aus Bildschirmfotos gelesen hat.
-import { naehe, vorsprung } from './schnelleingabe.js?v=20261213171609';
+import { findeTitel, naehe, vorsprung } from './schnelleingabe.js?v=20261213173823';
 
 export const TEXT_MAX = 20000;
+// So schickt die App einen von Hand getippten Titel. Dort sind Tippfehler erlaubt.
+const GETIPPT = /^Titel: (.+)$/gm;
 // Der Kurzbefehl setzt diese Zeile zwischen zwei Bildschirmfotos.
 const TRENNER = /^-{3,}$/;
 const ZEILEN_MAX = 80;
@@ -99,6 +101,14 @@ async function pruefeZeile(eintrag, suche) {
 
 // suche(begriff, sprache) liefert Kandidaten von TMDB. Ergebnis: [[titel], [titel, titel]], eine Liste pro Fund.
 export async function findeTitelImText(text, suche) {
+  const getippte = [...text.matchAll(GETIPPT)].map(([, name]) => name.trim());
+  const antworten = await inGruppen(getippte, (name) => findeTitel(name, [], (begriff) => suche(begriff, 'de-DE')));
+  const ausTippen = antworten.map(({ titel, auswahl }) => (titel ? [titel] : auswahl)).filter((k) => k.length);
+  const ausBildern = await findeInBildern(text.replace(GETIPPT, ''), suche);
+  return [...new Map([...ausTippen, ...ausBildern].map((k) => [k[0].id, k])).values()];
+}
+
+async function findeInBildern(text, suche) {
   const funde = (await inGruppen(moeglicheTitel(text), async (eintrag) => {
     const fund = await pruefeZeile(eintrag, suche);
     return fund && { ...eintrag, ...fund };

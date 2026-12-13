@@ -1,22 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213171609';
-import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213171609';
-import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213171609';
-import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213171609';
-import { vorhandeneGenres } from './js/genres.js?v=20261213171609';
-import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213171609';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213171609';
-import { speichere } from './js/github.js?v=20261213171609';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213171609';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213171609';
-import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213171609';
-import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213171609';
-import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213171609';
-import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213171609';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213171609';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213171609';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213173823';
+import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213173823';
+import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213173823';
+import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213173823';
+import { vorhandeneGenres } from './js/genres.js?v=20261213173823';
+import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213173823';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213173823';
+import { speichere } from './js/github.js?v=20261213173823';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213173823';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213173823';
+import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213173823';
+import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213173823';
+import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213173823';
+import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213173823';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213173823';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213173823';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -427,4 +427,11 @@ test('ladeAlle füllt jede Ablage und lässt Gespeichertes danach gelten', async
   const sichern = ablagen.abgelehnt.sichere((l) => [...l, 'y'], async () => ['x', 'y']);
   await Promise.all([laden, sichern]);
   assert.deepEqual([ablagen.liste.stand(), ablagen.abgelehnt.stand()], [['a'], ['x', 'y']]);
+});
+
+test('Textimport: getippte Titel dürfen Tippfehler haben', async () => {
+  const inception = { titel: titel('movie-1', { name: 'Inception', jahr: '2010', poster: null }), namen: ['Inception'], stimmen: 41000 };
+  const suche = async (begriff) => ('inception'.startsWith(begriff.toLowerCase()) ? [inception] : []);
+  const funde = await findeTitelImText('Titel: inceptoin\n---\nInception\nTitel: xyzxyz', suche);
+  assert.deepEqual(funde.map((f) => f.map((t) => t.name)), [['Inception']]);
 });
