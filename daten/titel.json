@@ -850,6 +850,23 @@
       ],
       "trailer": "v6-aPpKgE80",
       "laenge": 133
+    },
+    {
+      "id": "movie-710",
+      "name": "James Bond 007 - GoldenEye",
+      "jahr": "1995",
+      "poster": "/dlim5SqnaPVuTAinwc4mhLLRyxR.jpg",
+      "note": 9,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "8Zw8ylP4buA",
+      "laenge": 130
     }
   ]
 }
