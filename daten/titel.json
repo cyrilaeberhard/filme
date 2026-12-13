@@ -1517,6 +1517,776 @@
       ],
       "trailer": "KepnbJT5nBw",
       "laenge": 140
+    },
+    {
+      "id": "movie-447332",
+      "name": "A Quiet Place",
+      "jahr": "2018",
+      "poster": "/m6OdNzxFMU4CCZIFThzLP8Hj00L.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "WR7cc5t7tv8",
+      "laenge": 90,
+      "genres": [
+        27,
+        18,
+        878
+      ]
+    },
+    {
+      "id": "movie-146233",
+      "name": "Prisoners",
+      "jahr": "2013",
+      "poster": "/d7DS20nwYT6WzbN2IvTvXvKPWjT.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "2SupordEUpw",
+      "laenge": 146,
+      "genres": [
+        18,
+        53,
+        80
+      ]
+    },
+    {
+      "id": "movie-76341",
+      "name": "Mad Max: Fury Road",
+      "jahr": "2015",
+      "poster": "/6zI7lI5Usf5z6wXH9KPWvGWvKS7.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "akX3Is3qBpw",
+      "laenge": 120,
+      "genres": [
+        28,
+        12,
+        878
+      ]
+    },
+    {
+      "id": "movie-300669",
+      "name": "Don't Breathe",
+      "jahr": "2016",
+      "poster": "/h4DnjlSSdIHehjdejnR1mCRsabR.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "76yBTNDB6vU",
+      "laenge": 88,
+      "genres": [
+        27,
+        53
+      ]
+    },
+    {
+      "id": "movie-273481",
+      "name": "Sicario",
+      "jahr": "2015",
+      "poster": "/s9v9EMtparHlLEF43u4gZMielu8.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "7XLQ1bkSLDo",
+      "laenge": 122,
+      "genres": [
+        28,
+        80,
+        53
+      ]
+    },
+    {
+      "id": "movie-49047",
+      "name": "Gravity",
+      "jahr": "2013",
+      "poster": "/4h7YZtlvjXijWkvorbirHzJRlyh.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "ufsrgE0BYf0",
+      "laenge": 91,
+      "genres": [
+        878,
+        53,
+        18
+      ]
+    },
+    {
+      "id": "movie-109424",
+      "name": "Captain Phillips",
+      "jahr": "2013",
+      "poster": "/8Td0kkocW6sD3uRpzwfMfkqMWhx.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "y41gcJQGiKE",
+      "laenge": 134,
+      "genres": [
+        28,
+        18,
+        53
+      ]
+    },
+    {
+      "id": "movie-473033",
+      "name": "Der schwarze Diamant",
+      "jahr": "2019",
+      "poster": "/aTEynVjVFT3Fizr2yxD3Ai5sAiA.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "vTfJp2Ts9X8",
+      "laenge": 130,
+      "genres": [
+        18,
+        53,
+        80
+      ]
+    },
+    {
+      "id": "movie-1579",
+      "name": "Apocalypto",
+      "jahr": "2006",
+      "poster": "/oCG3GYXIdwW1oQNz61a21xkVjuG.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "gSw5l5jMnPM",
+      "laenge": 138,
+      "genres": [
+        28,
+        18,
+        36
+      ]
+    },
+    {
+      "id": "movie-396535",
+      "name": "Train to Busan",
+      "jahr": "2016",
+      "poster": "/y4fPRPoevK7vySyDV5Tic7G914j.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "2sAe-x2XBH0",
+      "laenge": 118,
+      "genres": [
+        28,
+        27,
+        53,
+        12
+      ]
+    },
+    {
+      "id": "movie-570670",
+      "name": "Der Unsichtbare",
+      "jahr": "2020",
+      "poster": "/q2I1yFqDFyuIT3wfmv7fPIV05DV.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "dSBsNeYqh-k",
+      "laenge": 124,
+      "genres": [
+        53,
+        878,
+        27
+      ]
+    },
+    {
+      "id": "movie-374720",
+      "name": "Dunkirk",
+      "jahr": "2017",
+      "poster": "/pcVC6wvEVodaUxkTsUkXlgVrXHF.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "F-eMt3SrfFU",
+      "laenge": 107,
+      "genres": [
+        10752,
+        28,
+        36
+      ]
+    },
+    {
+      "id": "movie-1637",
+      "name": "Speed",
+      "jahr": "1994",
+      "poster": "/y1pTveMf0kpIQOPvrdj6SGWfJ0z.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "3q_4xiR3VJQ",
+      "laenge": 116,
+      "genres": [
+        28,
+        53
+      ]
+    },
+    {
+      "id": "movie-333371",
+      "name": "10 Cloverfield Lane",
+      "jahr": "2016",
+      "poster": "/kbrhW3WfutKdIPd70orhh1gVZ8n.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "yQy-ANhnUpE",
+      "laenge": 104,
+      "genres": [
+        53,
+        878,
+        18,
+        27
+      ]
+    },
+    {
+      "id": "movie-376570",
+      "name": "Still",
+      "jahr": "2016",
+      "poster": "/ppy81E2a1fCQsQVKOZuoy8yFS0B.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "asCMNUPggf4",
+      "laenge": 81,
+      "genres": [
+        27,
+        53
+      ]
+    },
+    {
+      "id": "movie-6977",
+      "name": "No Country for Old Men",
+      "jahr": "2007",
+      "poster": "/nVaCwvzqy14tj5mBwzjWPZdDL02.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "A0oNrgumrlE",
+      "laenge": 122,
+      "genres": [
+        80,
+        53,
+        37
+      ]
+    },
+    {
+      "id": "movie-9392",
+      "name": "The Descent - Abgrund des Grauens",
+      "jahr": "2005",
+      "poster": "/iMNvwfAFTqvQwMbQp7XE2gFgVxZ.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "6_AMOs3r4Yo",
+      "laenge": 99,
+      "genres": [
+        12,
+        27
+      ]
+    },
+    {
+      "id": "movie-1817",
+      "name": "Nicht auflegen!",
+      "jahr": "2003",
+      "poster": "/mTDhpaAMmqWw5C2hnFftmnNHL8e.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "b907DkcMgbE",
+      "laenge": 81,
+      "genres": [
+        53
+      ]
+    },
+    {
+      "id": "movie-4547",
+      "name": "Panic Room",
+      "jahr": "2002",
+      "poster": "/g0QKf4bQmG4lkuadfjJ6A5fIQlk.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "yCMKOqL94BQ",
+      "laenge": 112,
+      "genres": [
+        80,
+        18,
+        53
+      ]
+    },
+    {
+      "id": "movie-313922",
+      "name": "Green Room",
+      "jahr": "2016",
+      "poster": "/sx2LspEzjc2oPC6HeAooS87HCtV.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "yKdVYUXyBzU",
+      "laenge": 95,
+      "genres": [
+        27,
+        80,
+        53
+      ]
+    },
+    {
+      "id": "movie-489999",
+      "name": "Searching",
+      "jahr": "2018",
+      "poster": "/wbJQquzn9pYvgWQL5et9gmgRffQ.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "3Ro9ebQxEOY",
+      "laenge": 101,
+      "genres": [
+        18,
+        9648,
+        53
+      ]
+    },
+    {
+      "id": "movie-520763",
+      "name": "A Quiet Place 2",
+      "jahr": "2021",
+      "poster": "/8Du4fXM0erTW6g7HPIMq1v4L54M.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "XEMwSdne6UE",
+      "laenge": 100,
+      "genres": [
+        878,
+        53,
+        27
+      ]
+    },
+    {
+      "id": "movie-244786",
+      "name": "Whiplash",
+      "jahr": "2014",
+      "poster": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "Df1xkYYbYrY",
+      "laenge": 107,
+      "genres": [
+        18,
+        10402,
+        53
+      ]
+    },
+    {
+      "id": "movie-278",
+      "name": "Die Verurteilten",
+      "jahr": "1994",
+      "poster": "/78Pb6FMLMfpm1jUOKTniwREYgAN.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "PLl99DlL6b4",
+      "laenge": 142,
+      "genres": [
+        18,
+        80
+      ]
+    },
+    {
+      "id": "movie-329",
+      "name": "Jurassic Park",
+      "jahr": "1993",
+      "poster": "/zgvLWNSKBrufJM8OAtVxJ2s7Nf8.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "Rz_FvTXa_qY",
+      "laenge": 127,
+      "genres": [
+        12,
+        878
+      ]
+    },
+    {
+      "id": "movie-745",
+      "name": "The Sixth Sense",
+      "jahr": "1999",
+      "poster": "/mItbnCncatYHCwV2w7gXUw3xmxB.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "VG9AGf66tXM",
+      "laenge": 107,
+      "genres": [
+        9648,
+        53,
+        18
+      ]
+    },
+    {
+      "id": "movie-497",
+      "name": "The Green Mile",
+      "jahr": "1999",
+      "poster": "/frsZNikjMbp1gfidAl3zm1PAMHk.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "Bg7epsq0OIQ",
+      "laenge": 189,
+      "genres": [
+        14,
+        18,
+        80
+      ]
+    },
+    {
+      "id": "movie-603",
+      "name": "Matrix",
+      "jahr": "1999",
+      "poster": "/iVmDLujHcV1zaMnaahKWn4TcCS6.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "d0XTFAMmhrE",
+      "laenge": 136,
+      "genres": [
+        28,
+        878
+      ]
+    },
+    {
+      "id": "movie-98",
+      "name": "Gladiator",
+      "jahr": "2000",
+      "poster": "/32wJunadteAxUkXnbQ1lHjjp5pa.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "P5ieIbInFpg",
+      "laenge": 154,
+      "genres": [
+        28,
+        18,
+        12
+      ]
+    },
+    {
+      "id": "movie-37165",
+      "name": "Die Truman Show",
+      "jahr": "1998",
+      "poster": "/7JxsQZbcUZiYhAKeTorrFyFptQv.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "N1VlDVRiFrk",
+      "laenge": 102,
+      "genres": [
+        35,
+        18
+      ]
+    },
+    {
+      "id": "movie-1124",
+      "name": "Prestige - Die Meister der Magie",
+      "jahr": "2006",
+      "poster": "/rN2eGbRpbJw8ZFVDiQfDxsknirP.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "ijXruSzfGEc",
+      "laenge": 130,
+      "genres": [
+        18,
+        9648,
+        878
+      ]
+    },
+    {
+      "id": "movie-13",
+      "name": "Forrest Gump",
+      "jahr": "1994",
+      "poster": "/2rNjLWhb9hjv2ZmKAZVItjuJsCP.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "bLvqoHBptjg",
+      "laenge": 142,
+      "genres": [
+        35,
+        18,
+        10749
+      ]
+    },
+    {
+      "id": "movie-550",
+      "name": "Fight Club",
+      "jahr": "1999",
+      "poster": "/5sLBZtBzmL9Xd5MdGyqymgM9kPY.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "BdJKm16Co6M",
+      "laenge": 139,
+      "genres": [
+        18,
+        53
+      ]
+    },
+    {
+      "id": "movie-155",
+      "name": "The Dark Knight",
+      "jahr": "2008",
+      "poster": "/z1DfRQf2CgnROyhVZ6ch8FbWt71.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "kmJLuwP3MbY",
+      "laenge": 152,
+      "genres": [
+        28,
+        53,
+        80
+      ]
+    },
+    {
+      "id": "movie-274",
+      "name": "Das Schweigen der Lämmer",
+      "jahr": "1991",
+      "poster": "/yyW5OFz5r8S81R2Afj9ILiEa70w.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "Msigx2eqO6s",
+      "laenge": 118,
+      "genres": [
+        80,
+        53,
+        18
+      ]
+    },
+    {
+      "id": "movie-1422",
+      "name": "Departed - Unter Feinden",
+      "jahr": "2006",
+      "poster": "/zqGdG5pcK7WZFgP9ynXd8jM7Bic.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "r-MiSNsCdQ4",
+      "laenge": 151,
+      "genres": [
+        18,
+        53,
+        80
+      ]
+    },
+    {
+      "id": "movie-11324",
+      "name": "Shutter Island",
+      "jahr": "2010",
+      "poster": "/mm07ImVjMcrBFhcepmy63toBfax.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "qdPw9x9h5CY",
+      "laenge": 138,
+      "genres": [
+        18,
+        53,
+        9648
+      ]
+    },
+    {
+      "id": "movie-105",
+      "name": "Zurück in die Zukunft",
+      "jahr": "1985",
+      "poster": "/i9cmMivQ8cgTYUjfrzznsFJ0GYg.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "qb7Fd0l_BRo",
+      "laenge": 116,
+      "genres": [
+        12,
+        35,
+        878
+      ]
+    },
+    {
+      "id": "movie-857",
+      "name": "Der Soldat James Ryan",
+      "jahr": "1998",
+      "poster": "/g0QGqHG2fjaIyWLtKWMqleGD27o.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "RYExstiQlLc",
+      "laenge": 169,
+      "genres": [
+        10752,
+        18,
+        36
+      ]
+    },
+    {
+      "id": "movie-629",
+      "name": "Die üblichen Verdächtigen",
+      "jahr": "1995",
+      "poster": "/v15wi7bC5b0YRiOFTpq8hAdQem5.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "x3t0Nc6fg7w",
+      "laenge": 106,
+      "genres": [
+        18,
+        80,
+        53
+      ]
+    },
+    {
+      "id": "movie-2649",
+      "name": "The Game - Das Geschenk seines Lebens",
+      "jahr": "1997",
+      "poster": "/bnxXqCAinEI0WQtHId2SeyEMBye.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "DnhDqMJcKZ4",
+      "laenge": 129,
+      "genres": [
+        18,
+        53,
+        9648
+      ]
+    },
+    {
+      "id": "movie-77",
+      "name": "Memento",
+      "jahr": "2000",
+      "poster": "/qaXfDrZCdd3wix2XYor5HDDpFrT.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "-Dt_pjGQFbU",
+      "laenge": 113,
+      "genres": [
+        9648,
+        53
+      ]
+    },
+    {
+      "id": "movie-1933",
+      "name": "The Others",
+      "jahr": "2001",
+      "poster": "/6EsxHO8RpSAaiKxdRhmZnpWKCaQ.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "8upnnx2onik",
+      "laenge": 101,
+      "genres": [
+        27,
+        9648,
+        53
+      ]
+    },
+    {
+      "id": "movie-11216",
+      "name": "Cinema Paradiso",
+      "jahr": "1988",
+      "poster": "/pVJAStFPfdLD25DEhv410PZumOM.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "JMyVSD6OvO8",
+      "laenge": 155,
+      "genres": [
+        18,
+        10749
+      ]
+    },
+    {
+      "id": "movie-565",
+      "name": "Ring",
+      "jahr": "2002",
+      "poster": "/fePjuZ4YtSulGVQ4AhIstugGZx8.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "CG7BAY6_hsw",
+      "laenge": 115,
+      "genres": [
+        27,
+        9648
+      ]
+    },
+    {
+      "id": "movie-120",
+      "name": "Der Herr der Ringe - Die Gefährten",
+      "jahr": "2001",
+      "poster": "/k6lw7hhaMDzJ170bfZfBbnipxcW.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "_nZdmwHrcnw",
+      "laenge": 179,
+      "genres": [
+        12,
+        14,
+        28
+      ]
     }
   ]
 }
