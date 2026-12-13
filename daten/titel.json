@@ -495,6 +495,24 @@
       ],
       "trailer": "fsQgc9pCyDU",
       "laenge": 174
+    },
+    {
+      "id": "movie-425",
+      "name": "Ice Age",
+      "jahr": "2002",
+      "poster": "/6Y4s2peunteEMU9OpBEsmzZCHdR.jpg",
+      "note": 4,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        16,
+        35,
+        10751,
+        12
+      ],
+      "trailer": "i4noiCRJRoE",
+      "laenge": 81
     }
   ]
 }
