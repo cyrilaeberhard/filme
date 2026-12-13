@@ -395,6 +395,23 @@
       ],
       "trailer": "hSPtsCQq52k",
       "laenge": 118
+    },
+    {
+      "id": "movie-956",
+      "name": "Mission: Impossible III",
+      "jahr": "2006",
+      "poster": "/oEOuuYZ82Geduj8dlNEdL7SRPwr.jpg",
+      "note": 7,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "4oVva0muTE8",
+      "laenge": 126
     }
   ]
 }
