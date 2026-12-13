@@ -935,6 +935,23 @@
       ],
       "trailer": "p7D4U5YsZlM",
       "laenge": 144
+    },
+    {
+      "id": "movie-10764",
+      "name": "James Bond 007 - Ein Quantum Trost",
+      "jahr": "2008",
+      "poster": "/5aFAFIQrB4uHfuEByUknFGRvLOE.jpg",
+      "note": 8,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "f6acw690AqQ",
+      "laenge": 106
     }
   ]
 }
