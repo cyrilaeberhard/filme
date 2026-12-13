@@ -1329,6 +1329,23 @@
       ],
       "trailer": "vlnUa_dNsRQ",
       "laenge": 82
+    },
+    {
+      "id": "movie-106646",
+      "name": "The Wolf of Wall Street",
+      "jahr": "2013",
+      "poster": "/uuLLAJ9JEJd4o0F9fnJhV1weisr.jpg",
+      "note": 8,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        80,
+        18,
+        35
+      ],
+      "trailer": "iszwuX1AK6A",
+      "laenge": 165
     }
   ]
 }
