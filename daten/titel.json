@@ -952,6 +952,23 @@
       ],
       "trailer": "f6acw690AqQ",
       "laenge": 106
+    },
+    {
+      "id": "movie-206647",
+      "name": "James Bond 007 - Spectre",
+      "jahr": "2015",
+      "poster": "/zmSO6LBHJdVAnlgRHlBmIyVfm6L.jpg",
+      "note": 8,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        12,
+        53
+      ],
+      "trailer": "ujmoYyEyDP8",
+      "laenge": 150
     }
   ]
 }
