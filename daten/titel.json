@@ -748,6 +748,23 @@
       ],
       "trailer": "qz7uoU7Xvjg",
       "laenge": 126
+    },
+    {
+      "id": "movie-699",
+      "name": "James Bond 007 - In tödlicher Mission",
+      "jahr": "1981",
+      "poster": "/d1oag1lJECK8GYellrjyDeOHyHh.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "27EeX86rj2g",
+      "laenge": 127
     }
   ]
 }
