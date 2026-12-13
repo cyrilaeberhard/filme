@@ -884,6 +884,23 @@
       ],
       "trailer": "QP1FMpIo-uQ",
       "laenge": 119
+    },
+    {
+      "id": "movie-36643",
+      "name": "James Bond 007 - Die Welt ist nicht genug",
+      "jahr": "1999",
+      "poster": "/fdWolbQxwloXsoAlTpn9NlbwrO3.jpg",
+      "note": 8,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "Mc-ZkzZrfIQ",
+      "laenge": 128
     }
   ]
 }
