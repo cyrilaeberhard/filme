@@ -3016,6 +3016,40 @@
       ],
       "trailer": "uLtkt8BonwM",
       "stufe": "bald"
+    },
+    {
+      "id": "movie-1265609",
+      "name": "War Machine",
+      "jahr": "2026",
+      "poster": "/sNnIZ06lIU8TnnlOT7tK87C9bPj.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "trailer": "AFuE1LRxm80",
+      "laenge": 106,
+      "genres": [
+        28,
+        878,
+        53
+      ]
+    },
+    {
+      "id": "movie-1368337",
+      "name": "Die Odyssee",
+      "jahr": "2026",
+      "poster": "/4E8Ji8jTcWNncl9PdUCauoj2qh9.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "trailer": "Mzw2ttJD2qQ",
+      "laenge": 172,
+      "genres": [
+        12,
+        28,
+        14
+      ]
     }
   ]
 }
