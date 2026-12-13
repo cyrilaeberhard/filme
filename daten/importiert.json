@@ -10,6 +10,28 @@
           "poster": "/pCGyPVrI9Fzw6rE1Pvi4BIXF6ET.jpg"
         }
       ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-72190",
+          "name": "World War Z",
+          "jahr": "2013",
+          "poster": "/8FSoyuxvUT2HiomWjWA3qIBjQ6Q.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "movie-1458099",
+          "name": "The Only Living Pickpocket in New York",
+          "jahr": "2026",
+          "poster": "/rTcZdmReszWMhV6ON7SE5D3gC1c.jpg"
+        }
+      ]
     }
   ]
 }
