@@ -1,8 +1,8 @@
 // Schätzt, welche Note ein Titel bekommen würde: aus den eigenen Noten und Angaben von TMDB.
 // Geprüft im Dezember 2026 an 68 Noten, jede ohne sie selbst und ohne Teile derselben Reihe vorhergesagt:
 // im Schnitt 1,4 daneben. Immer den eigenen Durchschnitt zu raten liegt 1,9 daneben.
-import { baueVorlieben } from './geschmack.js?v=20261213182828';
-import { inGruppen } from './gruppen.js?v=20261213182828';
+import { baueVorlieben } from './geschmack.js?v=20261213195650';
+import { inGruppen } from './gruppen.js?v=20261213195650';
 
 const SPEICHER = 'filme.merkmale';
 const BEWERTET_MIN = 10;
@@ -26,6 +26,7 @@ export function merkmaleAus(d, id) {
     wertung: d.vote_count >= STIMMEN_MIN ? d.vote_average : null,
     besetzung: (d.credits?.cast ?? []).slice(0, BESETZUNG).map((p) => p.id),
     regie: [...regie, ...(d.created_by ?? [])].map((p) => p.id),
+    reihe: d.belongs_to_collection?.id ?? null,
     aehnliche: (d.recommendations?.results ?? []).map((t) => `${t.media_type ?? art}-${t.id}`),
   };
 }
@@ -54,9 +55,6 @@ export function bauePassung(liste, merkmale) {
   };
 }
 
-// Beste Passung zuerst, Unbekanntes zuletzt.
-export const nachPassung = (passung) => (a, b) => (passung(b) ?? 0) - (passung(a) ?? 0);
-
 function liesGemerkte() {
   try {
     return JSON.parse(localStorage.getItem(SPEICHER)) ?? {};
@@ -68,7 +66,7 @@ function liesGemerkte() {
 // Fragt nur ab, was dieses Gerät noch nicht kennt. Was scheitert, versucht der nächste Aufruf nochmals.
 export async function ladeMerkmale(liste, hole) {
   const bekannt = liesGemerkte();
-  const fehlende = liste.map((t) => t.id).filter((id) => !bekannt[id]);
+  const fehlende = liste.map((t) => t.id).filter((id) => bekannt[id]?.reihe === undefined);
   const neue = await inGruppen(fehlende, GLEICHZEITIG, (id) => hole(id).then((d) => [[id, merkmaleAus(d, id)]], () => []));
   const alle = { ...bekannt, ...Object.fromEntries(neue.flat()) };
   // Nur was noch in der Sammlung steht, sonst wächst der Speicher immer weiter.

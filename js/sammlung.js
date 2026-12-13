@@ -1,6 +1,7 @@
 // Reine Logik der Sammlung: prüfen, ändern, sortieren. Keine Funktion verändert ihre Eingaben.
 
-import { hatGenre } from './genres.js?v=20261213182828';
+import { hatGenre } from './genres.js?v=20261213195650';
+import { STUFEN } from './reihenfolge.js?v=20261213195650';
 
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const KOMMENTAR_MAX = 1000;
@@ -29,6 +30,10 @@ const istLaengeGueltig = (laenge) => laenge === undefined || (Number.isInteger(l
 const sindGenresGueltig = (genres) =>
   genres === undefined || (Array.isArray(genres) && genres.every(Number.isInteger));
 
+// Platz auf der Merkliste, siehe reihenfolge.js.
+const istEinordnungGueltig = (t) =>
+  (t.stufe === undefined || Object.hasOwn(STUFEN, t.stufe)) && (t.vorrang === undefined || Number.isInteger(t.vorrang));
+
 const istGueltig = (t) =>
   t !== null &&
   typeof t === 'object' &&
@@ -45,6 +50,7 @@ const istGueltig = (t) =>
   istLaengeGueltig(t.laenge) &&
   sindGenresGueltig(t.genres) &&
   sindSkalenGueltig(t.skalen) &&
+  istEinordnungGueltig(t) &&
   sindStaffelnGueltig(t);
 
 export function pruefeTitel(titel) {
@@ -78,6 +84,8 @@ export const bewerte = (titel, { note, gesehen, kommentar, staffeln = [], skalen
     note,
     gesehen,
     kommentar: kommentar.trim(),
+    stufe: undefined,
+    vorrang: undefined,
     staffeln: staffeln.length ? staffeln : undefined,
     skalen: Object.keys(skalen).length ? skalen : undefined,
   });

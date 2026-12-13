@@ -1,5 +1,5 @@
-import { element, knopf } from './element.js?v=20261213182828';
-import { mitStand } from './reihen.js?v=20261213182828';
+import { element, knopf } from './element.js?v=20261213195650';
+import { mitStand } from './reihen.js?v=20261213195650';
 
 const ORDNUNGEN = { erscheinung: 'Nach Erscheinung (empfohlen)', handlung: 'Nach Handlung' };
 

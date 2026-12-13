@@ -1,9 +1,10 @@
 // «Film für heute»: drei Vorschläge aus der Merkliste, passend zu Zeit, Lust und Streaming-Abos.
-import { element, knopf } from './element.js?v=20261213182828';
-import { baueGeschmack, grundAusGeschmack } from './geschmack.js?v=20261213182828';
-import { GENRES, vorhandeneGenres } from './genres.js?v=20261213182828';
-import { alsDauer, anbieterIn } from './infos.js?v=20261213182828';
-import { mische, waehleAus } from './sammlung.js?v=20261213182828';
+import { element, knopf } from './element.js?v=20261213195650';
+import { baueGeschmack, grundAusGeschmack } from './geschmack.js?v=20261213195650';
+import { GENRES, vorhandeneGenres } from './genres.js?v=20261213195650';
+import { gewichtVon } from './reihenfolge.js?v=20261213195650';
+import { alsDauer, anbieterIn } from './infos.js?v=20261213195650';
+import { mische, waehleAus } from './sammlung.js?v=20261213195650';
 
 const ANZAHL = 3;
 const GENRES_MAX = 6;
@@ -49,8 +50,9 @@ export function erstelleHeute({ typ, liste, holeInfos, heute, karte }) {
 
   function ziehe(aenderung = {}) {
     wahl = { ...wahl, ...aenderung };
-    // Was zu den eigenen Noten passt, kommt häufiger.
-    const drei = waehleDrei(mische(passende(), { gewicht: baueGeschmack(liste()) }), wahl.gezeigt).map((t) => t.id);
+    // Was zu den eigenen Noten passt oder bald dran sein soll, kommt häufiger.
+    const geschmack = baueGeschmack(liste());
+    const drei = waehleDrei(mische(passende(), { gewicht: (t) => geschmack(t) * gewichtVon(t) }), wahl.gezeigt).map((t) => t.id);
     wahl = { ...wahl, drei, gezeigt: [...wahl.gezeigt.filter((id) => !drei.includes(id)), ...drei] };
     zeichne();
   }

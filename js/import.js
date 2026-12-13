@@ -1,8 +1,8 @@
 // Vom Text des Kurzbefehls bis zur Merkliste: erkennen, zwischenlagern, bestätigen oder verwerfen.
-import { vergissText, wartenderText } from './importansicht.js?v=20261213182828';
-import { alsFund, kennungVon, nimmAuf, nochOffen, verwirf } from './importiert.js?v=20261213182828';
-import { merke } from './sammlung.js?v=20261213182828';
-import { findeTitelImText } from './textimport.js?v=20261213182828';
+import { vergissText, wartenderText } from './importansicht.js?v=20261213195650';
+import { alsFund, kennungVon, nimmAuf, nochOffen, verwirf } from './importiert.js?v=20261213195650';
+import { merke } from './sammlung.js?v=20261213195650';
+import { findeTitelImText } from './textimport.js?v=20261213195650';
 
 const anzahlText = (n) => (n === 1 ? 'Ein Titel' : `${n} Titel`);
 

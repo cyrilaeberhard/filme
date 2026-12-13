@@ -83,7 +83,8 @@ main { flex: 1; }
 
 #lieblinge, .personen { display: flex; flex-wrap: wrap; gap: .4rem; }
 #lieblinge { padding-bottom: 1.5rem; }
-#fotos { margin-bottom: 1rem; }
+#fotos, #ordnen { margin: 0 .5rem 1rem 0; }
+#detail-platz:empty, .beschreibung:empty { display: none; }
 #lieblinge:empty { display: none; }
 .person { min-height: 2.25rem; padding: .25rem .7rem; font-size: .9rem; }
 .person.markiert, #detail-reihe > [aria-pressed="true"] { background: var(--flaeche); border-color: var(--licht); color: var(--licht); }
@@ -101,6 +102,9 @@ main { flex: 1; }
   color: var(--licht);
 }
 #raster li { position: relative; }
+#raster .abschnitt { grid-column: 1 / -1; }
+#raster .abschnitt:not(:first-child) { margin-top: 1rem; }
+.platz { position: absolute; top: .5rem; left: .5rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--licht); color: #21120a; font: 700 1.5rem/1 var(--schmal); }
 .ablehnen { position: absolute; top: .4rem; right: .4rem; width: 2.75rem; padding: 0; border-color: transparent; background: rgb(22 13 19 / .8); }
 .name { display: block; margin-top: .5rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .info, #detail-info, label, legend { color: var(--leise); font-size: .9rem; }
@@ -158,6 +162,9 @@ h3 { font: 700 1.35rem/1.1 var(--schmal); }
 .rueckblick h3 { margin: 0; text-align: center; }
 .rueckblick > .info { text-align: center; }
 .rueckblick .stufen { margin: 0; }
+.stufen.drei { grid-template-columns: repeat(3, 1fr); }
+.stufen.drei button { font: 600 1rem/1.1 "Avenir Next", system-ui, sans-serif; }
+.beschreibung { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font-size: .9rem; }
 .rueckblick details { display: grid; gap: .5rem; }
 .rueckblick input[type=file] { width: 100%; }
 .heute { display: grid; gap: 1rem; justify-items: start; }

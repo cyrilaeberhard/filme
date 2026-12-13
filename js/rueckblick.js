@@ -1,7 +1,7 @@
 // «Schon gesehen?»: welche Titel an die Reihe kommen und was mit den Antworten geschieht.
 // Antworten bleiben auf diesem Gerät, bis sie gespeichert sind. «Nicht gesehen» und der Netflix-Verlauf
 // verlassen es nie.
-import { bewerteSchnell, merke, pruefeTitel, stelleWiederHer } from './sammlung.js?v=20261213182828';
+import { bewerteSchnell, merke, pruefeTitel, stelleWiederHer } from './sammlung.js?v=20261213195650';
 
 const SPEICHER = 'filme.rueckblick';
 const FELDER = ['antworten', 'ungesehen', 'verlauf'];

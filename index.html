@@ -9,8 +9,8 @@
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
   <title>Filme</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261213182828">
-  <script type="module" src="js/app.js?v=20261213182828"></script>
+  <link rel="stylesheet" href="style.css?v=20261213195650">
+  <script type="module" src="js/app.js?v=20261213195650"></script>
 </head>
 <body>
   <header>
@@ -57,6 +57,7 @@
 
   <main>
     <p id="meldung" role="status">Sammlung wird geladen …</p>
+    <button type="button" id="ordnen" class="klein" hidden></button>
     <button type="button" id="fotos" class="klein" hidden>Aus Foto importieren</button>
     <div id="lieblinge" role="group" aria-label="Lieblingsschauspieler"></div>
     <ul id="raster"></ul>
@@ -84,6 +85,7 @@
         <p id="schnellnote-text">Gesehen? Ein Tipp auf die Note speichert.</p>
         <div id="schnellnoten" class="stufen zehn"></div>
       </div>
+      <div id="detail-platz" class="knoepfe" role="group" aria-label="Wann schauen?"></div>
       <dl id="detail-infos"></dl>
       <p id="detail-beschreibung"></p>
       <div id="detail-reihe"></div>

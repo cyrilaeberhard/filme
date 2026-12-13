@@ -45,3 +45,7 @@ Die Begriffe stehen in [GLOSSARY.md](GLOSSARY.md), die Entscheidungen in [docs/a
 ## Schon gesehen?
 
 Der Knopf im Bereich *Gesehen* zeigt bekannte Titel einzeln zum Bewerten. Er nimmt auch den Titelverlauf von Netflix als CSV-Datei. Der Verlauf und «Nicht gesehen» bleiben im Browser, ins Repo kommen nur Noten und Gemerktes.
+
+## Merkliste einordnen
+
+Gemerkte Titel bekommen die Stufe *Bald*, *Irgendwann* oder *Eher nicht*. Die ersten fünf aus *Bald* stehen als *Als Nächstes* zuoberst. Einordnen löscht nichts. Stufe und Reihenfolge stehen in `daten/titel.json` (`stufe`, `vorrang`).
