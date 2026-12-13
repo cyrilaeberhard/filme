@@ -462,6 +462,22 @@
       ],
       "trailer": "avz06PDqDbM",
       "laenge": 164
+    },
+    {
+      "id": "movie-353081",
+      "name": "Mission: Impossible - Fallout",
+      "jahr": "2018",
+      "poster": "/sXzh9I53LWGbVqBucXiHMLXlVGm.jpg",
+      "note": 8,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        12
+      ],
+      "trailer": "wb49-oV0F78",
+      "laenge": 148
     }
   ]
 }
