@@ -679,6 +679,23 @@
       ],
       "trailer": "eblH_hfmOS4",
       "laenge": 120
+    },
+    {
+      "id": "movie-253",
+      "name": "James Bond 007 - Leben und sterben lassen",
+      "jahr": "1973",
+      "poster": "/suFU9xpyZYtJaTjUyOHbgELuqj7.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "KTzsm9-XWQo",
+      "laenge": 121
     }
   ]
 }
