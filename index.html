@@ -9,8 +9,8 @@
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
   <title>Filme</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261213160439">
-  <script type="module" src="js/app.js?v=20261213160439"></script>
+  <link rel="stylesheet" href="style.css?v=20261213162635">
+  <script type="module" src="js/app.js?v=20261213162635"></script>
 </head>
 <body>
   <header>
@@ -62,6 +62,11 @@
     <p>Filmdaten und Poster von <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming-Angaben von <a href="https://www.justwatch.com/">JustWatch</a>.</p>
     <button type="button" id="einrichten-oeffnen" class="still">Einrichten</button>
   </footer>
+
+  <form id="chat" hidden>
+    <input type="text" name="eingabe" placeholder="Breaking Bad 8" aria-label="Titel und Note, zum Beispiel Breaking Bad 8" autocomplete="off" enterkeyhint="send" maxlength="200">
+    <button type="submit" class="haupt">Bewerten</button>
+  </form>
 
   <div id="hinweise" role="status"></div>
 

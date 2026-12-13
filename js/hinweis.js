@@ -1,4 +1,4 @@
-import { element, knopf } from './element.js?v=20261213160439';
+import { element, knopf } from './element.js?v=20261213162635';
 
 // Eine Meldung am unteren Rand. Jede Änderung hat ihre eigene, damit kein Fehler überdeckt wird.
 export function erstelleHinweis(ort) {
@@ -8,12 +8,12 @@ export function erstelleHinweis(ort) {
     clearTimeout(uhr);
     knoten.remove();
   };
-  // aktion: [Beschriftung, Funktion]. Ohne dauer bleibt der Hinweis stehen.
-  const zeige = (text, { aktion, dauer, schliessbar = false } = {}) => {
+  // aktionen: [[Beschriftung, Funktion]]. Ohne dauer bleibt der Hinweis stehen.
+  const zeige = (text, { aktionen = [], dauer, schliessbar = false } = {}) => {
     clearTimeout(uhr);
     knoten.replaceChildren(
       element('p', '', text),
-      ...(aktion ? [knopf('klein', () => { schliesse(); aktion[1](); }, aktion[0])] : []),
+      ...aktionen.map(([name, tue]) => knopf('klein', () => { schliesse(); tue(); }, name)),
       ...(schliessbar ? [knopf('still', schliesse, 'Schliessen')] : []),
     );
     if (!knoten.isConnected) ort.append(knoten);

@@ -73,7 +73,11 @@ button:disabled { opacity: .5; cursor: progress; }
 
 #hinweise { position: fixed; inset: auto var(--rand) max(1rem, env(safe-area-inset-bottom)); z-index: 1; display: grid; gap: .5rem; justify-items: center; pointer-events: none; }
 .hinweis { display: flex; align-items: center; gap: .8rem; max-width: 34rem; padding: .6rem 1rem; background: var(--flaeche); border: 1px solid var(--licht); border-radius: .4rem; pointer-events: auto; }
-.hinweis button { flex: none; }
+.hinweis { flex-wrap: wrap; }
+.hinweis p { flex: 1 1 12rem; }
+#chat { position: sticky; bottom: 0; z-index: 1; display: flex; gap: .5rem; width: 100%; max-width: 34rem; margin: 0 auto; padding: .6rem 0 max(.6rem, env(safe-area-inset-bottom)); background: var(--grund); }
+#chat input { flex: 1; min-width: 0; }
+body:has(#chat:not([hidden])) #hinweise { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 
 main { flex: 1; }
 #meldung { padding: 3rem 0; color: var(--leise); max-width: 40rem; }

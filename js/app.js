@@ -1,23 +1,24 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, mische, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213160439';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereSchauspieler } from './github.js?v=20261213160439';
-import { bild } from './bild.js?v=20261213160439';
-import { einmalProId } from './einmal.js?v=20261213160439';
-import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213160439';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213160439';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213160439';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261213160439';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213160439';
-import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213160439';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261213160439';
-import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261213160439';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213160439';
-import { baueGeschmack } from './geschmack.js?v=20261213160439';
-import { erstelleVorschau } from './trailer.js?v=20261213160439';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213160439';
-import { erstelleAblage } from './ablage.js?v=20261213160439';
-import { erstelleHinweis } from './hinweis.js?v=20261213160439';
-import { erstelleSchritte } from './schritte.js?v=20261213160439';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213160439';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, mische, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213162635';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereSchauspieler } from './github.js?v=20261213162635';
+import { bild } from './bild.js?v=20261213162635';
+import { einmalProId } from './einmal.js?v=20261213162635';
+import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213162635';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213162635';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213162635';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261213162635';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213162635';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213162635';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261213162635';
+import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheKandidaten, sucheReihen, sucheTitel } from './tmdb.js?v=20261213162635';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213162635';
+import { baueGeschmack } from './geschmack.js?v=20261213162635';
+import { trailerInhalt } from './trailer.js?v=20261213162635';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213162635';
+import { erstelleAblage } from './ablage.js?v=20261213162635';
+import { starteChat } from './chat.js?v=20261213162635';
+import { erstelleHinweis } from './hinweis.js?v=20261213162635';
+import { erstelleSchritte } from './schritte.js?v=20261213162635';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213162635';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
@@ -227,6 +228,7 @@ function zeichne() {
   const suchtext = SUCHTEXTE[ansicht];
 
   $('[data-ansicht=entdecken]').hidden = !liesSchluessel().github;
+  $('#chat').hidden = !liesSchluessel().github || !geladen;
   $('#sortierung').hidden = entdecken;
   zeichneGenres(titelFuerGenres(vomTyp));
   // In «Entdecken» gibt es nur Kategorien. Ohne sie wäre das Filterfeld leer.
@@ -386,21 +388,7 @@ const oeffneReihe = (eintrag) => betrete(() => zeigeReiheAllein(eintrag));
 
 const formular = $('#bewertung');
 
-function zeichneTrailer(titel) {
-  const link = element('a');
-  link.target = '_blank';
-  link.rel = 'noopener';
-  if (!titel.trailer) {
-    const begriff = [titel.name, titel.jahr, 'official trailer'].filter(Boolean).join(' ');
-    link.href = `https://www.youtube.com/results?${new URLSearchParams({ search_query: begriff })}`;
-    link.append('Auf YouTube suchen');
-    $('#trailer').replaceChildren(element('p', '', 'Kein englischer Trailer gefunden. ', link));
-    return;
-  }
-  link.href = `https://www.youtube.com/watch?v=${titel.trailer}`;
-  link.append('Auf YouTube öffnen');
-  $('#trailer').replaceChildren(erstelleVorschau(titel.trailer, titel.name), element('p', '', link));
-}
+const zeichneTrailer = (titel) => $('#trailer').replaceChildren(...trailerInhalt(titel));
 
 // Fehlt der Trailer in der Sammlung, sucht der Besitzer ihn direkt bei TMDB.
 async function zeigeTrailer(titel) {
@@ -627,9 +615,9 @@ function sichere({ titel, text, nachricht, sofort, baueAenderung = () => sofort,
     uebernimm();
     try {
       await lauf;
-      hinweis.zeige(text, { dauer: HINWEIS_DAUER, aktion: umkehrbar && ['Rückgängig', nimmZurueck] });
+      hinweis.zeige(text, { dauer: HINWEIS_DAUER, aktionen: umkehrbar ? [['Rückgängig', nimmZurueck]] : [] });
     } catch (fehler) {
-      hinweis.zeige(`${text} Nicht gespeichert. ${fehler.message}`, { aktion: ['Nochmals', versuche], schliessbar: true });
+      hinweis.zeige(`${text} Nicht gespeichert. ${fehler.message}`, { aktionen: [['Nochmals', versuche]], schliessbar: true });
     }
     uebernimm();
   };
@@ -651,12 +639,14 @@ function schalteInteresse(titel) {
   });
 }
 
-function bewerteMitEinemTipp(note) {
-  const titel = zustand.offen;
-  const datum = heute();
+// Wer eine Note nur ändert, hat den Titel nicht unbedingt heute gesehen. Das alte Datum bleibt darum.
+function bewerteDirekt(titel, note) {
+  const vorhanden = zustand.liste.find((t) => t.id === titel.id);
+  const datum = vorhanden?.gesehen ?? heute();
+  const bisher = vorhanden?.note ? `, bisher ${vorhanden.note}` : '';
   sichere({
     titel,
-    text: `«${titel.name}» mit ${note} bewertet.`,
+    text: `«${titel.name}» (${infoText(titel)}) mit ${note} bewertet${bisher}.`,
     nachricht: `chore: ${titel.name} mit ${note} bewerten`,
     sofort: bewerteSchnell(titel, note, datum),
     baueAenderung: async () => bewerteSchnell(await mitAngaben(titel), note, datum),
@@ -759,7 +749,7 @@ $('#abmelden').addEventListener('click', () => {
 
 
 $('#schnellnoten').append(...zahlen(10).map((n) => {
-  const wahl = neuerKnopf('', () => bewerteMitEinemTipp(Number(n)), n);
+  const wahl = neuerKnopf('', () => bewerteDirekt(zustand.offen, Number(n)), n);
   wahl.setAttribute('aria-label', `Note ${n} von 10 speichern`);
   return wahl;
 }));
@@ -796,6 +786,14 @@ $('#detail').addEventListener('click', (e) => {
 window.addEventListener('beforeunload', (e) => { if (ablage.wartet() || ablageAbgelehnt.wartet()) e.preventDefault(); });
 document.querySelectorAll('[data-schliessen]').forEach((k) =>
   k.addEventListener('click', () => k.closest('dialog').close()));
+
+starteChat({
+  formular: $('#chat'),
+  neueAntwort: () => erstelleHinweis($('#hinweise')),
+  liste: () => zustand.liste,
+  suche: (begriff) => sucheKandidaten(liesSchluessel().tmdb, begriff, heute()),
+  bewerte: bewerteDirekt,
+});
 
 zeichne();
 lade();

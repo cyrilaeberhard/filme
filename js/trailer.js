@@ -3,7 +3,7 @@
 // Ein Klick hält an und gibt die normale Bedienung frei.
 // Meldet YouTube seinen Zustand nicht, bleibt es einfach beim gewöhnlichen Player.
 
-import { element, knopf } from './element.js?v=20261213160439';
+import { element, knopf } from './element.js?v=20261213162635';
 
 const YOUTUBE = 'https://www.youtube-nocookie.com';
 const LAEUFT = 1;
@@ -46,7 +46,7 @@ function erstellePlayer(kennung, titel) {
 }
 
 // Standbild mit Abspielknopf. Der Player lädt erst auf Tipp, das spart Zeit und Daten.
-export function erstelleVorschau(kennung, titel) {
+function erstelleVorschau(kennung, titel) {
   const standbild = element('img');
   standbild.alt = '';
   standbild.addEventListener('error', () => standbild.remove(), { once: true });
@@ -58,4 +58,20 @@ export function erstelleVorschau(kennung, titel) {
   }, standbild, element('span', '', '▶ Trailer'));
   vorschau.setAttribute('aria-label', `Trailer zu ${titel} abspielen`);
   return vorschau;
+}
+
+// Vorschau und Link, oder eine YouTube-Suche, wenn es keinen Trailer gibt.
+export function trailerInhalt(titel) {
+  const link = element('a');
+  link.target = '_blank';
+  link.rel = 'noopener';
+  if (!titel.trailer) {
+    const begriff = [titel.name, titel.jahr, 'official trailer'].filter(Boolean).join(' ');
+    link.href = `https://www.youtube.com/results?${new URLSearchParams({ search_query: begriff })}`;
+    link.append('Auf YouTube suchen');
+    return [element('p', '', 'Kein englischer Trailer gefunden. ', link)];
+  }
+  link.href = `https://www.youtube.com/watch?v=${titel.trailer}`;
+  link.append('Auf YouTube öffnen');
+  return [erstelleVorschau(titel.trailer, titel.name), element('p', '', link)];
 }

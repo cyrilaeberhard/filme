@@ -1,11 +1,11 @@
 // Der Tab «Entdecken»: eine Suche für Titel und Reihen. Ohne Suchbegriff stehen dort
 // persönliche Vorschläge, angefangene Reihen und bekannte Reihen zum Stöbern.
-import { bild } from './bild.js?v=20261213160439';
-import { element, knopf } from './element.js?v=20261213160439';
-import { hatGenre } from './genres.js?v=20261213160439';
-import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261213160439';
-import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261213160439';
-import { istSerie } from './sammlung.js?v=20261213160439';
+import { bild } from './bild.js?v=20261213162635';
+import { element, knopf } from './element.js?v=20261213162635';
+import { hatGenre } from './genres.js?v=20261213162635';
+import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261213162635';
+import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261213162635';
+import { istSerie } from './sammlung.js?v=20261213162635';
 
 const SUCHPAUSE = 300;
 const VORSCHLAEGE_KURZ = 8;
