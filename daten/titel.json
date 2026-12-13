@@ -1150,6 +1150,23 @@
       ],
       "trailer": "8ugaeA-nMTc",
       "laenge": 125
+    },
+    {
+      "id": "movie-664413",
+      "name": "365 Days",
+      "jahr": "2020",
+      "poster": "/ibaDBJBAvWd4J5lzfbpq1PJ6ZU1.jpg",
+      "note": 2,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        10749,
+        18,
+        80
+      ],
+      "trailer": null,
+      "laenge": 115
     }
   ]
 }
