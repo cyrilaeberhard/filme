@@ -1,7 +1,7 @@
 // Der Tab «Importiert» und die Übergabe des Textes vom Kurzbefehl.
-import { element, knopf } from './element.js?v=20261213182343';
-import { kennungVon } from './importiert.js?v=20261213182343';
-import { TEXT_MAX } from './textimport.js?v=20261213182343';
+import { element, knopf } from './element.js?v=20261213182828';
+import { kennungVon } from './importiert.js?v=20261213182828';
+import { TEXT_MAX } from './textimport.js?v=20261213182828';
 
 const SPEICHER = 'filme.import';
 const ADRESSE = '#import=';

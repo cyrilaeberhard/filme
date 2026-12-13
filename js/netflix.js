@@ -1,5 +1,5 @@
 // Liest den Titelverlauf, den man bei Netflix als CSV herunterladen kann, und findet die Titel bei TMDB.
-import { waehleSicheren } from './schnelleingabe.js?v=20261213182343';
+import { waehleSicheren } from './schnelleingabe.js?v=20261213182828';
 
 // «Dark: Staffel 1: Geheimnisse». Ohne Folge dahinter ist es eher ein Film, z. B. «Dune: Part Two».
 const FOLGE = /^(.+?): (?:staffel|season|teil|part|miniserie|limited series|volume|vol\.|buch|book|kapitel|chapter|saison|stagione)\b[^:]*: ./i;
@@ -59,15 +59,37 @@ export function liesVerlauf(text) {
   }).sort((a, b) => (b.gesehen ?? '').localeCompare(a.gesehen ?? ''));
 }
 
-// suche(begriff, sprache) liefert Kandidaten von TMDB. Ergebnis: der Titel oder null.
-export async function findeImVerlauf({ name, serie, original }, suche) {
-  const finde = async (begriff, art) => {
-    const passende = async (sprache) => (await suche(begriff, sprache)).filter((k) => k.titel.id.startsWith(`${art}-`));
-    const deutsch = await passende('de-DE');
-    return waehleSicheren(begriff, deutsch)
-      ?? (deutsch.length ? waehleSicheren(begriff, await passende('en-US')) : null);
+// Gleich heissen oft mehrere. Was beim Schauen noch nicht erschienen war, scheidet aus, und Neueres
+// gewinnt gegen ähnlich bekannte alte Titel: Auf Netflix ist «Brick» eher der von 2025 als der von 2006.
+const NEU_JAHRE = 8;
+const NEU_FAKTOR = 5;
+function passendZumDatum(kandidaten, gesehen) {
+  if (!gesehen) return kandidaten;
+  const jahr = Number(gesehen.slice(0, 4));
+  return kandidaten
+    .filter(({ titel }) => titel.jahr && Number(titel.jahr) <= jahr)
+    .map((k) => (Number(k.titel.jahr) >= jahr - NEU_JAHRE ? { ...k, stimmen: k.stimmen * NEU_FAKTOR } : k));
+}
+
+// «Queen Charlotte: A Bridgerton Story: Crown Jewels» ohne den letzten Teil, ohne die letzten zwei …
+const anfaenge = (name) => name.split(': ').slice(1).map((_, i, teile) => name.split(': ').slice(0, teile.length - i).join(': '));
+
+// suche(begriff, sprache, art) liefert Kandidaten von TMDB, art ist movie oder tv. Ergebnis: der Titel oder null.
+export async function findeImVerlauf({ name, serie, gesehen, original }, suche) {
+  const finde = async ([begriff, art]) => {
+    const hole = async (sprache) => passendZumDatum(await suche(begriff, sprache, art), gesehen);
+    const deutsch = await hole('de-DE');
+    const direkt = waehleSicheren(begriff, deutsch);
+    // Findet TMDB auf Deutsch gar nichts, dann auch nicht auf Englisch: Es durchsucht immer alle Namen.
+    if (direkt || !deutsch.length) return direkt;
+    const englisch = waehleSicheren(begriff, await hole('en-US'));
+    // Erkannt am englischen Namen, gespeichert unter dem deutschen.
+    return deutsch.find((k) => k.titel.id === englisch?.id)?.titel ?? englisch;
   };
-  return serie
-    ? await finde(name, 'tv') ?? finde(original, 'movie')
-    : await finde(name, 'movie') ?? finde(name, 'tv');
+  // Einzelne Folgen ohne Staffel im Namen sehen aus wie ein Film, darum zuletzt auch der Anfang als Serie.
+  const alsSerie = anfaenge(original).filter((anfang) => anfang !== name).map((anfang) => [anfang, 'tv']);
+  const versuche = serie
+    ? [[name, 'tv'], ...alsSerie, [original, 'movie']]
+    : [[name, 'movie'], [name, 'tv'], ...alsSerie];
+  return versuche.reduce(async (bisher, versuch) => await bisher ?? finde(versuch), Promise.resolve(null));
 }

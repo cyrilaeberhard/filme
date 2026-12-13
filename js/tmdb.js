@@ -27,12 +27,19 @@ const zuTitel = (treffer, heute) => ({
 });
 
 // Mit Originalnamen und Bekanntheit, um auch falsch geschriebene Titel zuzuordnen.
-export async function sucheKandidaten(schluessel, begriff, heute, sprache) {
-  return (await sucheTreffer(schluessel, begriff, sprache)).map((t) => ({
-    titel: zuTitel(t, heute),
-    namen: [t.title ?? t.name, t.original_title ?? t.original_name].filter(Boolean),
-    stimmen: t.vote_count ?? 0,
-  }));
+const zuKandidat = (t, heute) => ({
+  titel: zuTitel(t, heute),
+  namen: [t.title ?? t.name, t.original_title ?? t.original_name].filter(Boolean),
+  stimmen: t.vote_count ?? 0,
+});
+
+export const sucheKandidaten = async (schluessel, begriff, heute, sprache) =>
+  (await sucheTreffer(schluessel, begriff, sprache)).map((t) => zuKandidat(t, heute));
+
+// Nur Filme (movie) oder nur Serien (tv). Bei häufigen Namen findet das mehr als die gemischte Suche.
+export async function sucheNachArt(schluessel, begriff, heute, sprache, art) {
+  const { results } = await anfrage(schluessel, `/search/${art}`, { query: begriff, language: sprache, include_adult: 'false' });
+  return results.map((t) => zuKandidat({ ...t, media_type: art }, heute));
 }
 
 export const sucheTitel = async (schluessel, begriff, heute) =>

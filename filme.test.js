@@ -1,26 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213182343';
-import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213182343';
-import { bauePassung, merkmaleAus, nachPassung } from './js/passung.js?v=20261213182343';
-import { findeImVerlauf, liesVerlauf } from './js/netflix.js?v=20261213182343';
-import { ausAntworten, erstelleStapel, nimmZurueck } from './js/rueckblick.js?v=20261213182343';
-import { teileAuf } from './js/importansicht.js?v=20261213182343';
-import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213182343';
-import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213182343';
-import { vorhandeneGenres } from './js/genres.js?v=20261213182343';
-import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213182343';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213182343';
-import { speichere } from './js/github.js?v=20261213182343';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213182343';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213182343';
-import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213182343';
-import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213182343';
-import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213182343';
-import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213182343';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213182343';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213182343';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213182828';
+import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261213182828';
+import { bauePassung, merkmaleAus, nachPassung } from './js/passung.js?v=20261213182828';
+import { findeImVerlauf, liesVerlauf } from './js/netflix.js?v=20261213182828';
+import { ausAntworten, erstelleStapel, nimmZurueck } from './js/rueckblick.js?v=20261213182828';
+import { teileAuf } from './js/importansicht.js?v=20261213182828';
+import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261213182828';
+import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261213182828';
+import { vorhandeneGenres } from './js/genres.js?v=20261213182828';
+import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261213182828';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213182828';
+import { speichere } from './js/github.js?v=20261213182828';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213182828';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213182828';
+import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261213182828';
+import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261213182828';
+import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261213182828';
+import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213182828';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213182828';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213182828';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -482,15 +482,30 @@ test('Netflix-Verlauf: Folgen werden zu Serien, Filme bleiben, das Datum stimmt 
   assert.throws(() => liesVerlauf('Name,Alter\nA,3'));
 });
 
-test('Netflix-Verlauf: sucht Serien als Serie und sonst als Film', async () => {
-  const k = (id, name) => ({ titel: titel(id), namen: [name], stimmen: 900 });
-  const welt = { Dark: [k('movie-1', 'Dark'), k('tv-2', 'Dark')], 'Fear Street': [], 'Fear Street: Teil 1: 1994': [k('movie-3', 'Fear Street - Teil 1: 1994')] };
-  const suche = async (begriff) => welt[begriff] ?? [];
-  const finde = async (name, serie, original = name) => (await findeImVerlauf({ name, serie, original }, suche))?.id;
-  assert.equal(await finde('Dark', true), 'tv-2');
+test('Netflix-Verlauf: findet Serien und Filme, auch bei gleichem Namen und Folgen ohne Staffel', async () => {
+  const k = (id, name, jahr, stimmen = 900) => ({ titel: titel(id, { jahr }), namen: [name], stimmen });
+  const welt = [
+    k('movie-1', 'Dark', '2010'), k('tv-2', 'Dark', '2017'), k('movie-3', 'Fear Street: Teil 1: 1994', '2021'),
+    k('movie-4', 'Brick', '2006', 1477), k('movie-5', 'Brick', '2025', 830), k('movie-6', 'Brick', '2026', 9000),
+    k('movie-7', 'Psycho', '1960', 10000), k('movie-8', 'Psycho', '2024', 60), k('tv-9', 'Queen: A Story', '2023'),
+  ];
+  const suche = async (begriff, sprache, art) => welt.filter((t) => t.titel.id.startsWith(art) && t.namen[0] === begriff);
+  const finde = async (name, serie, original = name) =>
+    (await findeImVerlauf({ name, serie, original, gesehen: '2025-07-31' }, suche))?.id;
+  assert.equal(await finde('Dark', true, 'Dark: Staffel 1: A'), 'tv-2');
   assert.equal(await finde('Dark', false), 'movie-1');
+  assert.equal(await finde('Dark: Lügen', false), 'tv-2');
+  assert.equal(await finde('Queen', true, 'Queen: A Story: Folge'), 'tv-9');
   assert.equal(await finde('Fear Street', true, 'Fear Street: Teil 1: 1994'), 'movie-3');
+  assert.equal(await finde('Brick', false), 'movie-5');
+  assert.equal(await finde('Psycho', false), 'movie-7');
   assert.equal(await finde('Gibt es nicht', false), undefined);
+  const zweisprachig = async (begriff, sprache) => {
+    const name = sprache === 'de-DE' ? 'Das Leben der Anderen' : 'The Lives of Others';
+    return [{ titel: titel('movie-582', { name, jahr: '2006' }), namen: [name], stimmen: 4000 }];
+  };
+  const leben = { name: 'The Lives of Others', original: 'The Lives of Others', serie: false, gesehen: '2025-09-10' };
+  assert.equal((await findeImVerlauf(leben, zweisprachig)).name, 'Das Leben der Anderen');
 });
 
 test('Rückblick: Bekanntes zuerst, Reihen rücken vor, Seiten laden erst bei Bedarf', async () => {

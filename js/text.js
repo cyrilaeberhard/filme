@@ -1,4 +1,4 @@
-import { istSerie } from './sammlung.js?v=20261213182343';
+import { istSerie } from './sammlung.js?v=20261213182828';
 
 // sv-SE schreibt das lokale Datum als JJJJ-MM-TT.
 export const heute = () => new Date().toLocaleDateString('sv-SE');

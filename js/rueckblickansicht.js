@@ -1,12 +1,12 @@
 // Zeigt einen Titel nach dem anderen: Ein Tipp gibt die Note, dann kommt der nächste.
-import { bild } from './bild.js?v=20261213182343';
-import { element, knopf, zahlen } from './element.js?v=20261213182343';
-import { inGruppen } from './gruppen.js?v=20261213182343';
-import { findeImVerlauf, liesVerlauf } from './netflix.js?v=20261213182343';
-import { MERKEN, NICHT_GESEHEN, ausAntworten, erstelleStapel, liesRueckblick, merkeRueckblick, nimmZurueck } from './rueckblick.js?v=20261213182343';
-import { istSerie } from './sammlung.js?v=20261213182343';
-import { alsDatum, typVon } from './text.js?v=20261213182343';
-import { posterUrl } from './tmdb.js?v=20261213182343';
+import { bild } from './bild.js?v=20261213182828';
+import { element, knopf, zahlen } from './element.js?v=20261213182828';
+import { inGruppen } from './gruppen.js?v=20261213182828';
+import { findeImVerlauf, liesVerlauf } from './netflix.js?v=20261213182828';
+import { MERKEN, NICHT_GESEHEN, ausAntworten, erstelleStapel, liesRueckblick, merkeRueckblick, nimmZurueck } from './rueckblick.js?v=20261213182828';
+import { istSerie } from './sammlung.js?v=20261213182828';
+import { alsDatum, typVon } from './text.js?v=20261213182828';
+import { posterUrl } from './tmdb.js?v=20261213182828';
 
 const GLEICHZEITIG = 6;
 const DATEI_MAX = 5_000_000;
@@ -106,7 +106,7 @@ function netflixFeld({ suche, liste, fertig }) {
     meldung);
 }
 
-// liste(), istAbgelehnt(titel), holeSeite(n), suche(begriff, sprache).
+// liste(), istAbgelehnt(titel), holeSeite(n), suche(begriff, sprache, art).
 // ladeWeitere(nimmAuf): legt im Hintergrund Reihen und Schauspieler dazu.
 export function erstelleRueckblick({ typ, liste, istAbgelehnt, holeSeite, ladeWeitere, suche }) {
   const stapel = erstelleStapel({ holeSeite });
