@@ -2287,6 +2287,37 @@
         14,
         28
       ]
+    },
+    {
+      "id": "tv-96677",
+      "name": "Lupin",
+      "jahr": "2021",
+      "poster": "/jJ5R8waqwGCn06H3oeDeXWYYdYZ.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "ga0iTWXCGa0",
+      "genres": [
+        80,
+        18,
+        9648
+      ]
+    },
+    {
+      "id": "tv-456",
+      "name": "Die Simpsons",
+      "jahr": "1989",
+      "poster": "/bVkuU5MMGu9Bvmmeb9uvPV7j4z3.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "trailer": "_jgYEYERYFQ",
+      "genres": [
+        16,
+        35
+      ]
     }
   ]
 }
