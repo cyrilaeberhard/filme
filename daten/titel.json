@@ -969,6 +969,22 @@
       ],
       "trailer": "ujmoYyEyDP8",
       "laenge": 150
+    },
+    {
+      "id": "movie-15015",
+      "name": "Barbie als Rapunzel",
+      "jahr": "2002",
+      "poster": "/E9yVQiAZsiyZZrETCpkPH2L2X2.jpg",
+      "note": 4,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        16,
+        10751
+      ],
+      "trailer": "FdObIxS1CPk",
+      "laenge": 84
     }
   ]
 }
