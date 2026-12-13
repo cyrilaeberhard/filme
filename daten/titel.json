@@ -663,6 +663,22 @@
       ],
       "trailer": "vw2FOYjCz38",
       "laenge": 163
+    },
+    {
+      "id": "movie-681",
+      "name": "James Bond 007 - Diamantenfieber",
+      "jahr": "1971",
+      "poster": "/2HJYuNpFZG5YGaZGNV4vAJM8mop.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        28,
+        53
+      ],
+      "trailer": "eblH_hfmOS4",
+      "laenge": 120
     }
   ]
 }
