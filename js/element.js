@@ -11,3 +11,12 @@ export function knopf(klasse, beiKlick, ...kinder) {
   neu.addEventListener('click', beiKlick);
   return neu;
 }
+
+// Ein Feld der Noten- und Skalenauswahl.
+export function stufe(name, wert, text, required = false) {
+  const feld = element('input');
+  Object.assign(feld, { type: 'radio', name, value: wert, required });
+  return element('label', '', feld, text);
+}
+
+export const zahlen = (bis) => Array.from({ length: bis }, (_, i) => String(i + 1));

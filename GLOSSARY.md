@@ -36,6 +36,10 @@ _Avoid_: Franchise, Saga, Universum
 Ein Titel ausserhalb der Sammlung, der zu den Bewertungen, zur Merkliste und zu den Lieblingsschauspielern des Besitzers passt. Besucher sehen keine Vorschläge.
 _Avoid_: Empfehlung, Tipp
 
+**Abgelehnt**:
+Ein Titel ausserhalb der Sammlung, an dem der Besitzer kein Interesse hat. Er wird nicht mehr vorgeschlagen, bleibt aber über die Suche auffindbar.
+_Avoid_: Gesperrt, Blockiert, Dislike
+
 **Lieblingsschauspieler**:
 Eine Person aus der Besetzung eines Titels, die der Besitzer markiert hat, weil sie gefällt.
 _Avoid_: Favorit, Star

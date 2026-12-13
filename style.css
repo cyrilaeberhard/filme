@@ -97,6 +97,8 @@ main { flex: 1; }
   font: 700 4rem/1 var(--schmal);
   color: var(--licht);
 }
+#raster li { position: relative; }
+.ablehnen { position: absolute; top: .4rem; right: .4rem; width: 2.75rem; padding: 0; border-color: transparent; background: rgb(22 13 19 / .8); }
 .name { display: block; margin-top: .5rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .info, #detail-info, label, legend { color: var(--leise); font-size: .9rem; }
 .auszug { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: .25rem; font-size: .9rem; }

@@ -1,26 +1,34 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, mische, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213155305';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereSchauspieler } from './github.js?v=20261213155305';
-import { bild } from './bild.js?v=20261213155305';
-import { element, knopf as neuerKnopf } from './element.js?v=20261213155305';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213155305';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213155305';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261213155305';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213155305';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261213155305';
-import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261213155305';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213155305';
-import { baueGeschmack } from './geschmack.js?v=20261213155305';
-import { erstelleVorschau } from './trailer.js?v=20261213155305';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213155305';
-import { erstelleAblage } from './ablage.js?v=20261213155305';
-import { erstelleHinweis } from './hinweis.js?v=20261213155305';
-import { erstelleSchritte } from './schritte.js?v=20261213155305';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213155305';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, mische, stelleWiederHer, waehleAus } from './sammlung.js?v=20261213160439';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereSchauspieler } from './github.js?v=20261213160439';
+import { bild } from './bild.js?v=20261213160439';
+import { einmalProId } from './einmal.js?v=20261213160439';
+import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261213160439';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261213160439';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261213160439';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261213160439';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261213160439';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261213160439';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261213160439';
+import { filmAusInfos, holeEmpfehlungen, holeInfos, holeReihe, holeRollen, holeStaffelnummern, holeTrailer, sucheReihen, sucheTitel } from './tmdb.js?v=20261213160439';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261213160439';
+import { baueGeschmack } from './geschmack.js?v=20261213160439';
+import { erstelleVorschau } from './trailer.js?v=20261213160439';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261213160439';
+import { erstelleAblage } from './ablage.js?v=20261213160439';
+import { erstelleHinweis } from './hinweis.js?v=20261213160439';
+import { erstelleSchritte } from './schritte.js?v=20261213160439';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261213160439';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const SPEICHER = { github: 'filme.github', tmdb: 'filme.tmdb' };
 const HINWEIS_DAUER = 8000;
 const ablage = erstelleAblage();
+const ablageAbgelehnt = erstelleAblage();
+// Wohin sichere() schreibt: in die Sammlung oder in die Liste der abgelehnten Titel.
+const ZIELE = {
+  sammlung: { ablage, speichere },
+  abgelehnt: { ablage: ablageAbgelehnt, speichere: speichereAbgelehnt },
+};
 const liesSchluessel = () => ({
   github: localStorage.getItem(SPEICHER.github),
   tmdb: localStorage.getItem(SPEICHER.tmdb),
@@ -29,19 +37,23 @@ const liesSchluessel = () => ({
 const heute = () => new Date().toLocaleDateString('sv-SE');
 const alsDatum = (iso) => iso.split('-').map(Number).reverse().join('.');
 
-let zustand = { liste: [], schauspieler: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', laenge: '', genre: '', filterOffen: false, offen: null, geladen: false, vorschlaege: null, alleVorschlaege: false };
+let zustand = { liste: [], schauspieler: [], abgelehnt: [], typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', laenge: '', genre: '', filterOffen: false, offen: null, geladen: false, vorschlaege: null, alleVorschlaege: false };
 const setze = (aenderung) => {
   zustand = { ...zustand, ...aenderung };
   zeichne();
-  if (['ansicht', 'typ', 'liste', 'schauspieler'].some((feld) => feld in aenderung)) aktualisiereVorschlaege();
+  if (['ansicht', 'typ', 'liste', 'schauspieler', 'abgelehnt'].some((feld) => feld in aenderung)) aktualisiereVorschlaege();
 };
 
 // Zeigt den Stand der Ablage und merkt sich den bestätigten für den nächsten Besuch.
 function uebernimm(aenderung = {}) {
-  const liste = ablage.stand();
-  const gleich = JSON.stringify(liste) === JSON.stringify(zustand.liste);
-  setze({ ...aenderung, ...(gleich ? {} : { liste }), geladen: true });
-  if (liesSchluessel().github) merkeZwischenstand({ liste: ablage.bestaetigt(), schauspieler: zustand.schauspieler });
+  const stand = { ...aenderung, liste: ablage.stand(), abgelehnt: ablageAbgelehnt.stand() };
+  // Nur was sich wirklich geändert hat, sonst würden die Vorschläge unnötig neu berechnet.
+  const neu = Object.entries(stand).filter(([feld, wert]) => JSON.stringify(wert) !== JSON.stringify(zustand[feld]));
+  setze({ ...Object.fromEntries(neu), geladen: true });
+  if (!liesSchluessel().github) return;
+  merkeZwischenstand({
+    liste: ablage.bestaetigt(), schauspieler: zustand.schauspieler, abgelehnt: ablageAbgelehnt.bestaetigt(),
+  });
 }
 
 // --- Darstellung ---
@@ -63,6 +75,18 @@ function karte(titel, grund, auszug = grund ?? titel.kommentar) {
   knopf.type = 'button';
   knopf.addEventListener('click', () => oeffneDetail(titel, grund));
   return element('li', '', knopf);
+}
+
+const istAbgelehnt = (titel) => zustand.abgelehnt.some((t) => t.id === titel.id);
+
+// Ein Vorschlag lässt sich direkt auf der Karte ablehnen, ohne ihn zu öffnen.
+function vorschlagsKarte(titel, grund) {
+  const knoten = karte(titel, grund);
+  const ablehnen = neuerKnopf('ablehnen', () => schalteInteresse(titel), '✕');
+  ablehnen.title = 'Kein Interesse';
+  ablehnen.setAttribute('aria-label', `Kein Interesse an ${titel.name}`);
+  knoten.append(ablehnen);
+  return knoten;
 }
 
 function leerText() {
@@ -110,7 +134,7 @@ async function schalteSchauspieler(person) {
 }
 
 function zeichneEntdeckenTab() {
-  const { liste, typ, filter, genre, vorschlaege, alleVorschlaege } = zustand;
+  const { liste, typ, filter, genre, alleVorschlaege } = zustand;
   zeichneEntdecken({
     raster: $('#raster'),
     melde: (text) => { $('#meldung').textContent = text; },
@@ -124,21 +148,32 @@ function zeichneEntdeckenTab() {
     typ,
     filter,
     genre,
-    vorschlaege,
+    vorschlaege: offeneVorschlaege(),
     alleVorschlaege,
     heute: heute(),
     zeigeAlle: () => setze({ alleVorschlaege: true }),
     titelKarte: karte,
+    vorschlagsKarte,
     oeffneReihe,
   });
 }
 
+// Eben Gemerktes oder Abgelehntes verschwindet sofort, auch wenn die neue Berechnung noch läuft.
+function offeneVorschlaege() {
+  const { vorschlaege, liste } = zustand;
+  return vorschlaege && {
+    ...vorschlaege,
+    eintraege: vorschlaege.eintraege.filter(({ titel }) => !istAbgelehnt(titel) && !liste.some((t) => t.id === titel.id)),
+  };
+}
+
 // Die Titel, aus denen die Kategorien der aktuellen Ansicht stammen.
 function titelFuerGenres(vomTyp) {
-  const { ansicht, typ, filter, liste, vorschlaege } = zustand;
+  const { ansicht, typ, filter } = zustand;
+  const vorschlaege = offeneVorschlaege();
   if (ansicht !== 'entdecken') return vomTyp.filter((t) => (t.note === null) === (ansicht === 'merkliste'));
   if (filter.trim() || vorschlaege?.typ !== typ) return [];
-  return vorschlaege.eintraege.map((e) => e.titel).filter((titel) => !liste.some((t) => t.id === titel.id));
+  return vorschlaege.eintraege.map((e) => e.titel);
 }
 
 // Häufige Kategorien zuerst. Ein zweiter Tipp auf die gewählte hebt sie auf.
@@ -256,17 +291,20 @@ async function lade() {
   const zwischenstand = github ? liesZwischenstand() : null;
   if (zwischenstand) {
     ablage.setze(zwischenstand.liste);
+    ablageAbgelehnt.setze(zwischenstand.abgelehnt);
     uebernimm({ schauspieler: zwischenstand.schauspieler });
   }
   try {
-    let schauspieler;
+    let daten;
+    // Verschachtelt, damit während des Ladens keine der beiden Listen gespeichert wird.
     await ablage.lade(async () => {
-      const daten = await (github ? ladeAlsBesitzer(github) : ladeAlsBesucher());
-      schauspieler = daten.schauspieler;
+      await ablageAbgelehnt.lade(async () => {
+        daten = await (github ? ladeAlsBesitzer(github) : ladeAlsBesucher());
+        return daten.abgelehnt;
+      });
       return daten.liste;
     });
-    const gleich = JSON.stringify(schauspieler) === JSON.stringify(zustand.schauspieler);
-    uebernimm(gleich ? {} : { schauspieler });
+    uebernimm({ schauspieler: daten.schauspieler });
     if (github) ladeFehlendeAngaben();
   } catch (fehler) {
     if (zwischenstand) {
@@ -307,18 +345,6 @@ async function ladeFehlendeAngaben() {
 
 // --- Vorschläge ---
 
-// Diese Daten ändern sich kaum, darum fragt jeder Besuch der Seite sie nur einmal pro Titel oder Person ab.
-function einmalProId(hole) {
-  const abfragen = new Map();
-  return (id) => {
-    if (!abfragen.has(id)) {
-      const abfrage = hole(id);
-      abfragen.set(id, abfrage);
-      abfrage.catch(() => abfragen.delete(id));
-    }
-    return abfragen.get(id);
-  };
-}
 const empfehlungenZu = einmalProId((id) => holeEmpfehlungen(liesSchluessel().tmdb, id, heute()));
 const rollenVon = {
   film: einmalProId((id) => holeRollen(liesSchluessel().tmdb, id, 'film', heute())),
@@ -329,14 +355,17 @@ const titelZu = einmalProId((begriff) => sucheTitel(liesSchluessel().tmdb, begri
 const reihenZu = einmalProId((begriff) => sucheReihen(liesSchluessel().tmdb, begriff));
 const infosZu = einmalProId((id) => holeInfos(liesSchluessel().tmdb, id));
 
+const ohneAbgelehnte = (treffer) => treffer.filter(({ titel }) => !istAbgelehnt(titel));
+
 async function aktualisiereVorschlaege() {
-  const { ansicht, typ, liste, schauspieler, geladen } = zustand;
+  const { ansicht, typ, liste, schauspieler, abgelehnt, geladen } = zustand;
   if (ansicht !== 'entdecken' || !geladen) return;
   const ergebnisse = await Promise.allSettled([
-    ...waehleQuellen(liste, typ).map(async (titel) => quelleAusTitel(titel, await empfehlungenZu(titel.id))),
-    ...schauspieler.map(async (person) => quelleAusPerson(person, await rollenVon[typ](person.id))),
+    ...waehleQuellen(liste, typ).map(async (titel) => quelleAusTitel(titel, ohneAbgelehnte(await empfehlungenZu(titel.id)))),
+    ...schauspieler.map(async (person) => quelleAusPerson(person, ohneAbgelehnte(await rollenVon[typ](person.id)))),
   ]);
-  const veraltet = zustand.liste !== liste || zustand.schauspieler !== schauspieler || zustand.typ !== typ;
+  const veraltet = zustand.liste !== liste || zustand.schauspieler !== schauspieler
+    || zustand.abgelehnt !== abgelehnt || zustand.typ !== typ;
   if (veraltet) return;
   const gefunden = ergebnisse.filter((e) => e.status === 'fulfilled').map((e) => e.value);
   const alleGescheitert = ergebnisse.length > 0 && gefunden.length === 0;
@@ -409,7 +438,7 @@ async function zeigeInfos(titel) {
 async function zeigeAehnliche(titel) {
   // Nebensache: Ohne Antwort fehlt nur dieser Abschnitt.
   const treffer = await empfehlungenZu(titel.id).catch(() => []);
-  const aehnliche = waehleAehnliche(zustand.liste, treffer, baueGeschmack(zustand.liste));
+  const aehnliche = waehleAehnliche(zustand.liste, ohneAbgelehnte(treffer), baueGeschmack(zustand.liste));
   if (zustand.offen !== titel || !aehnliche.length) return;
   const karten = aehnliche.map((t) => {
     const gemerkt = zustand.liste.some((vorhanden) => vorhanden.id === t.id);
@@ -445,6 +474,7 @@ async function zeigeReiheAllein(eintrag) {
   formular.hidden = true;
   $('#bearbeiten').hidden = true;
   $('#merken').hidden = true;
+  $('#ablehnen').hidden = true;
   $('#schnellnote').hidden = true;
   if (!$('#detail').open) $('#detail').showModal();
   try {
@@ -534,6 +564,8 @@ function zeigeDetail(gewaehlt, grund) {
   $('#detail-info').textContent = [infoText(titel), note, gesehen].filter(Boolean).join(', ');
   $('#detail-kommentar').textContent = (!vorhanden && grund) || (titel.kommentar && `Kommentar: ${titel.kommentar}`);
   $('#merken').hidden = Boolean(vorhanden);
+  $('#ablehnen').hidden = Boolean(vorhanden) || !besitzer;
+  $('#ablehnen').textContent = istAbgelehnt(titel) ? 'Wieder vorschlagen' : 'Kein Interesse';
   $('#detail-skalen').replaceChildren(
     ...Object.entries(SKALEN).filter(([name]) => titel.skalen?.[name]).map(([name, text]) =>
       element('li', '', text, element('b', '', `${titel.skalen[name]} von ${SKALA_MAX}`))));
@@ -576,7 +608,8 @@ async function mitAngaben(titel) {
 
 // Zeigt die Änderung sofort und speichert im Hintergrund.
 // baueAenderung: was gespeichert wird, falls dafür zuerst noch Angaben von TMDB nötig sind.
-function sichere({ titel, text, nachricht, sofort, baueAenderung = () => sofort, umkehrbar = true }) {
+// umkehr: die Gegenänderung für «Rückgängig», sonst kommt der vorherige Titel zurück.
+function sichere({ titel, text, nachricht, sofort, baueAenderung = () => sofort, umkehr, umkehrbar = true, ziel = 'sammlung' }) {
   const { github } = liesSchluessel();
   const vorher = zustand.liste.find((t) => t.id === titel.id);
   const hinweis = erstelleHinweis($('#hinweise'));
@@ -584,12 +617,13 @@ function sichere({ titel, text, nachricht, sofort, baueAenderung = () => sofort,
     titel,
     text: `«${titel.name}»: rückgängig gemacht.`,
     nachricht: `chore: Änderung an ${titel.name} rückgängig machen`,
-    sofort: stelleWiederHer(titel.id, vorher),
+    sofort: umkehr ?? stelleWiederHer(titel.id, vorher),
     umkehrbar: false,
+    ziel,
   });
   const versuche = async () => {
     hinweis.zeige(`${text} Wird gespeichert …`);
-    const lauf = ablage.sichere(sofort, async () => speichere(github, await baueAenderung(), nachricht));
+    const lauf = ZIELE[ziel].ablage.sichere(sofort, async () => ZIELE[ziel].speichere(github, await baueAenderung(), nachricht));
     uebernimm();
     try {
       await lauf;
@@ -601,6 +635,20 @@ function sichere({ titel, text, nachricht, sofort, baueAenderung = () => sofort,
   };
   $('#detail').close();
   versuche();
+}
+
+function schalteInteresse(titel) {
+  const ablehnung = lehneAb(titel);
+  const zulassung = lasseWiederZu(titel.id);
+  const warAbgelehnt = istAbgelehnt(titel);
+  sichere({
+    titel,
+    text: `«${titel.name}» wird ${warAbgelehnt ? 'wieder' : 'nicht mehr'} vorgeschlagen.`,
+    nachricht: `chore: ${titel.name} ${warAbgelehnt ? 'wieder vorschlagen' : 'nicht mehr vorschlagen'}`,
+    sofort: warAbgelehnt ? zulassung : ablehnung,
+    umkehr: warAbgelehnt ? ablehnung : zulassung,
+    ziel: 'abgelehnt',
+  });
 }
 
 function bewerteMitEinemTipp(note) {
@@ -638,6 +686,7 @@ formular.addEventListener('submit', (ereignis) => {
     $('#detail-fehler').textContent = `Nicht gespeichert. ${fehler.message}`;
   }
 });
+$('#ablehnen').addEventListener('click', () => schalteInteresse(zustand.offen));
 $('#merken').addEventListener('click', () => {
   const titel = zustand.offen;
   sichere({
@@ -691,6 +740,7 @@ schluesselFormular.addEventListener('submit', async (ereignis) => {
     localStorage.setItem(SPEICHER.tmdb, tmdb);
     $('#einrichten').close();
     ablage.setze(daten.liste);
+    ablageAbgelehnt.setze(daten.abgelehnt);
     uebernimm({ schauspieler: daten.schauspieler });
     ladeFehlendeAngaben();
   } catch (fehler) {
@@ -707,12 +757,6 @@ $('#abmelden').addEventListener('click', () => {
 
 // --- Bedienung ---
 
-function stufe(name, wert, text, required = false) {
-  const feld = element('input');
-  Object.assign(feld, { type: 'radio', name, value: wert, required });
-  return element('label', '', feld, text);
-}
-const zahlen = (bis) => Array.from({ length: bis }, (_, i) => String(i + 1));
 
 $('#schnellnoten').append(...zahlen(10).map((n) => {
   const wahl = neuerKnopf('', () => bewerteMitEinemTipp(Number(n)), n);
@@ -749,7 +793,7 @@ $('#detail').addEventListener('click', (e) => {
   const daneben = e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom;
   if (e.target === $('#detail') && daneben && formular.hidden) $('#detail').close();
 });
-window.addEventListener('beforeunload', (e) => { if (ablage.wartet()) e.preventDefault(); });
+window.addEventListener('beforeunload', (e) => { if (ablage.wartet() || ablageAbgelehnt.wartet()) e.preventDefault(); });
 document.querySelectorAll('[data-schliessen]').forEach((k) =>
   k.addEventListener('click', () => k.closest('dialog').close()));
 

@@ -1,11 +1,11 @@
 // Der Tab «Entdecken»: eine Suche für Titel und Reihen. Ohne Suchbegriff stehen dort
 // persönliche Vorschläge, angefangene Reihen und bekannte Reihen zum Stöbern.
-import { bild } from './bild.js?v=20261213155305';
-import { element, knopf } from './element.js?v=20261213155305';
-import { hatGenre } from './genres.js?v=20261213155305';
-import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261213155305';
-import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261213155305';
-import { istSerie } from './sammlung.js?v=20261213155305';
+import { bild } from './bild.js?v=20261213160439';
+import { element, knopf } from './element.js?v=20261213160439';
+import { hatGenre } from './genres.js?v=20261213160439';
+import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261213160439';
+import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261213160439';
+import { istSerie } from './sammlung.js?v=20261213160439';
 
 const SUCHPAUSE = 300;
 const VORSCHLAEGE_KURZ = 8;
@@ -125,7 +125,7 @@ async function zeigeSuche(begriff, angaben, gilt) {
   melde(treffer.length + gefundeneReihen.length ? '' : 'Nichts gefunden.');
 }
 
-function vorschlagsKarten({ liste, typ, genre, vorschlaege, alleVorschlaege, zeigeAlle, titelKarte }) {
+function vorschlagsKarten({ liste, typ, genre, vorschlaege, alleVorschlaege, zeigeAlle, vorschlagsKarte }) {
   if (vorschlaege?.typ !== typ) return [volleBreite('Vorschläge werden gesucht …')];
   if (vorschlaege.fehler) return [volleBreite(vorschlaege.fehler)];
   // Eben Gemerktes verschwindet sofort, auch wenn die neue Berechnung noch läuft.
@@ -140,7 +140,7 @@ function vorschlagsKarten({ liste, typ, genre, vorschlaege, alleVorschlaege, zei
   const mehr = passende.length > sichtbar.length
     ? [volleBreite(knopf('', zeigeAlle, `Alle ${passende.length} Vorschläge zeigen`))]
     : [];
-  return [...sichtbar.map(({ titel, grund }) => ({ knoten: titelKarte(titel, grund) })), ...mehr];
+  return [...sichtbar.map(({ titel, grund }) => ({ knoten: vorschlagsKarte(titel, grund) })), ...mehr];
 }
 
 function reihenAbschnitte(angefangene, filme, angaben) {

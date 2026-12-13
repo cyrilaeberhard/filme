@@ -1,10 +1,12 @@
-import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261213155305';
-import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261213155305';
+import { liesSammlung, schreibeSammlung } from './sammlung.js?v=20261213160439';
+import { liesAbgelehnt, schreibeAbgelehnt } from './abgelehnt.js?v=20261213160439';
+import { liesSchauspieler, schreibeSchauspieler } from './schauspieler.js?v=20261213160439';
 
 // ponytail: Die Contents-API liefert Dateien bis 1 MB, das reicht für einige tausend Titel.
 const ORDNER = 'https://api.github.com/repos/cyrilaeberhard/filme/contents/daten';
 const SAMMLUNG = { url: `${ORDNER}/titel.json`, lies: liesSammlung, schreibe: schreibeSammlung };
 const SCHAUSPIELER = { url: `${ORDNER}/schauspieler.json`, lies: liesSchauspieler, schreibe: schreibeSchauspieler };
+const ABGELEHNT = { url: `${ORDNER}/abgelehnt.json`, lies: liesAbgelehnt, schreibe: schreibeAbgelehnt };
 const COMMITTER = {
   name: 'cyrilaeberhard',
   email: '153180967+cyrilaeberhard@users.noreply.github.com',
@@ -49,14 +51,15 @@ async function ladeMitSha(token, datei) {
 }
 
 export async function ladeAlsBesitzer(token) {
-  const [titel, schauspieler] = await Promise.all([ladeMitSha(token, SAMMLUNG), ladeMitSha(token, SCHAUSPIELER)]);
-  return { liste: titel.liste, schauspieler: schauspieler.liste };
+  const [titel, schauspieler, abgelehnt] = await Promise.all(
+    [SAMMLUNG, SCHAUSPIELER, ABGELEHNT].map((datei) => ladeMitSha(token, datei)));
+  return { liste: titel.liste, schauspieler: schauspieler.liste, abgelehnt: abgelehnt.liste };
 }
 
 export async function ladeAlsBesucher() {
   const antwort = await fetch('daten/titel.json', { cache: 'no-cache' });
   if (!antwort.ok) throw new Error(`Die Sammlung lässt sich nicht laden (Fehler ${antwort.status}).`);
-  return { liste: liesSammlung(await antwort.text()), schauspieler: [] };
+  return { liste: liesSammlung(await antwort.text()), schauspieler: [], abgelehnt: [] };
 }
 
 // Wendet die Änderung immer auf den neusten Stand an. Hat ein anderes Gerät
@@ -80,3 +83,4 @@ async function speichereIn(datei, token, aenderung, nachricht) {
 
 export const speichere = (...angaben) => speichereIn(SAMMLUNG, ...angaben);
 export const speichereSchauspieler = (...angaben) => speichereIn(SCHAUSPIELER, ...angaben);
+export const speichereAbgelehnt = (...angaben) => speichereIn(ABGELEHNT, ...angaben);

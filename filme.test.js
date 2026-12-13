@@ -1,17 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213155305';
-import { erstelleAblage } from './js/ablage.js?v=20261213155305';
-import { vorhandeneGenres } from './js/genres.js?v=20261213155305';
-import { baueGeschmack } from './js/geschmack.js?v=20261213155305';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213155305';
-import { speichere } from './js/github.js?v=20261213155305';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213155305';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213155305';
-import { waehleTrailer } from './js/tmdb.js?v=20261213155305';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213155305';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213155305';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261213160439';
+import { erstelleAblage } from './js/ablage.js?v=20261213160439';
+import { vorhandeneGenres } from './js/genres.js?v=20261213160439';
+import { baueGeschmack } from './js/geschmack.js?v=20261213160439';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261213160439';
+import { speichere } from './js/github.js?v=20261213160439';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261213160439';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261213160439';
+import { waehleTrailer } from './js/tmdb.js?v=20261213160439';
+import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261213160439';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261213160439';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261213160439';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -288,4 +289,15 @@ test('Ablage: sofort sichtbar, der Reihe nach, ein Fehler nimmt nur seine Änder
   await Promise.all([laden, b, assert.rejects(kaputt, /offline/), c]);
   assert.deepEqual(ablage.stand(), ['a', 'b', 'c']);
   assert.equal(ablage.wartet(), false);
+});
+
+test('Kein Interesse: einmal pro Titel, umkehrbar, geprüft, nur Nummer und Name', () => {
+  const film = titel('movie-7', { name: 'Öde' });
+  const liste = lehneAb(film)(lehneAb(film)([]));
+  assert.deepEqual(liste, [{ id: 'movie-7', name: 'Öde' }]);
+  assert.deepEqual(liesAbgelehnt(schreibeAbgelehnt(liste)), liste);
+  assert.deepEqual(lasseWiederZu('movie-7')(liste), []);
+  assert.throws(() => lehneAb({ id: 'person-1', name: 'X' }));
+  assert.throws(() => liesAbgelehnt('{}'), /fehlt/);
+  assert.deepEqual(liesAbgelehnt(readFileSync('daten/abgelehnt.json', 'utf8')).filter((t) => !t.name), []);
 });
