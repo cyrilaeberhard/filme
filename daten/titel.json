@@ -578,6 +578,23 @@
       ],
       "trailer": "t9AeIdMQqR8",
       "laenge": 115
+    },
+    {
+      "id": "movie-658",
+      "name": "James Bond 007 - Goldfinger",
+      "jahr": "1964",
+      "poster": "/okCBHoGLpyvZq8WRUZo9cKtox2I.jpg",
+      "note": 5,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "MA65V-oLKa8",
+      "laenge": 110
     }
   ]
 }
