@@ -833,6 +833,23 @@
       ],
       "trailer": "2m7VT6zXCmE",
       "laenge": 130
+    },
+    {
+      "id": "movie-709",
+      "name": "James Bond 007 - Lizenz zum Töten",
+      "jahr": "1989",
+      "poster": "/rTGkZ0E69mmBCKVZpNSONlRBA6I.jpg",
+      "note": 6,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "v6-aPpKgE80",
+      "laenge": 133
     }
   ]
 }
