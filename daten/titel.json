@@ -544,6 +544,23 @@
       ],
       "trailer": "6kw1UVovByw",
       "laenge": 143
+    },
+    {
+      "id": "movie-646",
+      "name": "James Bond 007 jagt Dr. No",
+      "jahr": "1962",
+      "poster": "/1NN9uwOnZiw4rj3drWHo0JVGZuq.jpg",
+      "note": 5,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        12,
+        28,
+        53
+      ],
+      "trailer": "Wcv8-HoCroU",
+      "laenge": 110
     }
   ]
 }
