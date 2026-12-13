@@ -1167,6 +1167,22 @@
       ],
       "trailer": null,
       "laenge": 115
+    },
+    {
+      "id": "movie-829557",
+      "name": "365 Days - Dieser Tag",
+      "jahr": "2022",
+      "poster": "/oZNI08UnRwGH6Gl8iR7Dq8HV806.jpg",
+      "note": 1,
+      "gesehen": "2026-12-13",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-13",
+      "genres": [
+        10749,
+        18
+      ],
+      "trailer": "pyM3z73oMAk",
+      "laenge": 110
     }
   ]
 }
