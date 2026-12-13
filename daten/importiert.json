@@ -505,6 +505,28 @@
           "poster": "/k6lw7hhaMDzJ170bfZfBbnipxcW.jpg"
         }
       ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "tv-96677",
+          "name": "Lupin",
+          "jahr": "2021",
+          "poster": "/jJ5R8waqwGCn06H3oeDeXWYYdYZ.jpg"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "kandidaten": [
+        {
+          "id": "tv-456",
+          "name": "Die Simpsons",
+          "jahr": "1989",
+          "poster": "/bVkuU5MMGu9Bvmmeb9uvPV7j4z3.jpg"
+        }
+      ]
     }
   ]
 }
