@@ -3257,6 +3257,226 @@
       ],
       "trailer": "7BWWWQzTpNU",
       "laenge": 116
+    },
+    {
+      "id": "movie-291805",
+      "name": "Die Unfassbaren 2",
+      "jahr": "2016",
+      "poster": "/mQ7BNDA2srwzhrJnTiPOA4oRcNp.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        80,
+        53
+      ],
+      "trailer": "JzZh8kJJwe4",
+      "laenge": 129
+    },
+    {
+      "id": "movie-330457",
+      "name": "Die Eiskönigin 2",
+      "jahr": "2019",
+      "poster": "/tMhTFbNlQLWHz95ivIV7dt2T7hY.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        10751,
+        16,
+        12,
+        35,
+        14
+      ],
+      "trailer": "Zi4LMpSDccc",
+      "laenge": 103
+    },
+    {
+      "id": "movie-190859",
+      "name": "American Sniper",
+      "jahr": "2014",
+      "poster": "/vvujeQGFdTqVo63VXYTVsHuNGCl.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        10752,
+        28
+      ],
+      "trailer": "99k3u9ay1gs",
+      "laenge": 132
+    },
+    {
+      "id": "movie-771",
+      "name": "Kevin - Allein zu Haus",
+      "jahr": "1990",
+      "poster": "/8PuMnVXP1l0mDh5b7CeHESodMjT.jpg",
+      "note": 4,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        35,
+        10751
+      ],
+      "trailer": "dzdpqRGA1qc",
+      "laenge": 103
+    },
+    {
+      "id": "movie-2048",
+      "name": "I, Robot",
+      "jahr": "2004",
+      "poster": "/nFTQkC8COaEthQRfeOCqIhKHk67.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        878
+      ],
+      "trailer": "ry1N9lrzt7A",
+      "laenge": 115
+    },
+    {
+      "id": "movie-872585",
+      "name": "Oppenheimer",
+      "jahr": "2023",
+      "poster": "/9AiHV08v8RyyuHcO5wuTaTXBxfe.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        18,
+        36,
+        10752
+      ],
+      "trailer": "bK6ldnjE3Y0",
+      "laenge": 181
+    },
+    {
+      "id": "movie-38757",
+      "name": "Rapunzel - Neu verföhnt",
+      "jahr": "2010",
+      "poster": "/fZYKRwoMQR2T4PpKEMKPbaGeylF.jpg",
+      "note": 3,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        16,
+        10751,
+        12
+      ],
+      "trailer": "2f516ZLyC6U",
+      "laenge": 100
+    },
+    {
+      "id": "movie-1858",
+      "name": "Transformers",
+      "jahr": "2007",
+      "poster": "/qtjn8nYcl8gX3owkqi0BmYbE14R.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        12,
+        878,
+        28
+      ],
+      "trailer": "CbX_SIz_9fk",
+      "laenge": 144
+    },
+    {
+      "id": "movie-49530",
+      "name": "In Time - Deine Zeit läuft ab",
+      "jahr": "2011",
+      "poster": "/aQ2N3PT68uyGxBCGOWQXwUJF9Fn.jpg",
+      "note": 7,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        53,
+        878
+      ],
+      "trailer": "xhYUaR5QiUs",
+      "laenge": 109
+    },
+    {
+      "id": "movie-604",
+      "name": "Matrix Reloaded",
+      "jahr": "2003",
+      "poster": "/eq7GAThE7piM4SsUIgRJQzU4lLB.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        53,
+        878
+      ],
+      "trailer": "zmYE3tg26Qc",
+      "laenge": 138
+    },
+    {
+      "id": "movie-812",
+      "name": "Aladdin",
+      "jahr": "1992",
+      "poster": "/hQYPVTGdpYAVX325fflq41Z4o2X.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        16,
+        10751,
+        12,
+        14,
+        10749
+      ],
+      "trailer": "YN7C1657K1E",
+      "laenge": 90
+    },
+    {
+      "id": "movie-1949",
+      "name": "Zodiac - Die Spur des Killers",
+      "jahr": "2007",
+      "poster": "/zlwYIkL5KfEHOXMlJrIHG1LLgCa.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        80,
+        9648,
+        53
+      ],
+      "trailer": "yNncHPl1UXg",
+      "laenge": 157
+    },
+    {
+      "id": "movie-361743",
+      "name": "Top Gun: Maverick",
+      "jahr": "2022",
+      "poster": "/cvLe7YpLTsgT25FpuTD1bwgEcWZ.jpg",
+      "note": 8,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        18
+      ],
+      "trailer": "qSqVVswa420",
+      "laenge": 131
     }
   ]
 }
