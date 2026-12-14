@@ -3730,6 +3730,74 @@
       ],
       "trailer": "8ZYhuvIv1pA",
       "stufe": "bald"
+    },
+    {
+      "id": "movie-1771",
+      "name": "Captain America: The First Avenger",
+      "jahr": "2011",
+      "poster": "/osELOHV9IVKCIflUpJ60cN7mgP8.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        12,
+        878
+      ],
+      "trailer": "JerVrbLldXw",
+      "laenge": 124
+    },
+    {
+      "id": "movie-100402",
+      "name": "The Return of the First Avenger",
+      "jahr": "2014",
+      "poster": "/14vWmCoZHXajYmtqSsswWpSOdrd.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        12,
+        878
+      ],
+      "trailer": "tbayiPxkUMM",
+      "laenge": 128
+    },
+    {
+      "id": "movie-76338",
+      "name": "Thor - The Dark Kingdom",
+      "jahr": "2013",
+      "poster": "/7a3za75dP6UPviHXNKIxzZNEwyx.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        12,
+        14
+      ],
+      "trailer": "npvJ9FTgZbM",
+      "laenge": 112
+    },
+    {
+      "id": "movie-546554",
+      "name": "Knives Out - Mord ist Familiensache",
+      "jahr": "2019",
+      "poster": "/ftCASOlSQ6QtjS3TIJB7xXHW5H9.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        35,
+        80,
+        9648
+      ],
+      "trailer": "qGqiHJTsRkQ",
+      "laenge": 131
     }
   ]
 }
