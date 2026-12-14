@@ -1,7 +1,7 @@
 // Ranglisten und Zahlen aus den eigenen Noten. Reine Logik, ohne Darstellung.
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261214125203';
-import { baueVorlieben } from './geschmack.js?v=20261214125203';
-import { SKALEN, nachNote } from './sammlung.js?v=20261214125203';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261214125755';
+import { baueVorlieben } from './geschmack.js?v=20261214125755';
+import { SKALEN, nachNote } from './sammlung.js?v=20261214125755';
 
 export const TOP = 10;
 const GUT = 6;
@@ -12,6 +12,8 @@ const GENRES_MAX = 6;
 // So viele Punkte muss die eigene Note von der Wertung bei TMDB abweichen.
 const ABWEICHUNG = 1.5;
 const SKALA_HOCH = 3;
+// Wer an einem Tag mehr Titel bewertet, trägt nach. Das Datum sagt dann nicht, wann er sie gesehen hat.
+const PRO_TAG_MAX = 4;
 
 const bewerteteAus = (liste) => liste.filter((t) => t.note !== null).sort(nachNote);
 export const topTitel = (liste) => bewerteteAus(liste).slice(0, TOP);
@@ -24,6 +26,21 @@ function gegenDenStrom(bewertet, wertungVon, richtung) {
     .map(({ titel, wertung }) => ({ titel, abstand: (titel.note - wertung) * richtung, text: `TMDB ${wertung.toFixed(1)}` }))
     .filter(({ abstand }) => abstand >= ABWEICHUNG)
     .sort((a, b) => b.abstand - a.abstand);
+}
+
+function gesehenIm(jahr, titel) {
+  const amTag = (tag) => titel.filter((t) => t.gesehen === tag).length;
+  return titel.filter((t) => t.gesehen?.startsWith(jahr) && amTag(t.gesehen) <= PRO_TAG_MAX);
+}
+
+// Das Genre, dessen Titel am meisten über dem eigenen Schnitt liegen: { nummer, name } oder null.
+export function lieblingsgenre(liste) {
+  const bewertet = bewerteteAus(liste);
+  const vorlieben = baueVorlieben(bewertet);
+  const [bestes] = vorhandeneGenres(bewertet)
+    .filter(([nummer]) => bewertet.filter((t) => hatGenre(t, nummer)).length >= REGAL_MIN)
+    .sort(([a], [b]) => vorlieben.get(b) - vorlieben.get(a));
+  return bestes ? { nummer: bestes[0], name: GENRES[bestes[0]] } : null;
 }
 
 // liste: Titel eines Typs. wertungVon(titel): Wertung bei TMDB oder null.
@@ -43,7 +60,7 @@ export function baueRegale(liste, { jahr, wertungVon = () => null }) {
   const skalen = Object.entries(SKALEN).map(([feld, name]) => regal(`Am meisten ${name}`, bewertet
     .filter((t) => t.skalen?.[feld] >= SKALA_HOCH).sort((a, b) => b.skalen[feld] - a.skalen[feld])));
   return [
-    regal(`Das Beste aus meinem ${jahr}`, gute.filter((t) => t.gesehen?.startsWith(jahr))),
+    regal(`Das Beste aus meinem ${jahr}`, gesehenIm(jahr, bewertet).filter((t) => t.note >= GUT)),
     { name: 'Besser als ihr Ruf', eintraege: gegenDenStrom(bewertet, wertungVon, 1) },
     ...genres,
     ...jahrzehnte,
@@ -57,15 +74,11 @@ export function baueRegale(liste, { jahr, wertungVon = () => null }) {
 // verteilung: Anzahl Titel mit Note 1 bis 10.
 export function baueZahlen(liste) {
   const bewertet = bewerteteAus(liste);
-  const vorlieben = baueVorlieben(bewertet);
-  const [genre] = vorhandeneGenres(bewertet)
-    .filter(([nummer]) => bewertet.filter((t) => hatGenre(t, nummer)).length >= REGAL_MIN)
-    .sort(([a], [b]) => vorlieben.get(b) - vorlieben.get(a));
   return {
     anzahl: bewertet.length,
     schnitt: bewertet.reduce((summe, t) => summe + t.note, 0) / (bewertet.length || 1),
     stunden: Math.round(bewertet.reduce((summe, t) => summe + (t.laenge ?? 0), 0) / 60),
-    genre: genre ? GENRES[genre[0]] : null,
+    genre: lieblingsgenre(bewertet)?.name ?? null,
     verteilung: Array.from({ length: 10 }, (_, i) => bewertet.filter((t) => t.note === i + 1).length),
   };
 }

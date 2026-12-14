@@ -1,10 +1,10 @@
 // «Film für heute»: drei Vorschläge aus der Merkliste, passend zu Zeit, Lust und Streaming-Abos.
-import { element, knopf } from './element.js?v=20261214125203';
-import { baueGeschmack, grundAusGeschmack } from './geschmack.js?v=20261214125203';
-import { GENRES, vorhandeneGenres } from './genres.js?v=20261214125203';
-import { gewichtVon } from './reihenfolge.js?v=20261214125203';
-import { alsDauer, anbieterIn } from './infos.js?v=20261214125203';
-import { mische, waehleAus } from './sammlung.js?v=20261214125203';
+import { element, knopf } from './element.js?v=20261214125755';
+import { baueGeschmack, grundAusGeschmack } from './geschmack.js?v=20261214125755';
+import { GENRES, vorhandeneGenres } from './genres.js?v=20261214125755';
+import { gewichtVon } from './reihenfolge.js?v=20261214125755';
+import { alsDauer, anbieterIn } from './infos.js?v=20261214125755';
+import { mische, waehleAus } from './sammlung.js?v=20261214125755';
 
 const ANZAHL = 3;
 const GENRES_MAX = 6;
@@ -12,7 +12,7 @@ const ZEITEN = [['', 'Egal'], ['90', 'Bis 90 Min.'], ['120', 'Bis 2 Std.']];
 const SPEICHER = 'filme.abos';
 
 // Die Abos gelten pro Gerät und stehen nicht im öffentlichen Repo.
-function liesAbos() {
+export function liesAbos() {
   try {
     const abos = JSON.parse(localStorage.getItem(SPEICHER));
     return Array.isArray(abos) ? abos.filter((name) => typeof name === 'string') : [];

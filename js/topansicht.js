@@ -1,6 +1,6 @@
 // Der Tab «Top»: Rangliste, Zahlen und weitere Bestenlisten als Regale zum Wischen.
-import { element, knopf } from './element.js?v=20261214125203';
-import { baueRegale, baueZahlen, topTitel } from './topliste.js?v=20261214125203';
+import { element, knopf } from './element.js?v=20261214125755';
+import { baueRegale, baueZahlen, topTitel } from './topliste.js?v=20261214125755';
 
 // eintraege: [{ titel, text }]. Den Platz zählt das Stylesheet.
 function regal(name, eintraege, karte, ...knoepfe) {
@@ -44,14 +44,60 @@ function zahlenteil({ anzahl, schnitt, stunden, genre, verteilung }, typ, zeigeN
     notenbild(verteilung, zeigeNote));
 }
 
+function spielKnopf(zeichen, name, text, beiKlick) {
+  const bildchen = element('span', 'zeichen', zeichen);
+  bildchen.setAttribute('aria-hidden', 'true');
+  return knopf('spiel', beiKlick, bildchen, element('span', '', element('b', '', name), element('span', 'info', text)));
+}
+
+function abzeichenKarte({ name, zeichen, was, stufe, stufen, stand, ziel }) {
+  const bildchen = element('span', 'zeichen', zeichen);
+  bildchen.setAttribute('aria-hidden', 'true');
+  const fortschritt = element('progress');
+  Object.assign(fortschritt, { max: ziel ?? 1, value: ziel ? stand : 1 });
+  fortschritt.setAttribute('aria-label', `${name}: Fortschritt`);
+  return element('li', stufe ? 'abzeichen' : 'abzeichen offen', bildchen,
+    element('b', '', name),
+    element('span', 'info', stufe ? `Stufe ${stufe} von ${stufen}` : 'Noch offen'),
+    fortschritt,
+    element('span', 'info', ziel ? `${stand} von ${ziel} ${was}` : `${stand} ${was}`));
+}
+
+function abzeichenteil(abzeichen) {
+  return element('section', '', element('div', 'regalkopf', element('h2', '', 'Abzeichen')),
+    element('p', 'info', 'Für Filme und Serien zusammen.'),
+    element('ul', 'abzeichenliste', ...abzeichen.map(abzeichenKarte)));
+}
+
+// Die Trends kommen von TMDB und erscheinen, sobald sie da sind. Der Rest wartet nicht darauf.
+function trendteil(ladeTrends, karte) {
+  const meldung = element('p', 'info', 'Wird geladen …');
+  meldung.setAttribute('role', 'status');
+  const teil = element('div', 'top', element('section', '', element('div', 'regalkopf', element('h2', '', 'Top 10 diese Woche')), meldung));
+  ladeTrends().then(
+    (regale) => teil.replaceChildren(
+      ...regale.map(({ name, eintraege }) => regal(name, eintraege, karte)),
+      element('p', 'info', 'Beliebtheit laut TMDB, Streaming in der Schweiz laut JustWatch.')),
+    (fehler) => { meldung.textContent = `Die Trends lassen sich nicht laden. ${fehler.message}`; });
+  return teil;
+}
+
+// ladeTrends: Funktion oder null für Besucher, denn ohne TMDB-Key gibt es keine Trends.
 // karte(titel, text): Listeneintrag. duell, teile: Funktion oder null, wenn es den Knopf nicht braucht.
-export function zeichneTop({ raster, liste, typ, jahr, wertungVon, karte, zeigeNote, duell, teile }) {
+export function zeichneTop({ raster, liste, typ, jahr, wertungVon, karte, trendKarte, ladeTrends, zeigeNote, duell, teile, story, quiz, abzeichen }) {
   const art = typ === 'film' ? 'Filme' : 'Serien';
   const regale = baueRegale(liste, { jahr, wertungVon });
+  const trends = ladeTrends ? [trendteil(ladeTrends, trendKarte)] : [];
+  if (!liste.length) return raster.replaceChildren(element('li', 'abschnitt top', ...trends));
   raster.replaceChildren(element('li', 'abschnitt top',
+    ...trends,
     regal(`Meine Top ${topTitel(liste).length} ${art}`, topTitel(liste).map((titel) => ({ titel })), karte,
       ...(duell ? [knopf('klein haupt', duell, 'Duell starten')] : []),
       knopf('klein', teile, 'Als Bild')),
+    element('div', 'spiele',
+      spielKnopf('✨', typ === 'film' ? 'Film-Story' : 'Serien-Story', 'Mein Geschmack in ein paar Bildern', story),
+      spielKnopf('🎯', 'Quiz', 'Was habe ich besser bewertet?', quiz)),
     zahlenteil(baueZahlen(liste), typ, zeigeNote),
+    abzeichenteil(abzeichen),
     ...regale.map(({ name, eintraege }) => regal(name, eintraege, karte))));
 }

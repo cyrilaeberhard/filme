@@ -1,8 +1,8 @@
 // Reine Logik der Sammlung: prüfen, ändern, sortieren. Keine Funktion verändert ihre Eingaben.
 
-import { hatGenre } from './genres.js?v=20261214125203';
-import { STUFEN } from './reihenfolge.js?v=20261214125203';
-import { glaette } from './schnelleingabe.js?v=20261214125203';
+import { hatGenre } from './genres.js?v=20261214125755';
+import { STUFEN } from './reihenfolge.js?v=20261214125755';
+import { glaette } from './schnelleingabe.js?v=20261214125755';
 
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const KOMMENTAR_MAX = 1000;

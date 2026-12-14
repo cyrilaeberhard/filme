@@ -118,6 +118,33 @@ export async function holeBekannte(schluessel, typ, seite, heute) {
   return results.map((t) => zuTreffer(t, art, heute));
 }
 
+// Was gerade viel geschaut wird: diese Woche, im Kino und bei Streaming-Anbietern in der Schweiz.
+const LAND = 'CH';
+const artVon = (typ) => (typ === 'serie' ? 'tv' : 'movie');
+async function holeListe(schluessel, pfad, typ, heute, werte = {}) {
+  const { results } = await anfrage(schluessel, pfad, { language: 'de-DE', ...werte });
+  return results
+    .filter((t) => (t.release_date || t.first_air_date) && (t.release_date || t.first_air_date) <= heute)
+    .map((t) => zuTreffer(t, artVon(typ), heute));
+}
+export const holeWochentrend = (schluessel, typ, heute) =>
+  holeListe(schluessel, `/trending/${artVon(typ)}/week`, typ, heute);
+export const holeImKino = (schluessel, heute) =>
+  holeListe(schluessel, '/movie/now_playing', 'film', heute, { region: LAND });
+export const holeBeliebtBei = (schluessel, typ, anbieter, heute) =>
+  holeListe(schluessel, `/discover/${artVon(typ)}`, typ, heute, {
+    sort_by: 'popularity.desc', include_adult: 'false', watch_region: LAND,
+    with_watch_providers: anbieter, with_watch_monetization_types: 'flatrate',
+    ...(typ === 'serie' && { without_genres: GAST_GENRES.join(',') }),
+  });
+
+// Streaming-Anbieter in der Schweiz als [{ id, name }], die wichtigsten zuerst.
+export async function holeAnbieter(schluessel, typ) {
+  const { results } = await anfrage(schluessel, `/watch/providers/${artVon(typ)}`, { language: 'de-DE', watch_region: LAND });
+  const rang = (a) => a.display_priorities?.[LAND] ?? a.display_priority ?? Infinity;
+  return results.toSorted((a, b) => rang(a) - rang(b)).map((a) => ({ id: a.provider_id, name: a.provider_name }));
+}
+
 // Alle schon erschienenen Teile einer Filmreihe.
 export async function holeTeile(schluessel, id, heute) {
   const { parts } = await holeReihe(schluessel, id);

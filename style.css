@@ -123,7 +123,7 @@ main { flex: 1; }
 }
 
 /* Tab «Top»: Regale zum Wischen, die Platzzahl steht halb hinter dem Poster. */
-.top { display: grid; gap: 2.25rem; min-width: 0; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; min-width: 0; }
 .top section { min-width: 0; }
 .regalkopf { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
 .regalkopf h2 { flex: 1 1 auto; }
@@ -136,7 +136,7 @@ main { flex: 1; }
 .regal .karte { position: relative; }
 .regal .note { inset: .35rem .35rem auto auto; padding: .25rem .45rem; border-radius: .3rem; background: rgb(22 13 19 / .88); font-size: 1.25rem; }
 .regal .name { font-size: .9rem; }
-.top > section:first-child .regal { --breit: clamp(9rem, 22vw, 12rem); }
+.top > section:first-child .regal, .top > .top + section .regal { --breit: clamp(9rem, 22vw, 12rem); }
 .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; margin-bottom: 1.25rem; }
 .kachel { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .8rem 1rem; border: 1px solid var(--linie); border-radius: .5rem; background: var(--flaeche); }
 .kachel dt { color: var(--leise); font-size: .85rem; }
@@ -152,6 +152,44 @@ main { flex: 1; }
 .duell .karte { text-align: center; }
 .rueckblick .duell .bild { width: 100%; height: auto; }
 .rueckblick .duell ~ .knoepfe { justify-content: center; }
+.quiz .note { font-size: 4rem; }
+.quiz .karte:disabled { opacity: 1; cursor: default; }
+.quiz .schlechter .bild { opacity: .45; }
+.quiz .besser .bild { outline: 3px solid var(--licht); outline-offset: 2px; }
+.spiele { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .6rem; }
+.spiel { display: flex; align-items: center; gap: .9rem; padding: .9rem 1rem; border-radius: .6rem; background: linear-gradient(120deg, #4a2038, var(--flaeche)); text-align: left; }
+.spiel b { display: block; font: 700 1.35rem/1.15 var(--schmal); }
+.zeichen { flex: none; font-size: 1.9rem; line-height: 1; }
+@media (hover: hover) { .spiel:hover { border-color: var(--licht); } }
+.abzeichenliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(10rem, 46%), 1fr)); gap: .6rem; margin-top: .6rem; }
+.abzeichen { display: grid; align-content: start; gap: .2rem; padding: .9rem 1rem; border: 1px solid var(--licht); border-radius: .6rem; background: var(--flaeche); }
+.abzeichen b { font: 700 1.25rem/1.15 var(--schmal); }
+.abzeichen.offen { border-color: var(--linie); }
+.abzeichen.offen .zeichen { filter: grayscale(1); opacity: .5; }
+progress { appearance: none; width: 100%; height: .4rem; margin: .3rem 0; border: 0; border-radius: 1rem; overflow: hidden; background: var(--linie); }
+progress::-webkit-progress-bar { background: var(--linie); }
+progress::-webkit-progress-value { background: var(--licht); }
+progress::-moz-progress-bar { background: var(--licht); }
+.story { display: grid; gap: 1rem; width: 100%; }
+.storybalken { display: flex; gap: .3rem; }
+.storybalken span { flex: 1; height: .25rem; border-radius: 1rem; background: var(--linie); }
+.storybalken .voll { background: var(--licht); }
+.storyseite { display: grid; place-items: center; min-height: min(62dvh, 32rem); padding: 1.5rem 1rem; border-radius: .7rem; background: radial-gradient(circle at 30% 10%, #6b2a4c, #2a1420 75%); text-align: center; cursor: pointer; }
+.storyinhalt { display: grid; justify-items: center; gap: .9rem; width: 100%; }
+.storyinhalt h3 { color: var(--licht); font-size: clamp(2.25rem, 11vw, 4rem); line-height: 1; overflow-wrap: anywhere; text-wrap: balance; }
+.storyposter { display: flex; justify-content: center; width: 100%; }
+.storyposter .bild { width: min(9rem, 32%); }
+.storyposter .bild:only-child { width: min(12rem, 55%); }
+.storyposter .bild + .bild { margin-left: -.8rem; }
+.storyposter .bild:nth-child(odd):not(:only-child) { rotate: -4deg; }
+.storyposter .bild:nth-child(even) { rotate: 4deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .storyinhalt > * { animation: auftauchen .45s ease-out backwards; }
+  .storyinhalt > :nth-child(2) { animation-delay: .12s; }
+  .storyinhalt > :nth-child(3) { animation-delay: .24s; }
+  .storyinhalt > :nth-child(4) { animation-delay: .36s; }
+}
+@keyframes auftauchen { from { opacity: 0; transform: translateY(1rem); } }
 .topbild { display: block; width: 100%; border-radius: .5rem; }
 
 

@@ -52,4 +52,8 @@ Gemerkte Titel bekommen die Stufe *Bald*, *Irgendwann* oder *Eher nicht*. Die er
 
 ## Top
 
-Der Tab *Top* ist für alle sichtbar: Top 10, Zahlen und Bestenlisten nach Jahr, Genre und Jahrzehnt, alle aus den Noten berechnet. *Besser als ihr Ruf* und *Überschätzt* vergleichen mit TMDB und brauchen darum die Schlüssel. Im *Duell* klärt der Besitzer die Reihenfolge bei gleicher Note, sie steht als `rang` in `daten/titel.json`. *Als Bild* malt die Top 10 zum Verschicken.
+Mit Schlüsseln stehen zuoberst die Trends von TMDB: die Top 10 der Woche, Passendes dazu, das Kino und Beliebtes bei den eigenen Abos (gewählt in *Film für heute*, sonst die drei wichtigsten Anbieter der Schweiz).
+
+Der Rest des Tabs *Top* ist für alle sichtbar: die eigene Top 10, Zahlen und Bestenlisten nach Jahr, Genre und Jahrzehnt, alle aus den Noten berechnet. *Besser als ihr Ruf* und *Überschätzt* vergleichen mit TMDB und brauchen darum die Schlüssel. Im *Duell* klärt der Besitzer die Reihenfolge bei gleicher Note, sie steht als `rang` in `daten/titel.json`. *Als Bild* malt die Top 10 zum Verschicken.
+
+Dazu kommen die *Film-Story* (das eigene Profil in wenigen Bildern), das *Quiz* für Besucher und *Abzeichen*. Der Rekord im Quiz bleibt im Browser. Werden an einem Tag mehr als vier Titel bewertet, gelten sie als nachgetragen und zählen nicht zu «Das Beste aus meinem Jahr».
