@@ -1,8 +1,8 @@
 // Schätzt, welche Note ein Titel bekommen würde: aus den eigenen Noten und Angaben von TMDB.
 // Geprüft im Dezember 2026 an 68 Noten, jede ohne sie selbst und ohne Teile derselben Reihe vorhergesagt:
 // im Schnitt 1,4 daneben. Immer den eigenen Durchschnitt zu raten liegt 1,9 daneben.
-import { baueVorlieben } from './geschmack.js?v=20261213195650';
-import { inGruppen } from './gruppen.js?v=20261213195650';
+import { baueVorlieben } from './geschmack.js?v=20261214124458';
+import { inGruppen } from './gruppen.js?v=20261214124458';
 
 const SPEICHER = 'filme.merkmale';
 const BEWERTET_MIN = 10;

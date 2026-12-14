@@ -6,9 +6,14 @@ const istLeseToken = (schluessel) => schluessel.startsWith('eyJ');
 async function anfrage(schluessel, pfad, werte) {
   const parameter = new URLSearchParams(werte);
   if (!istLeseToken(schluessel)) parameter.set('api_key', schluessel);
-  const antwort = await fetch(`${BASIS}${pfad}?${parameter}`, {
-    headers: istLeseToken(schluessel) ? { Authorization: `Bearer ${schluessel}` } : {},
-  });
+  let antwort;
+  try {
+    antwort = await fetch(`${BASIS}${pfad}?${parameter}`, {
+      headers: istLeseToken(schluessel) ? { Authorization: `Bearer ${schluessel}` } : {},
+    });
+  } catch {
+    throw new Error('TMDB ist nicht erreichbar. Bist du online?');
+  }
   if (antwort.status === 401) throw new Error('TMDB lehnt den Key ab. Prüfe ihn unter «Einrichten».');
   if (!antwort.ok) throw new Error(`TMDB meldet Fehler ${antwort.status}.`);
   return antwort.json();

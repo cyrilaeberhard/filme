@@ -1,8 +1,8 @@
 // Vom Text des Kurzbefehls bis zur Merkliste: erkennen, zwischenlagern, bestätigen oder verwerfen.
-import { vergissText, wartenderText } from './importansicht.js?v=20261213195650';
-import { alsFund, kennungVon, nimmAuf, nochOffen, verwirf } from './importiert.js?v=20261213195650';
-import { merke } from './sammlung.js?v=20261213195650';
-import { findeTitelImText } from './textimport.js?v=20261213195650';
+import { vergissText, wartenderText } from './importansicht.js?v=20261214124458';
+import { alsFund, kennungVon, nimmAuf, nochOffen, verwirf } from './importiert.js?v=20261214124458';
+import { merke } from './sammlung.js?v=20261214124458';
+import { findeTitelImText } from './textimport.js?v=20261214124458';
 
 const anzahlText = (n) => (n === 1 ? 'Ein Titel' : `${n} Titel`);
 
@@ -26,8 +26,7 @@ export function erstelleImport({ stand, sichere, speichereStill, neuerHinweis, s
       hinweis.zeige(neue.length ? `${anzahlText(neue.length)} erkannt.` : 'Keine neuen Titel erkannt.', { dauer: 8000 });
       if (nochOffen(stand().importiert, liste).length) oeffneTab();
     } catch (fehler) {
-      const grund = fehler instanceof TypeError ? 'Bist du online?' : fehler.message;
-      hinweis.zeige(`Der Import hat nicht geklappt. ${grund}`, { aktionen: [['Nochmals', verarbeite]], schliessbar: true });
+      hinweis.zeige(`Der Import hat nicht geklappt. ${fehler.message}`, { aktionen: [['Nochmals', verarbeite]], schliessbar: true });
     } finally {
       laeuft = false;
     }

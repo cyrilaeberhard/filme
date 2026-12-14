@@ -1,7 +1,8 @@
 // Reine Logik der Sammlung: prüfen, ändern, sortieren. Keine Funktion verändert ihre Eingaben.
 
-import { hatGenre } from './genres.js?v=20261213195650';
-import { STUFEN } from './reihenfolge.js?v=20261213195650';
+import { hatGenre } from './genres.js?v=20261214124458';
+import { STUFEN } from './reihenfolge.js?v=20261214124458';
+import { glaette } from './schnelleingabe.js?v=20261214124458';
 
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const KOMMENTAR_MAX = 1000;
@@ -147,12 +148,18 @@ const LAENGEN = {
   lang: (minuten) => minuten > 120,
 };
 
+// «spider man» und «spiderman» finden beide «Spider-Man».
+const suchformen = (text) => [glaette(text), glaette(text.replace(/[-'’·]/g, ''))];
+const passtZurSuche = (filter) => {
+  const gesucht = suchformen(filter);
+  return ({ name }) => suchformen(name).some((form, i) => form.includes(gesucht[i]));
+};
+
 export function waehleAus(liste, { typ, ansicht, sortierung, filter, laenge = '', genre = '' }) {
-  const gesucht = filter.trim().toLocaleLowerCase('de');
   return liste
     .filter((t) => istSerie(t) === (typ === 'serie'))
     .filter((t) => (ansicht === 'gesehen') === (t.note !== null))
-    .filter((t) => t.name.toLocaleLowerCase('de').includes(gesucht))
+    .filter(passtZurSuche(filter))
     .filter((t) => !laenge || (t.laenge !== undefined && LAENGEN[laenge](t.laenge)))
     .filter((t) => hatGenre(t, genre))
     .sort(SORTIERUNGEN[sortierung]);

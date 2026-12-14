@@ -15,9 +15,13 @@ export function liesEingabe(text) {
   return name ? { name: name.replace(/[\s,:]+$/, ''), note: Number(note) } : null;
 }
 
+// Ohne Akzente, Satzzeichen und Grossschreibung, damit «mission impossible» auch «Mission: Impossible» findet.
+export const glaette = (text) =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ß/g, 'ss')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
 const vereinfache = (text) =>
-  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  glaette(text)
     .replace(/^(the|an?|der|die|das|eine?) (?=.)/, '');
 
 // Wie viele Buchstaben muss man ändern, einfügen, löschen oder mit dem Nachbarn vertauschen?

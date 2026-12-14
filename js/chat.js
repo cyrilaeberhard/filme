@@ -1,4 +1,4 @@
-import { findeTitel } from './schnelleingabe.js?v=20261213195650';
+import { findeTitel } from './schnelleingabe.js?v=20261214124458';
 
 const beschrifte = (titel) => [titel.name, titel.jahr].filter(Boolean).join(', ');
 
@@ -19,8 +19,7 @@ export function erstelleChat({ neueAntwort, liste, suche, bewerte }) {
         aktionen: auswahl.map((t) => [beschrifte(t), () => bewerte(t, note)]), schliessbar: true,
       });
     } catch (fehler) {
-      const grund = fehler instanceof TypeError ? 'TMDB ist nicht erreichbar. Bist du online?' : fehler.message;
-      antwort.zeige(`«${name}» ist nicht bewertet. ${grund}`, {
+      antwort.zeige(`«${name}» ist nicht bewertet. ${fehler.message}`, {
         aktionen: [['Nochmals', () => beantworte({ name, note })]], schliessbar: true,
       });
     }

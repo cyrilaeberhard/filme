@@ -1,5 +1,5 @@
 // Die Auswahlfelder für Staffelnoten im Formular.
-import { element } from './element.js?v=20261213195650';
+import { element } from './element.js?v=20261214124458';
 
 function staffelFeld(nummer, note) {
   const wahl = element('select', '', new Option('keine Note', ''), ...Array.from({ length: 10 }, (_, i) => new Option(i + 1)));

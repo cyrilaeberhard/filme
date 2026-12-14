@@ -1,11 +1,11 @@
 // Der Tab «Entdecken»: eine Suche für Titel und Reihen. Ohne Suchbegriff stehen dort
 // persönliche Vorschläge, angefangene Reihen und bekannte Reihen zum Stöbern.
-import { bild } from './bild.js?v=20261213195650';
-import { element, knopf } from './element.js?v=20261213195650';
-import { hatGenre } from './genres.js?v=20261213195650';
-import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261213195650';
-import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261213195650';
-import { istSerie } from './sammlung.js?v=20261213195650';
+import { bild } from './bild.js?v=20261214124458';
+import { element, knopf } from './element.js?v=20261214124458';
+import { hatGenre } from './genres.js?v=20261214124458';
+import { UNIVERSEN, findeUniversum, mitStand } from './reihen.js?v=20261214124458';
+import { BEKANNTE_REIHEN } from './reihenliste.js?v=20261214124458';
+import { istSerie } from './sammlung.js?v=20261214124458';
 
 const SUCHPAUSE = 300;
 const VORSCHLAEGE_KURZ = 8;
@@ -80,9 +80,6 @@ function zeige(raster, abschnitte) {
 
 const volleBreite = (...inhalt) => ({ knoten: element('li', 'abschnitt', ...inhalt) });
 
-const fehlerText = (fehler) =>
-  (fehler instanceof TypeError ? 'TMDB ist nicht erreichbar. Bist du online?' : fehler.message);
-
 function titelTreffer(treffer, { liste, typ, titelKarte }) {
   const passtZumTyp = (t) => Number(istSerie(t) === (typ === 'serie'));
   return treffer.toSorted((a, b) => passtZumTyp(b) - passtZumTyp(a)).map((gefunden) => {
@@ -108,7 +105,7 @@ async function zeigeSuche(begriff, angaben, gilt) {
     typ === 'film' ? daten.sucheReihen(begriff) : [],
   ]);
   if (!gilt()) return;
-  if (titel.status === 'rejected') return melde(fehlerText(titel.reason));
+  if (titel.status === 'rejected') return melde(titel.reason.message);
 
   gezeigteSuche = suche;
   const klein = begriff.toLocaleLowerCase('de');

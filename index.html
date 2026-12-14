@@ -9,8 +9,8 @@
   <meta name="description" content="Filme und Serien, die ich gesehen und bewertet habe.">
   <title>Filme</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261213195650">
-  <script type="module" src="js/app.js?v=20261213195650"></script>
+  <link rel="stylesheet" href="style.css?v=20261214124458">
+  <script type="module" src="js/app.js?v=20261214124458"></script>
 </head>
 <body>
   <header>
@@ -57,6 +57,7 @@
 
   <main>
     <p id="meldung" role="status">Sammlung wird geladen …</p>
+    <div id="anderswo" class="knoepfe" role="group" aria-label="Anderswo suchen"></div>
     <button type="button" id="ordnen" class="klein" hidden></button>
     <button type="button" id="fotos" class="klein" hidden>Aus Foto importieren</button>
     <div id="lieblinge" role="group" aria-label="Lieblingsschauspieler"></div>
@@ -77,7 +78,7 @@
         <h2 id="detail-name"></h2>
         <p id="detail-info"></p>
       </div>
-      <button type="button" class="still" data-schliessen>Schliessen</button>
+      <button type="button" class="still kreuz" data-schliessen aria-label="Schliessen">✕</button>
     </div>
     <div id="ansehen">
       <div id="trailer"></div>
@@ -127,7 +128,7 @@
   <dialog id="einrichten" aria-labelledby="einrichten-titel">
     <div class="dialogkopf">
       <h2 id="einrichten-titel">Einrichten</h2>
-      <button type="button" class="still" data-schliessen>Schliessen</button>
+      <button type="button" class="still kreuz" data-schliessen aria-label="Schliessen">✕</button>
     </div>
     <p>Nur für den Besitzer. Beide Schlüssel bleiben in diesem Browser. Die <a href="https://github.com/cyrilaeberhard/filme#einrichten" target="_blank" rel="noopener">Anleitung</a> zeigt, wie du sie erstellst.</p>
     <form id="schluessel">

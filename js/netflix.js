@@ -1,5 +1,5 @@
 // Liest den Titelverlauf, den man bei Netflix als CSV herunterladen kann, und findet die Titel bei TMDB.
-import { waehleSicheren } from './schnelleingabe.js?v=20261213195650';
+import { waehleSicheren } from './schnelleingabe.js?v=20261214124458';
 
 // «Dark: Staffel 1: Geheimnisse». Ohne Folge dahinter ist es eher ein Film, z. B. «Dune: Part Two».
 const FOLGE = /^(.+?): (?:staffel|season|teil|part|miniserie|limited series|volume|vol\.|buch|book|kapitel|chapter|saison|stagione)\b[^:]*: ./i;
