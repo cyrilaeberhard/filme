@@ -1,6 +1,6 @@
 // Malt die Top 10 als quadratisches Bild zum Verschicken. Alles geschieht im Browser.
-import { element, knopf } from './element.js?v=20261214125755';
-import { posterUrl } from './tmdb.js?v=20261214125755';
+import { element, knopf } from './element.js?v=20261214142531';
+import { posterUrl } from './tmdb.js?v=20261214142531';
 
 const SEITE = 1080;
 const RAND = 60;

@@ -1,5 +1,5 @@
 // Was gerade viel geschaut wird, aus den Angaben von TMDB. Reine Logik, ohne Darstellung.
-import { baueGeschmack } from './geschmack.js?v=20261214125755';
+import { baueGeschmack } from './geschmack.js?v=20261214142531';
 
 export const TRENDS_MAX = 10;
 const ANBIETER_MAX = 3;

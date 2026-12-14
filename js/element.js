@@ -20,3 +20,6 @@ export function stufe(name, wert, text, required = false) {
 }
 
 export const zahlen = (bis) => Array.from({ length: bis }, (_, i) => String(i + 1));
+
+// Ein Bindestrich bleibt am Ende der Zeile, statt die nächste zu beginnen.
+export const schoenerUmbruch = (name) => name.replaceAll(' - ', '\u00a0- ');

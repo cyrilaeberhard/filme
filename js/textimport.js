@@ -1,6 +1,6 @@
 // Findet Film- und Serientitel in Text, den das Handy aus Bildschirmfotos gelesen hat.
-import { inGruppen } from './gruppen.js?v=20261214125755';
-import { findeTitel, naehe, vorsprung } from './schnelleingabe.js?v=20261214125755';
+import { inGruppen } from './gruppen.js?v=20261214142531';
+import { findeTitel, naehe, vorsprung } from './schnelleingabe.js?v=20261214142531';
 
 export const TEXT_MAX = 20000;
 // So schickt die App einen von Hand getippten Titel. Dort sind Tippfehler erlaubt.

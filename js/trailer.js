@@ -3,7 +3,7 @@
 // Ein Klick hält an und gibt die normale Bedienung frei.
 // Meldet YouTube seinen Zustand nicht, bleibt es einfach beim gewöhnlichen Player.
 
-import { element, knopf } from './element.js?v=20261214125755';
+import { element, knopf } from './element.js?v=20261214142531';
 
 const YOUTUBE = 'https://www.youtube-nocookie.com';
 const LAEUFT = 1;
@@ -45,17 +45,27 @@ function erstellePlayer(kennung, titel) {
   return huelle;
 }
 
+// Das grösste Standbild, das es gibt. Ältere Trailer haben nur ein kleines.
+export function standbild(kennung) {
+  const bild = element('img');
+  const adressen = ['maxresdefault', 'hqdefault'].map((name) => `https://i.ytimg.com/vi/${kennung}/${name}.jpg`);
+  const versuche = ([adresse, ...weitere]) => {
+    if (!adresse) return bild.remove();
+    bild.onerror = () => versuche(weitere);
+    bild.src = adresse;
+  };
+  bild.alt = '';
+  versuche(adressen);
+  return bild;
+}
+
 // Standbild mit Abspielknopf. Der Player lädt erst auf Tipp, das spart Zeit und Daten.
 function erstelleVorschau(kennung, titel) {
-  const standbild = element('img');
-  standbild.alt = '';
-  standbild.addEventListener('error', () => standbild.remove(), { once: true });
-  standbild.src = `https://i.ytimg.com/vi/${kennung}/hqdefault.jpg`;
   const vorschau = knopf('vorschau', () => {
     const player = erstellePlayer(kennung, titel);
     vorschau.replaceWith(player);
     player.firstChild.focus();
-  }, standbild, element('span', '', '▶ Trailer'));
+  }, standbild(kennung), element('span', '', '▶ Trailer'));
   vorschau.setAttribute('aria-label', `Trailer zu ${titel} abspielen`);
   return vorschau;
 }

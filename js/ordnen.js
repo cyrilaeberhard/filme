@@ -1,9 +1,9 @@
 // Geht die Merkliste Poster für Poster durch. Es wird nichts gelöscht, nur eingeordnet.
-import { bild } from './bild.js?v=20261214125755';
-import { element, knopf } from './element.js?v=20261214125755';
-import { alsDauer } from './infos.js?v=20261214125755';
-import { STUFEN, einordnungVon, ordneEin } from './reihenfolge.js?v=20261214125755';
-import { GENRES } from './genres.js?v=20261214125755';
+import { bild } from './bild.js?v=20261214142531';
+import { element, knopf } from './element.js?v=20261214142531';
+import { alsDauer } from './infos.js?v=20261214142531';
+import { STUFEN, einordnungVon, ordneEin } from './reihenfolge.js?v=20261214142531';
+import { GENRES } from './genres.js?v=20261214142531';
 
 // Bis zum Speichern beim Schliessen liegen die Antworten auf dem Gerät: [{ id, stufe }].
 const SPEICHER = 'filme.ordnen';

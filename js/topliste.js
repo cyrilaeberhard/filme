@@ -1,7 +1,7 @@
 // Ranglisten und Zahlen aus den eigenen Noten. Reine Logik, ohne Darstellung.
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261214125755';
-import { baueVorlieben } from './geschmack.js?v=20261214125755';
-import { SKALEN, nachNote } from './sammlung.js?v=20261214125755';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261214142531';
+import { baueVorlieben } from './geschmack.js?v=20261214142531';
+import { SKALEN, nachNote } from './sammlung.js?v=20261214142531';
 
 export const TOP = 10;
 const GUT = 6;

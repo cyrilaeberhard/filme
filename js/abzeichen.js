@@ -1,5 +1,5 @@
 // Abzeichen mit Stufen, berechnet aus der ganzen Sammlung.
-import { istSerie } from './sammlung.js?v=20261214125755';
+import { istSerie } from './sammlung.js?v=20261214142531';
 
 const jahrzehnt = (titel) => titel.jahr?.slice(0, 3);
 const verschiedene = (werte) => new Set(werte.filter((wert) => wert !== undefined)).size;

@@ -1,6 +1,6 @@
 // Quiz: Welchen von zwei Titeln habe ich besser bewertet? Für Besucher und zum Testen der eigenen Erinnerung.
-import { bild } from './bild.js?v=20261214125755';
-import { element, knopf } from './element.js?v=20261214125755';
+import { bild } from './bild.js?v=20261214142531';
+import { element, knopf } from './element.js?v=20261214142531';
 
 const SPEICHER = 'filme.quiz';
 const ABSTAND_START = 4;

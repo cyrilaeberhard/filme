@@ -1,6 +1,6 @@
 // Der Tab «Top»: Rangliste, Zahlen und weitere Bestenlisten als Regale zum Wischen.
-import { element, knopf } from './element.js?v=20261214125755';
-import { baueRegale, baueZahlen, topTitel } from './topliste.js?v=20261214125755';
+import { element, knopf } from './element.js?v=20261214142531';
+import { baueRegale, baueZahlen, topTitel } from './topliste.js?v=20261214142531';
 
 // eintraege: [{ titel, text }]. Den Platz zählt das Stylesheet.
 function regal(name, eintraege, karte, ...knoepfe) {

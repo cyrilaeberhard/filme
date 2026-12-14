@@ -1,47 +1,49 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, nachNote, stelleWiederHer, waehleAus } from './sammlung.js?v=20261214125755';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261214125755';
-import { bild } from './bild.js?v=20261214125755';
-import { einmalProId } from './einmal.js?v=20261214125755';
-import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261214125755';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261214125755';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261214125755';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261214125755';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261214125755';
-import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261214125755';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261214125755';
-import { filmAusInfos, holeAnbieter, holeBekannte, holeBeliebtBei, holeEmpfehlungen, holeFilmografie, holeImKino, holeInfos, holeMerkmale, holeReihe, holeRollen, holeStaffelnummern, holeTeile, holeTrailer, holeWochentrend, posterUrl, sucheKandidaten, sucheNachArt, sucheReihen, sucheTitel } from './tmdb.js?v=20261214125755';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261214125755';
-import { baueGeschmack } from './geschmack.js?v=20261214125755';
-import { trailerInhalt } from './trailer.js?v=20261214125755';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261214125755';
-import { erstelleAblage, ladeAlle } from './ablage.js?v=20261214125755';
-import { erstelleChat } from './chat.js?v=20261214125755';
-import { erstelleHinweis } from './hinweis.js?v=20261214125755';
-import { liesEingabe } from './schnelleingabe.js?v=20261214125755';
-import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261214125755';
-import { baueTrends, waehleAnbieter } from './trends.js?v=20261214125755';
-import { erstelleHeute, liesAbos } from './heute.js?v=20261214125755';
-import { erstelleFilmografie, markierKnopf } from './person.js?v=20261214125755';
-import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261214125755';
-import { alsDatum, heute, infoText, typVon } from './text.js?v=20261214125755';
-import { STUFEN, alsErstes, einordnungVon, ordneEin, spaeter, teileMerkliste } from './reihenfolge.js?v=20261214125755';
-import { erstelleOrdnen, erstelleOrdnungsabschluss } from './ordnen.js?v=20261214125755';
-import { bauePassung, ladeMerkmale } from './passung.js?v=20261214125755';
-import { mitTiteln, nochOffen } from './importiert.js?v=20261214125755';
-import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261214125755';
-import { erstelleImport } from './import.js?v=20261214125755';
-import { inGruppen } from './gruppen.js?v=20261214125755';
-import { erstelleAbschluss, erstelleRueckblick } from './rueckblickansicht.js?v=20261214125755';
-import { erstelleDuell, erstelleDuellabschluss } from './duell.js?v=20261214125755';
-import { beginneDuelle, naechstesDuell } from './rangfolge.js?v=20261214125755';
-import { zeichneTop } from './topansicht.js?v=20261214125755';
-import { berechneAbzeichen } from './abzeichen.js?v=20261214125755';
-import { erstelleQuiz } from './quiz.js?v=20261214125755';
-import { baueStory, erstelleStory } from './story.js?v=20261214125755';
-import { zeigeTopbild } from './topbild.js?v=20261214125755';
-import { topTitel } from './topliste.js?v=20261214125755';
-import { erstelleSchritte } from './schritte.js?v=20261214125755';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261214125755';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, nachNote, stelleWiederHer, waehleAus } from './sammlung.js?v=20261214142531';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261214142531';
+import { bild } from './bild.js?v=20261214142531';
+import { einmalProId } from './einmal.js?v=20261214142531';
+import { element, knopf as neuerKnopf, schoenerUmbruch, stufe, zahlen } from './element.js?v=20261214142531';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261214142531';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261214142531';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261214142531';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261214142531';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261214142531';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261214142531';
+import { filmAusInfos, holeAnbieter, holeBekannte, holeBeliebtBei, holeEmpfehlungen, holeFilmografie, holeImKino, holeInfos, holeMerkmale, holeReihe, holeRollen, holeStaffelnummern, holeTeile, holeTrailer, holeWochentrend, sucheKandidaten, sucheNachArt, sucheReihen, sucheTitel } from './tmdb.js?v=20261214142531';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261214142531';
+import { baueGeschmack } from './geschmack.js?v=20261214142531';
+import { trailerInhalt } from './trailer.js?v=20261214142531';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261214142531';
+import { erstelleAblage, ladeAlle } from './ablage.js?v=20261214142531';
+import { erstelleChat } from './chat.js?v=20261214142531';
+import { erstelleHinweis } from './hinweis.js?v=20261214142531';
+import { liesEingabe } from './schnelleingabe.js?v=20261214142531';
+import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261214142531';
+import { baueTrends, waehleAnbieter } from './trends.js?v=20261214142531';
+import { erstelleHeute, liesAbos } from './heute.js?v=20261214142531';
+import { erstelleFilmografie, markierKnopf } from './person.js?v=20261214142531';
+import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261214142531';
+import { alsDatum, heute, infoText, typVon } from './text.js?v=20261214142531';
+import { STUFEN, alsErstes, einordnungVon, ordneEin, spaeter, teileMerkliste } from './reihenfolge.js?v=20261214142531';
+import { erstelleOrdnen, erstelleOrdnungsabschluss } from './ordnen.js?v=20261214142531';
+import { bauePassung, ladeMerkmale } from './passung.js?v=20261214142531';
+import { mitTiteln, nochOffen } from './importiert.js?v=20261214142531';
+import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261214142531';
+import { erstelleImport } from './import.js?v=20261214142531';
+import { inGruppen } from './gruppen.js?v=20261214142531';
+import { erstelleAbschluss, erstelleRueckblick } from './rueckblickansicht.js?v=20261214142531';
+import { erstelleDuell, erstelleDuellabschluss } from './duell.js?v=20261214142531';
+import { beginneDuelle, naechstesDuell } from './rangfolge.js?v=20261214142531';
+import { zeichneTop } from './topansicht.js?v=20261214142531';
+import { berechneAbzeichen } from './abzeichen.js?v=20261214142531';
+import { erstelleQuiz } from './quiz.js?v=20261214142531';
+import { baueStory, erstelleStory } from './story.js?v=20261214142531';
+import { zeigeTopbild } from './topbild.js?v=20261214142531';
+import { topTitel } from './topliste.js?v=20261214142531';
+import { bewegeKopf, macheZiehbar } from './bewegung.js?v=20261214142531';
+import { desTages, zeichneHeld } from './held.js?v=20261214142531';
+import { erstelleSchritte } from './schritte.js?v=20261214142531';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261214142531';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const HINWEIS_DAUER = 8000;
@@ -293,6 +295,34 @@ function zeichneAnderswo(leer) {
 const fotoauswahl = window.webkit?.messageHandlers?.fotos;
 $('#fotos').addEventListener('click', () => fotoauswahl.postMessage(''));
 
+// Steht nur über der ungefilterten Liste. Wer sucht, will Treffer sehen.
+function zeichneStartbild(vomTyp) {
+  const { ansicht, filter, laenge, genre, note, geladen } = zustand;
+  const passt = geladen && !filter.trim() && !laenge && !genre && !note;
+  const merkliste = ansicht === 'merkliste';
+  const auswahl = !passt ? []
+    : merkliste ? teileMerkliste(gemerkteVom(vomTyp), ordnungshilfen()).flatMap((a) => a.titel).slice(0, 1)
+      : ansicht === 'gesehen' ? topTitel(vomTyp) : [];
+  const titel = desTages(auswahl, heute());
+  zeichneHeld($('#held'), {
+    titel,
+    zeile: merkliste ? 'Als Nächstes' : 'Aus meinen Besten',
+    oeffne: () => oeffneDetail(titel),
+    // Besucher haben keinen Key, dann dient das Bild des Trailers.
+    holeHintergrund: async () => (liesSchluessel().tmdb ? (await infosZu(titel.id)).backdrop_path ?? null : null),
+  });
+}
+
+// Nach Noten sortiert bekommt jede Note ihren eigenen Abschnitt.
+function notenKarten(titel) {
+  const noten = [...new Set(titel.map((t) => t.note))];
+  return noten.flatMap((note) => {
+    const gleiche = titel.filter((t) => t.note === note);
+    const kopf = element('h2', '', element('span', 'unsichtbar', 'Note '), String(note));
+    return [element('li', 'abschnitt notenkopf', kopf, element('span', 'info', `${gleiche.length} Titel`)), ...gleiche.map((t) => karte(t))];
+  });
+}
+
 function zeichne() {
   const { liste, typ, ansicht, sortierung, filter, laenge, genre, note, geladen } = zustand;
   const entdecken = ansicht === 'entdecken';
@@ -313,6 +343,7 @@ function zeichne() {
   $('.suche').hidden = importiert || top;
   $('#fotos').hidden = !fotoauswahl || !liesSchluessel().github || ansicht === 'gesehen' || top;
   zeichneBewerten();
+  zeichneStartbild(vomTyp);
   $('#sortierung').hidden = entdecken;
   zeichneGenres(titelFuerGenres(vomTyp));
   // In «Entdecken» gibt es nur Kategorien. Ohne sie wäre das Filterfeld leer.
@@ -347,6 +378,8 @@ function zeichne() {
   $('[data-ansicht=importiert] span').textContent = offeneFunde.length;
   $('#lieblinge').replaceChildren(...(entdecken && !filter.trim() ? zustand.schauspieler.map(personKnopf) : []));
   beendeEntdecken();
+  const nachNoten = ansicht === 'gesehen' && wirksam === 'note' && !filter.trim();
+  $('#raster').classList.toggle('nachnoten', nachNoten);
   zeichneAnderswo(false);
   if (importiert && geladen) {
     $('#meldung').textContent = '';
@@ -355,7 +388,7 @@ function zeichne() {
   if (top && geladen) return zeichneTopTab(vomTyp.filter((t) => t.note !== null));
   if (entdecken && geladen) return zeichneEntdeckenTab();
   const gewaehlte = entdecken ? [] : waehleAus(liste, { typ, ansicht, sortierung: merkliste && wirksam === 'note' ? 'datum' : wirksam, filter, laenge, genre, note });
-  const karten = merkliste ? merklisteKarten(gewaehlte, vomTyp, wirksam === 'note') : gewaehlte.map((t) => karte(t));
+  const karten = merkliste ? merklisteKarten(gewaehlte, vomTyp, wirksam === 'note') : nachNoten ? notenKarten(gewaehlte) : gewaehlte.map((t) => karte(t));
   $('#raster').replaceChildren(...karten);
   if (geladen) $('#meldung').textContent = karten.length || getippteBewertung() ? '' : leerText();
   zeichneAnderswo(geladen && !karten.length);
@@ -697,14 +730,14 @@ function zeigeReihenansicht(reihe, aktuell) {
 // Leert den Dialog für eine Ansicht, die keinen einzelnen Titel zeigt.
 function beginneAnsicht(eintrag, info) {
   zustand = { ...zustand, offen: eintrag };
-  $('#detail-name').textContent = eintrag.name;
+  $('#detail-name').textContent = schoenerUmbruch(eintrag.name);
   $('#detail-info').textContent = info;
   ['#trailer', '#detail-platz', '#detail-infos', '#detail-beschreibung', '#detail-reihe', '#detail-aehnlich', '#detail-skalen', '#detail-staffeln', '#detail-kommentar', '#detail-fehler']
     .forEach((feld) => $(feld).replaceChildren());
   $('#ansehen').hidden = false;
   ['#bewertung', '#bearbeiten', '#merken', '#vergessen', '#ablehnen', '#schnellnote'].forEach((feld) => { $(feld).hidden = true; });
   if (!$('#detail').open) $('#detail').showModal();
-  $('#schein').hidden = true;
+  $('.spalten').hidden = true;
   $('#detail').scrollTop = 0;
 }
 
@@ -794,7 +827,7 @@ function zeigeDetail(gewaehlt, grund) {
   const note = titel.note !== null && `Note ${titel.note}`;
 
   zustand = { ...zustand, offen: titel };
-  $('#detail-name').textContent = titel.name;
+  $('#detail-name').textContent = schoenerUmbruch(titel.name);
   $('#detail-info').textContent = [infoText(titel), note, gesehen].filter(Boolean).join(', ');
   $('#detail-kommentar').textContent = (!vorhanden && grund) || (titel.kommentar && `Kommentar: ${titel.kommentar}`);
   $('#merken').hidden = Boolean(vorhanden);
@@ -822,8 +855,7 @@ function zeigeDetail(gewaehlt, grund) {
   formular.elements.gesehen.value = titel.gesehen ?? (titel.note === null ? heute() : '');
   formular.elements.kommentar.value = titel.kommentar;
   $('#loeschen').hidden = !vorhanden;
-  $('#schein').hidden = !titel.poster;
-  if (titel.poster) $('#schein').src = posterUrl(titel.poster, 154);
+  $('.spalten').hidden = false;
   zeigeTrailer(titel);
   zeigeInfos(titel);
   if (!$('#detail').open) $('#detail').showModal();
@@ -1029,13 +1061,19 @@ $('#skalen').append(...Object.entries(SKALEN).map(([name, text]) => {
     element('div', 'stufen', ohne, ...zahlen(SKALA_MAX).map((n) => stufe(name, n, n))));
 }));
 $('#sortierung').append(...Object.entries(SKALEN).map(([name, text]) => new Option(`${text} zuerst`, name)));
-$('#filter').addEventListener('input', (e) => setze({ filter: e.target.value }));
+$('#filter').addEventListener('input', (e) => {
+  setze({ filter: e.target.value });
+  // Beim Suchen fällt das Startbild weg. Ohne das läge das Suchfeld plötzlich oberhalb des Bildschirms.
+  window.scrollTo(0, 0);
+});
 $('#filterknopf').addEventListener('click', () => setze({ filterOffen: !zustand.filterOffen }));
 $('#heute').addEventListener('click', oeffneHeute);
 $('#laenge').addEventListener('change', (e) => setze({ laenge: e.target.value }));
 $('#sortierung').addEventListener('change', (e) => setze({ sortierung: e.target.value }));
 // Blendet beim Wechsel des Bereichs weich über, wo der Browser das kann und niemand weniger Bewegung wünscht.
 function wechsle(aenderung) {
+  // Die Kopfzeile ist auch weiter unten erreichbar. Ein neuer Bereich beginnt trotzdem oben.
+  window.scrollTo(0, 0);
   const ruhig = !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (ruhig) setze(aenderung);
   // Wer schnell weitertippt, bricht die Überblendung ab. Das ist kein Fehler.
@@ -1127,6 +1165,8 @@ window.addEventListener('hashchange', () => {
   if (zustand.geladen && liesSchluessel().github) importe.verarbeite();
 });
 
+bewegeKopf($('#kopf'));
+document.querySelectorAll('dialog').forEach(macheZiehbar);
 nimmTextEntgegen();
 zeichne();
 lade();

@@ -1,9 +1,9 @@
 // Das eigene Filmprofil als Story: eine Aussage pro Bild, ein Tipp führt weiter.
-import { bild } from './bild.js?v=20261214125755';
-import { element, knopf } from './element.js?v=20261214125755';
-import { hatGenre } from './genres.js?v=20261214125755';
-import { alsDauer } from './infos.js?v=20261214125755';
-import { baueZahlen, lieblingsgenre, topTitel } from './topliste.js?v=20261214125755';
+import { bild } from './bild.js?v=20261214142531';
+import { element, knopf } from './element.js?v=20261214142531';
+import { hatGenre } from './genres.js?v=20261214142531';
+import { alsDauer } from './infos.js?v=20261214142531';
+import { baueZahlen, lieblingsgenre, topTitel } from './topliste.js?v=20261214142531';
 
 const JAHRZEHNT_MIN = 3;
 const schnitt = (titel) => titel.reduce((summe, t) => summe + t.note, 0) / titel.length;

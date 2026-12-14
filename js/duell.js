@@ -1,7 +1,7 @@
 // Das Duell: zwei Titel mit gleicher Note nebeneinander, ein Tipp auf den besseren.
-import { bild } from './bild.js?v=20261214125755';
-import { element, knopf } from './element.js?v=20261214125755';
-import { beginneDuelle, entscheide, naechstesDuell, setzeRaenge } from './rangfolge.js?v=20261214125755';
+import { bild } from './bild.js?v=20261214142531';
+import { element, knopf } from './element.js?v=20261214142531';
+import { beginneDuelle, entscheide, naechstesDuell, setzeRaenge } from './rangfolge.js?v=20261214142531';
 
 // Bis zum Speichern beim Schliessen liegt das Ergebnis auf dem Gerät: { [id]: { note, rang } }.
 const SPEICHER = 'filme.duell';

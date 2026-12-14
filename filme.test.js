@@ -1,33 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261214125755';
-import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261214125755';
-import { alsErstes, einordnungVon, ordneEin, spaeter, teileMerkliste } from './js/reihenfolge.js?v=20261214125755';
-import { bauePassung, merkmaleAus } from './js/passung.js?v=20261214125755';
-import { findeImVerlauf, liesVerlauf } from './js/netflix.js?v=20261214125755';
-import { ausAntworten, erstelleStapel, nimmZurueck } from './js/rueckblick.js?v=20261214125755';
-import { beginneDuelle, entscheide, naechstesDuell, setzeRaenge } from './js/rangfolge.js?v=20261214125755';
-import { baueRegale, baueZahlen, topTitel } from './js/topliste.js?v=20261214125755';
-import { berechneAbzeichen } from './js/abzeichen.js?v=20261214125755';
-import { waehlePaar } from './js/quiz.js?v=20261214125755';
-import { baueStory } from './js/story.js?v=20261214125755';
-import { baueTrends, waehleAnbieter } from './js/trends.js?v=20261214125755';
-import { teileAuf } from './js/importansicht.js?v=20261214125755';
-import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261214125755';
-import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261214125755';
-import { vorhandeneGenres } from './js/genres.js?v=20261214125755';
-import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261214125755';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261214125755';
-import { speichere } from './js/github.js?v=20261214125755';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261214125755';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261214125755';
-import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261214125755';
-import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261214125755';
-import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261214125755';
-import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261214125755';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261214125755';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261214125755';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261214142531';
+import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261214142531';
+import { alsErstes, einordnungVon, ordneEin, spaeter, teileMerkliste } from './js/reihenfolge.js?v=20261214142531';
+import { bauePassung, merkmaleAus } from './js/passung.js?v=20261214142531';
+import { findeImVerlauf, liesVerlauf } from './js/netflix.js?v=20261214142531';
+import { ausAntworten, erstelleStapel, nimmZurueck } from './js/rueckblick.js?v=20261214142531';
+import { beginneDuelle, entscheide, naechstesDuell, setzeRaenge } from './js/rangfolge.js?v=20261214142531';
+import { baueRegale, baueZahlen, topTitel } from './js/topliste.js?v=20261214142531';
+import { berechneAbzeichen } from './js/abzeichen.js?v=20261214142531';
+import { waehlePaar } from './js/quiz.js?v=20261214142531';
+import { baueStory } from './js/story.js?v=20261214142531';
+import { baueTrends, waehleAnbieter } from './js/trends.js?v=20261214142531';
+import { teileAuf } from './js/importansicht.js?v=20261214142531';
+import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261214142531';
+import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261214142531';
+import { vorhandeneGenres } from './js/genres.js?v=20261214142531';
+import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261214142531';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261214142531';
+import { speichere } from './js/github.js?v=20261214142531';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261214142531';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261214142531';
+import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261214142531';
+import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261214142531';
+import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261214142531';
+import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261214142531';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261214142531';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261214142531';
+import { desTages } from './js/held.js?v=20261214142531';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -660,4 +661,11 @@ test('Merkliste: Vorgezogenes zuerst, dann Passendes, Reihen der Reihe nach, und
   assert.deepEqual(ids(zurueck), ids(geordnet));
   const [gesehen] = bewerteSchnell(vorne[0], 8, null)(vorne);
   assert.deepEqual([gesehen.note, gesehen.stufe, gesehen.vorrang], [8, undefined, undefined]);
+});
+
+test('Das Startbild bleibt einen Tag lang gleich und wechselt dann', () => {
+  const titel = ['a', 'b', 'c'];
+  assert.equal(desTages(titel, '2026-12-14'), desTages(titel, '2026-12-14'));
+  assert.equal(new Set(['2026-12-14', '2026-12-15', '2026-12-16'].map((tag) => desTages(titel, tag))).size, 3);
+  assert.equal(desTages([], '2026-12-14'), undefined);
 });
