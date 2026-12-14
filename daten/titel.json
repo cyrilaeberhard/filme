@@ -3798,6 +3798,23 @@
       ],
       "trailer": "qGqiHJTsRkQ",
       "laenge": 131
+    },
+    {
+      "id": "movie-272",
+      "name": "Batman Begins",
+      "jahr": "2005",
+      "poster": "/b3UIToGx8JIpRqUTGkaoyaNLuU3.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        18,
+        80,
+        28
+      ],
+      "trailer": "FiL1_5DWV7Y",
+      "laenge": 140
     }
   ]
 }
