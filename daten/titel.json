@@ -3582,6 +3582,74 @@
         18
       ],
       "trailer": "yndRSqA69Kc"
+    },
+    {
+      "id": "movie-8373",
+      "name": "Transformers - Die Rache",
+      "jahr": "2009",
+      "poster": "/gTxxxbMc8rnL8AaOcpJzuRVTkpR.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        878,
+        28,
+        12
+      ],
+      "trailer": "fnXzKwUgDhg",
+      "laenge": 150
+    },
+    {
+      "id": "movie-38356",
+      "name": "Transformers 3",
+      "jahr": "2011",
+      "poster": "/88EItC5L9RLub7lqNcOg1WNmXbH.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        878,
+        12
+      ],
+      "trailer": "XeUtb5L9iNE",
+      "laenge": 154
+    },
+    {
+      "id": "movie-91314",
+      "name": "Transformers: Ära des Untergangs",
+      "jahr": "2014",
+      "poster": "/yu37pALP6mpJ9fvtt79sMoD84AX.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        878,
+        28,
+        12
+      ],
+      "trailer": "S30VkLn5a2o",
+      "laenge": 120
+    },
+    {
+      "id": "movie-335988",
+      "name": "Transformers: The Last Knight",
+      "jahr": "2017",
+      "poster": "/x2NX7aagFBTnKKFcjbqHDIudyNv.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        12,
+        878
+      ],
+      "trailer": "6Vtf0MszgP8",
+      "laenge": 155
     }
   ]
 }
