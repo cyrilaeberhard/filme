@@ -3103,6 +3103,157 @@
       "trailer": "1-wOKy45o9o",
       "laenge": 122,
       "stufe": "irgendwann"
+    },
+    {
+      "id": "movie-363088",
+      "name": "Ant-Man and the Wasp",
+      "jahr": "2018",
+      "poster": "/41imUCjSKoBjPUrfeCqib8KAvHS.jpg",
+      "note": 7,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        12,
+        878
+      ],
+      "trailer": "8_rTIAOohas",
+      "laenge": 118
+    },
+    {
+      "id": "movie-474350",
+      "name": "Es Kapitel 2",
+      "jahr": "2019",
+      "poster": "/yTy2vjwfl0eUu5L681YH2GCYVik.jpg",
+      "note": 4,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        27,
+        53,
+        18
+      ],
+      "trailer": "zqUopiAYdRg",
+      "laenge": 170
+    },
+    {
+      "id": "movie-616037",
+      "name": "Thor: Love and Thunder",
+      "jahr": "2022",
+      "poster": "/1YvsQrN6RWDjxfaI8YMpACLM3HI.jpg",
+      "note": 6,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        14,
+        28,
+        35
+      ],
+      "trailer": "Go8nTmfrQd8",
+      "laenge": 119
+    },
+    {
+      "id": "movie-109445",
+      "name": "Die Eiskönigin - Völlig unverfroren",
+      "jahr": "2013",
+      "poster": "/1PoFoMOVPdOveqdpS1fx8JQnw8U.jpg",
+      "note": 4,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        16,
+        10751,
+        12,
+        14
+      ],
+      "trailer": "TbQm5doF_Uc",
+      "laenge": 102
+    },
+    {
+      "id": "movie-640",
+      "name": "Catch Me If You Can",
+      "jahr": "2002",
+      "poster": "/bJLrws4RmIw6UdXQJ6Ok4UOvKo0.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        18,
+        80
+      ],
+      "trailer": "71rDQ7z4eFg",
+      "laenge": 141
+    },
+    {
+      "id": "movie-75656",
+      "name": "Die Unfassbaren",
+      "jahr": "2013",
+      "poster": "/h2yCowprPEfvaecfP9kXtHI9a6v.jpg",
+      "note": 5,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        53,
+        80
+      ],
+      "trailer": "p-pVxwaFuBs",
+      "laenge": 115
+    },
+    {
+      "id": "movie-769",
+      "name": "GoodFellas",
+      "jahr": "1990",
+      "poster": "/9HJ5o6PYEa03UwnJhQ2thO8CFPW.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        18,
+        80
+      ],
+      "trailer": "qWhS8Pjf-9c",
+      "laenge": 146
+    },
+    {
+      "id": "movie-8966",
+      "name": "Twilight – Biss zum Morgengrauen",
+      "jahr": "2008",
+      "poster": "/lh5yhaG4kXj7KHEywD5lcAruHN2.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        14,
+        18,
+        10749
+      ],
+      "trailer": "7tQk8pKnnVY",
+      "laenge": 122
+    },
+    {
+      "id": "movie-274870",
+      "name": "Passengers",
+      "jahr": "2016",
+      "poster": "/1Vxbkcjia3oEmRtnaHqZ8jHWaz1.jpg",
+      "note": 7,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        18,
+        10749,
+        878
+      ],
+      "trailer": "7BWWWQzTpNU",
+      "laenge": 116
     }
   ]
 }
