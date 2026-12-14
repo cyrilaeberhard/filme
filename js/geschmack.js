@@ -1,4 +1,4 @@
-import { GENRES } from './genres.js?v=20261214124458';
+import { GENRES } from './genres.js?v=20261214125203';
 
 // So viele gedachte Durchschnittsnoten zählen bei jedem Genre mit. Sonst würde ein einzelner Film zu viel entscheiden.
 const DAEMPFUNG = 2;

@@ -1,38 +1,43 @@
-import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, stelleWiederHer, waehleAus } from './sammlung.js?v=20261214124458';
-import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261214124458';
-import { bild } from './bild.js?v=20261214124458';
-import { einmalProId } from './einmal.js?v=20261214124458';
-import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261214124458';
-import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261214124458';
-import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261214124458';
-import { erstelleReihenansicht } from './reihenansicht.js?v=20261214124458';
-import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261214124458';
-import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261214124458';
-import { entmarkiere, markiere } from './schauspieler.js?v=20261214124458';
-import { filmAusInfos, holeBekannte, holeEmpfehlungen, holeFilmografie, holeInfos, holeMerkmale, holeReihe, holeRollen, holeStaffelnummern, holeTeile, holeTrailer, sucheKandidaten, sucheNachArt, sucheReihen, sucheTitel } from './tmdb.js?v=20261214124458';
-import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261214124458';
-import { baueGeschmack } from './geschmack.js?v=20261214124458';
-import { trailerInhalt } from './trailer.js?v=20261214124458';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261214124458';
-import { erstelleAblage, ladeAlle } from './ablage.js?v=20261214124458';
-import { erstelleChat } from './chat.js?v=20261214124458';
-import { erstelleHinweis } from './hinweis.js?v=20261214124458';
-import { liesEingabe } from './schnelleingabe.js?v=20261214124458';
-import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261214124458';
-import { erstelleHeute } from './heute.js?v=20261214124458';
-import { erstelleFilmografie, markierKnopf } from './person.js?v=20261214124458';
-import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261214124458';
-import { alsDatum, heute, infoText, typVon } from './text.js?v=20261214124458';
-import { STUFEN, alsErstes, einordnungVon, ordneEin, spaeter, teileMerkliste } from './reihenfolge.js?v=20261214124458';
-import { erstelleOrdnen, erstelleOrdnungsabschluss } from './ordnen.js?v=20261214124458';
-import { bauePassung, ladeMerkmale } from './passung.js?v=20261214124458';
-import { mitTiteln, nochOffen } from './importiert.js?v=20261214124458';
-import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261214124458';
-import { erstelleImport } from './import.js?v=20261214124458';
-import { inGruppen } from './gruppen.js?v=20261214124458';
-import { erstelleAbschluss, erstelleRueckblick } from './rueckblickansicht.js?v=20261214124458';
-import { erstelleSchritte } from './schritte.js?v=20261214124458';
-import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261214124458';
+import { SKALA_MAX, SKALEN, bewerte, bewerteSchnell, brauchtBewertung, entferne, ergaenze, istSerie, merke, nachNote, stelleWiederHer, waehleAus } from './sammlung.js?v=20261214125203';
+import { ladeAlsBesitzer, ladeAlsBesucher, speichere, speichereAbgelehnt, speichereImportiert, speichereSchauspieler } from './github.js?v=20261214125203';
+import { bild } from './bild.js?v=20261214125203';
+import { einmalProId } from './einmal.js?v=20261214125203';
+import { element, knopf as neuerKnopf, stufe, zahlen } from './element.js?v=20261214125203';
+import { beendeEntdecken, zeichneEntdecken } from './entdecken.js?v=20261214125203';
+import { findeUniversum, reiheAusTmdb } from './reihen.js?v=20261214125203';
+import { erstelleReihenansicht } from './reihenansicht.js?v=20261214125203';
+import { bereiteInfosAuf, filterAngaben } from './infos.js?v=20261214125203';
+import { lasseWiederZu, lehneAb } from './abgelehnt.js?v=20261214125203';
+import { entmarkiere, markiere } from './schauspieler.js?v=20261214125203';
+import { filmAusInfos, holeBekannte, holeEmpfehlungen, holeFilmografie, holeInfos, holeMerkmale, holeReihe, holeRollen, holeStaffelnummern, holeTeile, holeTrailer, posterUrl, sucheKandidaten, sucheNachArt, sucheReihen, sucheTitel } from './tmdb.js?v=20261214125203';
+import { GENRES, hatGenre, vorhandeneGenres } from './genres.js?v=20261214125203';
+import { baueGeschmack } from './geschmack.js?v=20261214125203';
+import { trailerInhalt } from './trailer.js?v=20261214125203';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './vorschlaege.js?v=20261214125203';
+import { erstelleAblage, ladeAlle } from './ablage.js?v=20261214125203';
+import { erstelleChat } from './chat.js?v=20261214125203';
+import { erstelleHinweis } from './hinweis.js?v=20261214125203';
+import { liesEingabe } from './schnelleingabe.js?v=20261214125203';
+import { liesStaffeln, zeichneStaffeln } from './staffeln.js?v=20261214125203';
+import { erstelleHeute } from './heute.js?v=20261214125203';
+import { erstelleFilmografie, markierKnopf } from './person.js?v=20261214125203';
+import { liesSchluessel, merkeSchluessel, vergissSchluessel } from './schluessel.js?v=20261214125203';
+import { alsDatum, heute, infoText, typVon } from './text.js?v=20261214125203';
+import { STUFEN, alsErstes, einordnungVon, ordneEin, spaeter, teileMerkliste } from './reihenfolge.js?v=20261214125203';
+import { erstelleOrdnen, erstelleOrdnungsabschluss } from './ordnen.js?v=20261214125203';
+import { bauePassung, ladeMerkmale } from './passung.js?v=20261214125203';
+import { mitTiteln, nochOffen } from './importiert.js?v=20261214125203';
+import { nimmTextEntgegen, zeichneImportiert } from './importansicht.js?v=20261214125203';
+import { erstelleImport } from './import.js?v=20261214125203';
+import { inGruppen } from './gruppen.js?v=20261214125203';
+import { erstelleAbschluss, erstelleRueckblick } from './rueckblickansicht.js?v=20261214125203';
+import { erstelleDuell, erstelleDuellabschluss } from './duell.js?v=20261214125203';
+import { beginneDuelle, naechstesDuell } from './rangfolge.js?v=20261214125203';
+import { zeichneTop } from './topansicht.js?v=20261214125203';
+import { zeigeTopbild } from './topbild.js?v=20261214125203';
+import { topTitel } from './topliste.js?v=20261214125203';
+import { erstelleSchritte } from './schritte.js?v=20261214125203';
+import { liesZwischenstand, merkeZwischenstand, vergissZwischenstand } from './zwischenstand.js?v=20261214125203';
 
 const $ = (auswahl) => document.querySelector(auswahl);
 const HINWEIS_DAUER = 8000;
@@ -49,7 +54,7 @@ const ZIELE = {
   importiert: { ablage: ablageImportiert, speichere: speichereImportiert },
 };
 
-let zustand = { liste: [], schauspieler: [], abgelehnt: [], importiert: [], merkmale: null, typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', laenge: '', genre: '', filterOffen: false, offen: null, geladen: false, vorschlaege: null, alleVorschlaege: false };
+let zustand = { liste: [], schauspieler: [], abgelehnt: [], importiert: [], merkmale: null, typ: 'film', ansicht: 'gesehen', sortierung: 'note', filter: '', laenge: '', genre: '', note: '', filterOffen: false, offen: null, geladen: false, vorschlaege: null, alleVorschlaege: false };
 const setze = (aenderung) => {
   zustand = { ...zustand, ...aenderung };
   // Ist alles bestätigt, geht es dort weiter, wo die Titel gelandet sind.
@@ -118,7 +123,7 @@ function vorschlagsKarte(titel, grund) {
 
 function leerText() {
   const art = zustand.typ === 'film' ? 'Filme' : 'Serien';
-  if (zustand.filter.trim() || zustand.laenge || zustand.genre) return `Keine ${art} passen zu deiner Auswahl.`;
+  if (zustand.filter.trim() || zustand.laenge || zustand.genre || zustand.note) return `Keine ${art} passen zu deiner Auswahl.`;
   return zustand.ansicht === 'gesehen' ? `Noch keine ${art} bewertet.` : `Keine ${art} auf der Merkliste.`;
 }
 
@@ -210,12 +215,14 @@ const SUCHTEXTE = { gesehen: 'In Gesehen suchen', merkliste: 'In Merkliste suche
 
 // Ist das Filterfeld zu, zeigen kleine Knöpfe, was noch wirkt. Ein Tipp hebt es auf.
 function zeichneAktive() {
-  const { genre, laenge, filterOffen } = zustand;
+  const { genre, laenge, note, filterOffen } = zustand;
   const aktive = [
+    ['note', note && `Note ${note}`],
     ['genre', GENRES[genre]],
     ['laenge', laenge && $(`#laenge option[value="${laenge}"]`).textContent],
   ].filter(([, name]) => name);
-  $('#aktive').hidden = filterOffen || !aktive.length;
+  // Die Note lässt sich im Filterfeld nicht wählen, darum bleibt ihr Knopf auch dort stehen.
+  $('#aktive').hidden = (filterOffen && !note) || !aktive.length;
   $('#aktive').replaceChildren(...aktive.map(([feld, name]) => {
     const wahl = neuerKnopf('klein', () => {
       setze({ [feld]: '' });
@@ -268,7 +275,7 @@ function zeichneAnderswo(leer) {
     anzahl: waehleAus(liste, { typ: art, ansicht: wo, sortierung: 'name', filter }).length,
   }))).filter((ort) => ort.anzahl && (ort.typ !== typ || ort.ansicht !== ansicht));
   const geheZu = (ziel) => () => {
-    setze({ ...ziel, laenge: '', genre: '', filterOffen: false, alleVorschlaege: false });
+    setze({ ...ziel, laenge: '', genre: '', note: '', filterOffen: false, alleVorschlaege: false });
     $(`[data-ansicht=${ziel.ansicht}]`).focus({ preventScroll: true });
   };
   const wege = orte.map(({ anzahl, ...ziel }) => neuerKnopf('klein', geheZu(ziel),
@@ -283,9 +290,10 @@ const fotoauswahl = window.webkit?.messageHandlers?.fotos;
 $('#fotos').addEventListener('click', () => fotoauswahl.postMessage(''));
 
 function zeichne() {
-  const { liste, typ, ansicht, sortierung, filter, laenge, genre, geladen } = zustand;
+  const { liste, typ, ansicht, sortierung, filter, laenge, genre, note, geladen } = zustand;
   const entdecken = ansicht === 'entdecken';
   const importiert = ansicht === 'importiert';
+  const top = ansicht === 'top';
   const offeneFunde = nochOffen(zustand.importiert, liste);
   const vomTyp = liste.filter((t) => typVon(t) === typ);
   const merkliste = ansicht === 'merkliste';
@@ -298,8 +306,8 @@ function zeichne() {
   $('[data-ansicht=entdecken]').hidden = !liesSchluessel().github;
   $('[data-ansicht=importiert]').hidden = !liesSchluessel().github || !offeneFunde.length;
   // Importiertes zeigt Filme und Serien zusammen. Suche und Filter gibt es dort nicht.
-  $('.suche').hidden = importiert;
-  $('#fotos').hidden = !fotoauswahl || !liesSchluessel().github || ansicht === 'gesehen';
+  $('.suche').hidden = importiert || top;
+  $('#fotos').hidden = !fotoauswahl || !liesSchluessel().github || ansicht === 'gesehen' || top;
   zeichneBewerten();
   $('#sortierung').hidden = entdecken;
   zeichneGenres(titelFuerGenres(vomTyp));
@@ -307,7 +315,7 @@ function zeichne() {
   const ohneFilter = entdecken && $('#genre').hidden;
   $('#filterknopf').hidden = ohneFilter;
   $('#filterknopf').setAttribute('aria-expanded', String(zustand.filterOffen));
-  $('#filterfeld').hidden = importiert || ohneFilter || !zustand.filterOffen;
+  $('#filterfeld').hidden = importiert || top || ohneFilter || !zustand.filterOffen;
   zeichneAktive();
   $('#laenge').hidden = entdecken || typ === 'serie';
   $('#laenge').value = laenge;
@@ -340,12 +348,60 @@ function zeichne() {
     $('#meldung').textContent = '';
     return zeichneImportiert({ raster: $('#raster'), funde: offeneFunde.map(mitTiteln), karte: (titel, beiKlick) => karte(titel, '', '', beiKlick), uebernimm: importe.uebernimm, verwirf: importe.verwirfFunde });
   }
+  if (top && geladen) return zeichneTopTab(vomTyp.filter((t) => t.note !== null));
   if (entdecken && geladen) return zeichneEntdeckenTab();
-  const gewaehlte = entdecken ? [] : waehleAus(liste, { typ, ansicht, sortierung: merkliste && wirksam === 'note' ? 'datum' : wirksam, filter, laenge, genre });
+  const gewaehlte = entdecken ? [] : waehleAus(liste, { typ, ansicht, sortierung: merkliste && wirksam === 'note' ? 'datum' : wirksam, filter, laenge, genre, note });
   const karten = merkliste ? merklisteKarten(gewaehlte, vomTyp, wirksam === 'note') : gewaehlte.map((t) => karte(t));
   $('#raster').replaceChildren(...karten);
   if (geladen) $('#meldung').textContent = karten.length || getippteBewertung() ? '' : leerText();
   zeichneAnderswo(geladen && !karten.length);
+}
+
+// --- Top ---
+
+function zeichneTopTab(bewertet) {
+  const { typ, merkmale } = zustand;
+  $('#meldung').textContent = bewertet.length ? '' : `Noch keine ${typ === 'film' ? 'Filme' : 'Serien'} bewertet.`;
+  if (!bewertet.length) return $('#raster').replaceChildren();
+  const offenesDuell = liesSchluessel().github && naechstesDuell(beginneDuelle(bewertet));
+  zeichneTop({
+    raster: $('#raster'),
+    liste: bewertet,
+    typ,
+    jahr: heute().slice(0, 4),
+    wertungVon: (titel) => merkmale?.[titel.id]?.wertung ?? null,
+    karte: (titel, text) => karte(titel, undefined, text),
+    zeigeNote: (note) => {
+      setze({ ansicht: 'gesehen', note });
+      $('#aktive button')?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    },
+    duell: offenesDuell ? () => oeffneDuell(bewertet) : null,
+    teile: () => oeffneTopbild(topTitel(bewertet)),
+  });
+}
+
+function oeffneDuell(bewertet) {
+  const zeige = erstelleDuell(bewertet.toSorted(nachNote));
+  const eintrag = { name: 'Duell' };
+  betrete(() => {
+    beginneAnsicht(eintrag, 'Kläre die Reihenfolge bei gleicher Note.');
+    zeige($('#detail-reihe'));
+  });
+}
+
+function oeffneTopbild(titel) {
+  const eintrag = { name: `Meine Top ${titel.length} ${zustand.typ === 'film' ? 'Filme' : 'Serien'}` };
+  betrete(async () => {
+    beginneAnsicht(eintrag, 'Bild wird gemalt …');
+    const gilt = () => zustand.offen === eintrag && $('#detail').open;
+    try {
+      await zeigeTopbild($('#detail-reihe'), titel, eintrag.name, gilt);
+      if (gilt()) $('#detail-info').textContent = 'Zum Verschicken oder Posten.';
+    } catch {
+      if (gilt()) $('#detail-info').textContent = 'Das Bild lässt sich hier nicht malen.';
+    }
+  });
 }
 
 // --- Was schaue ich heute? ---
@@ -617,6 +673,7 @@ function beginneAnsicht(eintrag, info) {
   $('#ansehen').hidden = false;
   ['#bewertung', '#bearbeiten', '#merken', '#vergessen', '#ablehnen', '#schnellnote'].forEach((feld) => { $(feld).hidden = true; });
   if (!$('#detail').open) $('#detail').showModal();
+  $('#schein').hidden = true;
   $('#detail').scrollTop = 0;
 }
 
@@ -734,6 +791,8 @@ function zeigeDetail(gewaehlt, grund) {
   formular.elements.gesehen.value = titel.gesehen ?? (titel.note === null ? heute() : '');
   formular.elements.kommentar.value = titel.kommentar;
   $('#loeschen').hidden = !vorhanden;
+  $('#schein').hidden = !titel.poster;
+  if (titel.poster) $('#schein').src = posterUrl(titel.poster, 154);
   zeigeTrailer(titel);
   zeigeInfos(titel);
   if (!$('#detail').open) $('#detail').showModal();
@@ -862,6 +921,7 @@ $('#detail').addEventListener('close', () => {
   $('#trailer').replaceChildren();
   schliesseRueckblickAb();
   schliesseOrdnenAb();
+  schliesseDuellAb();
 });
 // Ohne Nachfrage, denn «Rückgängig» holt den Titel zurück.
 $('#vergessen').addEventListener('click', () => {
@@ -917,7 +977,7 @@ $('#abmelden').addEventListener('click', () => {
   vergissSchluessel();
   $('#einrichten').close();
   vergissZwischenstand();
-  setze({ ansicht: 'gesehen', filter: '', genre: '' });
+  setze({ ansicht: 'gesehen', filter: '', genre: '', note: '' });
   lade();
 });
 
@@ -943,14 +1003,21 @@ $('#filterknopf').addEventListener('click', () => setze({ filterOffen: !zustand.
 $('#heute').addEventListener('click', oeffneHeute);
 $('#laenge').addEventListener('change', (e) => setze({ laenge: e.target.value }));
 $('#sortierung').addEventListener('change', (e) => setze({ sortierung: e.target.value }));
+// Blendet beim Wechsel des Bereichs weich über, wo der Browser das kann und niemand weniger Bewegung wünscht.
+function wechsle(aenderung) {
+  const ruhig = !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ruhig) setze(aenderung);
+  // Wer schnell weitertippt, bricht die Überblendung ab. Das ist kein Fehler.
+  else document.startViewTransition(() => setze(aenderung)).ready.catch(() => {});
+}
 document.querySelectorAll('[data-typ]').forEach((k) =>
-  k.addEventListener('click', () => setze({ typ: k.dataset.typ, laenge: '', genre: '', alleVorschlaege: false })));
+  k.addEventListener('click', () => wechsle({ typ: k.dataset.typ, laenge: '', genre: '', note: '', alleVorschlaege: false })));
 document.querySelectorAll('[data-ansicht]').forEach((k) =>
   k.addEventListener('click', () => {
     const { ansicht } = k.dataset;
     // Im Tab «Entdecken» sucht das Feld bei TMDB, sonst in der Sammlung. Der Text gilt nicht für beides.
-    const gleicheSuche = (ansicht === 'entdecken') === (zustand.ansicht === 'entdecken');
-    setze({ ansicht, filter: gleicheSuche ? zustand.filter : '', laenge: '', genre: '', filterOffen: false, alleVorschlaege: false });
+    const gleicheSuche = ansicht !== 'top' && (ansicht === 'entdecken') === (zustand.ansicht === 'entdecken');
+    wechsle({ ansicht, filter: gleicheSuche ? zustand.filter : '', laenge: '', genre: '', note: '', filterOffen: false, alleVorschlaege: false });
   }));
 $('#zurueck').addEventListener('click', () => history.back());
 // Ein Klick neben den Dialog schliesst ihn, ausser beim Ausfüllen der Bewertung.
@@ -996,16 +1063,17 @@ const importe = erstelleImport({
   oeffneTab: () => setze({ ansicht: 'importiert', filter: '', filterOffen: false }),
 });
 const schliesseOrdnenAb = erstelleOrdnungsabschluss({ liste: () => zustand.liste, sichere });
+const schliesseDuellAb = erstelleDuellabschluss({ liste: () => zustand.liste, sichere });
 const schliesseRueckblickAb = erstelleAbschluss({ liste: () => zustand.liste, sichere, mitAngaben });
 const importSuche = einmalProId((frage) =>
   sucheKandidaten(liesSchluessel().tmdb, frage.slice(6), heute(), frage.slice(0, 5)));
 
-// Erst beim Öffnen der Merkliste, weil es beim ersten Mal eine Abfrage pro Titel braucht.
+// Erst beim Öffnen der Merkliste oder von «Top», weil es beim ersten Mal eine Abfrage pro Titel braucht.
 let laedtMerkmale = false;
 async function aktualisiereMerkmale() {
   const { github, tmdb } = liesSchluessel();
   const { liste, ansicht, merkmale } = zustand;
-  if (!github || !tmdb || ansicht !== 'merkliste' || laedtMerkmale || liste.every((t) => merkmale?.[t.id])) return;
+  if (!github || !tmdb || !['merkliste', 'top'].includes(ansicht) || laedtMerkmale || liste.every((t) => merkmale?.[t.id])) return;
   laedtMerkmale = true;
   const neue = await ladeMerkmale(liste, (id) => holeMerkmale(tmdb, id));
   laedtMerkmale = false;
@@ -1020,6 +1088,7 @@ function beginneAlsBesitzer() {
   // Antworten, die beim letzten Besuch nicht mehr gespeichert wurden.
   schliesseRueckblickAb();
   schliesseOrdnenAb();
+  schliesseDuellAb();
 }
 // Ist die Seite schon offen, ändert der Kurzbefehl nur die Adresse.
 window.addEventListener('hashchange', () => {

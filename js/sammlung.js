@@ -1,8 +1,8 @@
 // Reine Logik der Sammlung: prüfen, ändern, sortieren. Keine Funktion verändert ihre Eingaben.
 
-import { hatGenre } from './genres.js?v=20261214124458';
-import { STUFEN } from './reihenfolge.js?v=20261214124458';
-import { glaette } from './schnelleingabe.js?v=20261214124458';
+import { hatGenre } from './genres.js?v=20261214125203';
+import { STUFEN } from './reihenfolge.js?v=20261214125203';
+import { glaette } from './schnelleingabe.js?v=20261214125203';
 
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const KOMMENTAR_MAX = 1000;
@@ -31,8 +31,9 @@ const istLaengeGueltig = (laenge) => laenge === undefined || (Number.isInteger(l
 const sindGenresGueltig = (genres) =>
   genres === undefined || (Array.isArray(genres) && genres.every(Number.isInteger));
 
-// Platz auf der Merkliste, siehe reihenfolge.js.
+// Platz auf der Merkliste, siehe reihenfolge.js. Rang unter Titeln mit gleicher Note, siehe rangfolge.js.
 const istEinordnungGueltig = (t) =>
+  (t.rang === undefined || (Number.isInteger(t.rang) && t.rang > 0)) &&
   (t.stufe === undefined || Object.hasOwn(STUFEN, t.stufe)) && (t.vorrang === undefined || Number.isInteger(t.vorrang));
 
 const istGueltig = (t) =>
@@ -90,7 +91,11 @@ export const bewerte = (titel, { note, gesehen, kommentar, staffeln = [], skalen
     staffeln: staffeln.length ? staffeln : undefined,
     skalen: Object.keys(skalen).length ? skalen : undefined,
   });
-  return (liste) => ersetze(liste, neu);
+  // Der Rang gilt nur unter Titeln mit derselben Note.
+  return (liste) => {
+    const vorhanden = liste.find((t) => t.id === neu.id);
+    return ersetze(liste, { ...neu, rang: vorhanden?.note === note ? vorhanden.rang : undefined });
+  };
 };
 
 // Nur die Note, mit einem Tipp. Kommentar, Skalen und Staffelnoten des neusten Stands bleiben.
@@ -124,7 +129,7 @@ export const entferne = (id) => (liste) => liste.filter((t) => t.id !== id);
 const nachName = (a, b) => a.name.localeCompare(b.name, 'de');
 const nachDatum = (a, b) =>
   (b.gesehen ?? b.hinzugefuegt).localeCompare(a.gesehen ?? a.hinzugefuegt) || nachName(a, b);
-const nachNote = (a, b) => b.note - a.note || nachDatum(a, b);
+export const nachNote = (a, b) => b.note - a.note || (b.rang ?? 0) - (a.rang ?? 0) || nachDatum(a, b);
 // Titel ohne Angabe kommen zuletzt.
 const nachSkala = (name) => (a, b) => (b.skalen?.[name] ?? 0) - (a.skalen?.[name] ?? 0) || nachNote(a, b);
 const SORTIERUNGEN = {
@@ -155,12 +160,13 @@ const passtZurSuche = (filter) => {
   return ({ name }) => suchformen(name).some((form, i) => form.includes(gesucht[i]));
 };
 
-export function waehleAus(liste, { typ, ansicht, sortierung, filter, laenge = '', genre = '' }) {
+export function waehleAus(liste, { typ, ansicht, sortierung, filter, laenge = '', genre = '', note = '' }) {
   return liste
     .filter((t) => istSerie(t) === (typ === 'serie'))
     .filter((t) => (ansicht === 'gesehen') === (t.note !== null))
     .filter(passtZurSuche(filter))
     .filter((t) => !laenge || (t.laenge !== undefined && LAENGEN[laenge](t.laenge)))
     .filter((t) => hatGenre(t, genre))
+    .filter((t) => !note || t.note === note)
     .sort(SORTIERUNGEN[sortierung]);
 }

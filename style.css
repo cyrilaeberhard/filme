@@ -20,7 +20,7 @@ body {
   max-width: 90rem;
   margin: 0 auto;
   padding: 0 var(--rand);
-  background: var(--grund);
+  background: radial-gradient(60rem 28rem at 15% -8rem, #3d1b2e, transparent) no-repeat var(--grund);
   color: var(--text);
   font: 1rem/1.45 "Avenir Next", system-ui, sans-serif;
 }
@@ -114,6 +114,46 @@ main { flex: 1; }
 .info, #detail-info, label, legend { color: var(--leise); font-size: .9rem; }
 .auszug { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: .25rem; font-size: .9rem; }
 @media (hover: hover) { .karte:hover .name { color: var(--licht); } }
+.bild { box-shadow: 0 .4rem 1.2rem rgb(0 0 0 / .35); }
+@media (prefers-reduced-motion: no-preference) {
+  .karte .bild { transition: transform .2s ease-out; }
+  .karte:active .bild { transform: scale(.97); }
+  @media (hover: hover) { .karte:hover .bild { transform: translateY(-.25rem); } }
+  ::view-transition-group(root) { animation-duration: .18s; }
+}
+
+/* Tab «Top»: Regale zum Wischen, die Platzzahl steht halb hinter dem Poster. */
+.top { display: grid; gap: 2.25rem; min-width: 0; }
+.top section { min-width: 0; }
+.regalkopf { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.regalkopf h2 { flex: 1 1 auto; }
+.regal { --breit: 7.5rem; display: flex; gap: .75rem; margin: 0 calc(-1 * var(--rand)); padding: .3rem var(--rand) .6rem; overflow-x: auto; scroll-padding-inline: var(--rand); scroll-snap-type: x proximity; list-style: none; counter-reset: platz; scrollbar-width: none; }
+/* Mit der Maus lässt sich nicht wischen. */
+@media (hover: hover) { .regal { scrollbar-width: thin; scrollbar-color: var(--linie) transparent; } }
+.regal li { flex: none; width: calc(var(--breit) * 1.42); padding-left: calc(var(--breit) * .42); counter-increment: platz; scroll-snap-align: start; }
+.regal li:nth-child(n + 10) { width: calc(var(--breit) * 1.75); padding-left: calc(var(--breit) * .75); }
+.regal li::before { content: counter(platz); position: absolute; left: 0; top: calc(var(--breit) * 1.5); transform: translateY(-100%); color: var(--grund); font: 700 calc(var(--breit) * 1.05)/.8 var(--schmal); letter-spacing: -.04em; -webkit-text-stroke: 2px var(--licht); }
+.regal .karte { position: relative; }
+.regal .note { inset: .35rem .35rem auto auto; padding: .25rem .45rem; border-radius: .3rem; background: rgb(22 13 19 / .88); font-size: 1.25rem; }
+.regal .name { font-size: .9rem; }
+.top > section:first-child .regal { --breit: clamp(9rem, 22vw, 12rem); }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; margin-bottom: 1.25rem; }
+.kachel { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .8rem 1rem; border: 1px solid var(--linie); border-radius: .5rem; background: var(--flaeche); }
+.kachel dt { color: var(--leise); font-size: .85rem; }
+.kachel dd { margin: 0; font: 700 1.9rem/1.1 var(--schmal); overflow-wrap: anywhere; }
+.notenbild { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; max-width: 34rem; margin-top: .5rem; }
+.balken { display: grid; grid-template-rows: 1.4rem 7rem auto; justify-items: center; align-items: end; min-width: 0; padding: 0 0 .3rem; border: 0; background: none; }
+.balken:disabled { cursor: default; }
+.balken .anzahl { font-size: .85rem; align-self: end; order: 0; }
+.saeule { width: min(1.5rem, 70%); height: calc(var(--anteil) * 100%); border-radius: 4px 4px 0 0; background: var(--licht); }
+.stelle { width: 100%; padding-top: .3rem; border-top: 1px solid var(--linie); color: var(--leise); font-size: .85rem; }
+@media (hover: hover) { .balken:enabled:hover .saeule { background: var(--text); } }
+.duell { display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; max-width: 30rem; margin: 0 auto; }
+.duell .karte { text-align: center; }
+.rueckblick .duell .bild { width: 100%; height: auto; }
+.rueckblick .duell ~ .knoepfe { justify-content: center; }
+.topbild { display: block; width: 100%; border-radius: .5rem; }
+
 
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin-top: 3rem; padding: 1rem 0 max(1rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--linie); color: var(--leise); font-size: .85rem; }
 footer p { max-width: 45rem; }
@@ -136,6 +176,8 @@ dialog::backdrop { background: rgb(8 4 7 / .8); }
 .dialogkopf { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
 .dialogkopf .still { margin: -.4rem -.6rem 0 0; }
 .dialogkopf .kreuz { flex: none; width: 2.75rem; padding: 0; text-decoration: none; font-size: 1.25rem; }
+#schein { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: 18rem; object-fit: cover; opacity: .28; filter: blur(28px) saturate(1.3); mask-image: linear-gradient(#000, transparent); pointer-events: none; }
+#detail { isolation: isolate; }
 #detail { width: min(46rem, calc(100vw - 1.5rem)); }
 #detail-kommentar { white-space: pre-line; }
 #detail-infos { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
@@ -230,6 +272,7 @@ legend { padding: 0; }
 
 
 @media (max-width: 30rem) {
+  .regalkopf h2 { flex-basis: 100%; }
   .zehn { grid-template-columns: repeat(5, 1fr); }
   .leiste { gap: .5rem; }
   .kopf { padding: 1rem 0 .75rem; gap: .5rem; flex-wrap: wrap; }
@@ -237,7 +280,8 @@ legend { padding: 0; }
   .suche { flex-basis: 100%; }
   .wahlen select { flex: 1; min-width: 0; }
   .ansichten { flex: 1 1 100%; overflow-x: auto; }
-  /* Mit «Importiert» sind es vier. Enger gesetzt passen sie ohne Wischen. */
+  /* Mit «Importiert» sind es fünf. Enger gesetzt und ohne Anzahl passen sie ohne Wischen. */
+  .ansichten:has([data-ansicht=importiert]:not([hidden])) button:not([data-ansicht=importiert]) span { display: none; }
   .ansichten:has([data-ansicht=importiert]:not([hidden])) button { flex: 1 0 auto; padding-inline: .2rem; font-size: .78rem; }
-  .ansichten button { flex: 1 1 auto; padding-inline: .4rem; font-size: .9rem; }
+  .ansichten button { flex: 1 1 auto; padding-inline: .3rem; font-size: .85rem; }
 }

@@ -1,27 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261214124458';
-import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261214124458';
-import { alsErstes, einordnungVon, ordneEin, spaeter, teileMerkliste } from './js/reihenfolge.js?v=20261214124458';
-import { bauePassung, merkmaleAus } from './js/passung.js?v=20261214124458';
-import { findeImVerlauf, liesVerlauf } from './js/netflix.js?v=20261214124458';
-import { ausAntworten, erstelleStapel, nimmZurueck } from './js/rueckblick.js?v=20261214124458';
-import { teileAuf } from './js/importansicht.js?v=20261214124458';
-import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261214124458';
-import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261214124458';
-import { vorhandeneGenres } from './js/genres.js?v=20261214124458';
-import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261214124458';
-import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261214124458';
-import { speichere } from './js/github.js?v=20261214124458';
-import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261214124458';
-import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261214124458';
-import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261214124458';
-import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261214124458';
-import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261214124458';
-import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261214124458';
-import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261214124458';
-import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261214124458';
+import { bewerte, bewerteSchnell, stelleWiederHer, ergaenze, merke, mische, entferne, waehleAus, liesSammlung, schreibeSammlung } from './js/sammlung.js?v=20261214125203';
+import { alsFund, liesImportiert, nimmAuf, nochOffen, schreibeImportiert, verwirf } from './js/importiert.js?v=20261214125203';
+import { alsErstes, einordnungVon, ordneEin, spaeter, teileMerkliste } from './js/reihenfolge.js?v=20261214125203';
+import { bauePassung, merkmaleAus } from './js/passung.js?v=20261214125203';
+import { findeImVerlauf, liesVerlauf } from './js/netflix.js?v=20261214125203';
+import { ausAntworten, erstelleStapel, nimmZurueck } from './js/rueckblick.js?v=20261214125203';
+import { beginneDuelle, entscheide, naechstesDuell, setzeRaenge } from './js/rangfolge.js?v=20261214125203';
+import { baueRegale, baueZahlen, topTitel } from './js/topliste.js?v=20261214125203';
+import { teileAuf } from './js/importansicht.js?v=20261214125203';
+import { findeTitelImText, moeglicheTitel } from './js/textimport.js?v=20261214125203';
+import { erstelleAblage, ladeAlle } from './js/ablage.js?v=20261214125203';
+import { vorhandeneGenres } from './js/genres.js?v=20261214125203';
+import { baueGeschmack, grundAusGeschmack } from './js/geschmack.js?v=20261214125203';
+import { alsDauer, bereiteInfosAuf, filterAngaben } from './js/infos.js?v=20261214125203';
+import { speichere } from './js/github.js?v=20261214125203';
+import { UNIVERSEN, findeUniversum, mitStand, reiheAusTmdb } from './js/reihen.js?v=20261214125203';
+import { BEKANNTE_REIHEN } from './js/reihenliste.js?v=20261214125203';
+import { ordneFilmografie, waehleTrailer } from './js/tmdb.js?v=20261214125203';
+import { findeTitel, kuerzereBegriffe, liesEingabe } from './js/schnelleingabe.js?v=20261214125203';
+import { filtereFuerHeute, waehleDrei } from './js/heute.js?v=20261214125203';
+import { lasseWiederZu, lehneAb, liesAbgelehnt, schreibeAbgelehnt } from './js/abgelehnt.js?v=20261214125203';
+import { entmarkiere, liesSchauspieler, markiere, schreibeSchauspieler } from './js/schauspieler.js?v=20261214125203';
+import { berechneVorschlaege, quelleAusPerson, quelleAusTitel, waehleAehnliche, waehleQuellen } from './js/vorschlaege.js?v=20261214125203';
 
 const titel = (id, extra = {}) => ({
   id, name: id, jahr: '2021', poster: null, note: null, gesehen: null,
@@ -71,6 +73,42 @@ test('Suche: Satzzeichen, Akzente und Bindestriche sind egal', () => {
   }
   assert.deepEqual(finde('qwertz'), []);
   assert.equal(finde(' ').length, liste.length);
+});
+
+test('Duelle: jede Reihenfolge lässt sich herstellen, der Rang fällt mit der Note weg', () => {
+  const wunsch = ['movie-3', 'movie-1', 'movie-5', 'movie-2', 'movie-4'];
+  const liste = [...[1, 2, 3, 4, 5].map((n) => titel(`movie-${n}`, note(9))), titel('movie-6', note(10)), titel('movie-7')];
+  const besser = ([a, b]) => wunsch.indexOf(a.id) < wunsch.indexOf(b.id);
+  let stand = beginneDuelle(liste.filter((t) => t.note));
+  let fragen = 0;
+  for (let duell = naechstesDuell(stand); duell; duell = naechstesDuell(stand)) {
+    assert.ok(duell.paar.every((t) => t.note === 9));
+    stand = entscheide(stand, besser(duell.paar));
+    fragen += 1;
+    assert.ok(fragen <= 8);
+  }
+  const geordnet = liesSammlung(schreibeSammlung(setzeRaenge(stand.raenge)(liste)));
+  assert.deepEqual(topTitel(geordnet).map((t) => t.id), ['movie-6', ...wunsch]);
+  const rangVon = (l) => l.find((t) => t.id === 'movie-3').rang;
+  assert.equal(rangVon(bewerteSchnell(titel('movie-3'), 9, null)(geordnet)), 5);
+  assert.equal(rangVon(bewerteSchnell(titel('movie-3'), 8, null)(geordnet)), undefined);
+  // Auf einem anderen Gerät umbewertet: Der alte Rang gilt dort nicht.
+  assert.equal(rangVon(setzeRaenge(stand.raenge)([titel('movie-3', note(4))])), undefined);
+  // Ein neuer Titel wird nur noch eingeordnet, der Rest bleibt.
+  const mitNeuem = beginneDuelle([...geordnet, titel('movie-8', note(9))].filter((t) => t.note));
+  assert.equal(naechstesDuell(mitNeuem).paar[0].id, 'movie-8');
+});
+
+test('Top: Listen nach Genre, Jahrzehnt und Ruf, zu kurze fehlen, Zahlen stimmen', () => {
+  const liste = [1, 2, 3, 4, 5, 6].map((n) => titel(`movie-${n}`, { ...note(n + 3), genres: [28], laenge: 60, jahr: n < 3 ? '1999' : '2015' }));
+  const regale = baueRegale(liste, { jahr: '2026', wertungVon: (t) => (t.id === 'movie-1' ? null : 5) });
+  const ids = (name) => regale.find((r) => r.name === name)?.eintraege.map((e) => e.titel.id);
+  assert.deepEqual(ids('Top 2010er'), ['movie-6', 'movie-5', 'movie-4', 'movie-3']);
+  assert.deepEqual(ids('Besser als ihr Ruf'), ['movie-6', 'movie-5', 'movie-4']);
+  assert.deepEqual(ids('Das Beste aus meinem 2026'), ['movie-6', 'movie-5', 'movie-4', 'movie-3']);
+  for (const name of ['Top 1990er', 'Top Action', 'Überschätzt', 'Die grössten Flops']) assert.equal(ids(name), undefined, name);
+  assert.deepEqual(baueZahlen(liste), { anzahl: 6, schnitt: 6.5, stunden: 6, genre: 'Action', verteilung: [0, 0, 0, 1, 1, 1, 1, 1, 1, 0] });
+  assert.equal(baueZahlen([]).schnitt, 0);
 });
 
 test('Staffelnoten sind freiwillig, entfernbar und nur für Serien', () => {

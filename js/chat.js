@@ -1,4 +1,4 @@
-import { findeTitel } from './schnelleingabe.js?v=20261214124458';
+import { findeTitel } from './schnelleingabe.js?v=20261214125203';
 
 const beschrifte = (titel) => [titel.name, titel.jahr].filter(Boolean).join(', ');
 

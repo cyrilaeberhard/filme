@@ -16,6 +16,14 @@ _Avoid_: Rating, Review, Sterne
 Eine freiwillige ganze Note von 1 bis 10 für eine einzelne Staffel einer bewerteten Serie. Sie ergänzt die Bewertung der Serie und verändert sie nicht.
 _Avoid_: Staffelbewertung, Teilnote
 
+**Rang**:
+Die Reihenfolge unter Titeln mit derselben Note, geklärt durch Duelle. Ändert sich die Note, verfällt der Rang.
+_Avoid_: Platzierung, Elo
+
+**Duell**:
+Der Vergleich zweier Titel mit gleicher Note: Welcher ist besser?
+_Avoid_: Battle, Voting
+
 **Skala**:
 Eine freiwillige Einordnung eines bewerteten Titels von 1 (gar nicht) bis 5 (sehr): Brutal, Romance oder Comedy. Sie beschreibt den Titel und verändert die Bewertung nicht.
 _Avoid_: Note, Genre, Tag

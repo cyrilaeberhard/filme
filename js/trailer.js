@@ -3,7 +3,7 @@
 // Ein Klick hält an und gibt die normale Bedienung frei.
 // Meldet YouTube seinen Zustand nicht, bleibt es einfach beim gewöhnlichen Player.
 
-import { element, knopf } from './element.js?v=20261214124458';
+import { element, knopf } from './element.js?v=20261214125203';
 
 const YOUTUBE = 'https://www.youtube-nocookie.com';
 const LAEUFT = 1;

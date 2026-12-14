@@ -49,3 +49,7 @@ Der Knopf im Bereich *Gesehen* zeigt bekannte Titel einzeln zum Bewerten. Er nim
 ## Merkliste einordnen
 
 Gemerkte Titel bekommen die Stufe *Bald*, *Irgendwann* oder *Eher nicht*. Die ersten fünf aus *Bald* stehen als *Als Nächstes* zuoberst. Einordnen löscht nichts. Stufe und Reihenfolge stehen in `daten/titel.json` (`stufe`, `vorrang`).
+
+## Top
+
+Der Tab *Top* ist für alle sichtbar: Top 10, Zahlen und Bestenlisten nach Jahr, Genre und Jahrzehnt, alle aus den Noten berechnet. *Besser als ihr Ruf* und *Überschätzt* vergleichen mit TMDB und brauchen darum die Schlüssel. Im *Duell* klärt der Besitzer die Reihenfolge bei gleicher Note, sie steht als `rang` in `daten/titel.json`. *Als Bild* malt die Top 10 zum Verschicken.

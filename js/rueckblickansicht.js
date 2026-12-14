@@ -1,12 +1,12 @@
 // Zeigt einen Titel nach dem anderen: Ein Tipp gibt die Note, dann kommt der nächste.
-import { bild } from './bild.js?v=20261214124458';
-import { element, knopf, zahlen } from './element.js?v=20261214124458';
-import { inGruppen } from './gruppen.js?v=20261214124458';
-import { findeImVerlauf, liesVerlauf } from './netflix.js?v=20261214124458';
-import { MERKEN, NICHT_GESEHEN, ausAntworten, erstelleStapel, liesRueckblick, merkeRueckblick, nimmZurueck } from './rueckblick.js?v=20261214124458';
-import { istSerie } from './sammlung.js?v=20261214124458';
-import { alsDatum, typVon } from './text.js?v=20261214124458';
-import { posterUrl } from './tmdb.js?v=20261214124458';
+import { bild } from './bild.js?v=20261214125203';
+import { element, knopf, zahlen } from './element.js?v=20261214125203';
+import { inGruppen } from './gruppen.js?v=20261214125203';
+import { findeImVerlauf, liesVerlauf } from './netflix.js?v=20261214125203';
+import { MERKEN, NICHT_GESEHEN, ausAntworten, erstelleStapel, liesRueckblick, merkeRueckblick, nimmZurueck } from './rueckblick.js?v=20261214125203';
+import { istSerie } from './sammlung.js?v=20261214125203';
+import { alsDatum, typVon } from './text.js?v=20261214125203';
+import { posterUrl } from './tmdb.js?v=20261214125203';
 
 const GLEICHZEITIG = 6;
 const DATEI_MAX = 5_000_000;
