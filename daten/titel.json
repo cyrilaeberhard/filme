@@ -3714,6 +3714,21 @@
       "trailer": null,
       "laenge": 52,
       "stufe": "irgendwann"
+    },
+    {
+      "id": "tv-125988",
+      "name": "Silo",
+      "jahr": "2023",
+      "poster": "/8MnXpwNOSuLRmeqhglmOLn1TVjj.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        10765,
+        18
+      ],
+      "trailer": "8ZYhuvIv1pA"
     }
   ]
 }
