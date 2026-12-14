@@ -3083,7 +3083,8 @@
         12
       ],
       "trailer": "LoebZZ8K5N0",
-      "laenge": 151
+      "laenge": 151,
+      "stufe": "bald"
     },
     {
       "id": "movie-2034",
@@ -3100,7 +3101,8 @@
         18
       ],
       "trailer": "1-wOKy45o9o",
-      "laenge": 122
+      "laenge": 122,
+      "stufe": "irgendwann"
     }
   ]
 }
