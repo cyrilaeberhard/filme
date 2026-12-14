@@ -1,26 +1,3 @@
 {
-  "importiert": [
-    {
-      "datum": "2026-12-14",
-      "kandidaten": [
-        {
-          "id": "movie-1265609",
-          "name": "War Machine",
-          "jahr": "2026",
-          "poster": "/sNnIZ06lIU8TnnlOT7tK87C9bPj.jpg"
-        }
-      ]
-    },
-    {
-      "datum": "2026-12-14",
-      "kandidaten": [
-        {
-          "id": "movie-1368337",
-          "name": "Die Odyssee",
-          "jahr": "2026",
-          "poster": "/4E8Ji8jTcWNncl9PdUCauoj2qh9.jpg"
-        }
-      ]
-    }
-  ]
+  "importiert": []
 }
