@@ -3680,6 +3680,23 @@
         35
       ],
       "trailer": null
+    },
+    {
+      "id": "movie-320",
+      "name": "Insomnia - Schlaflos",
+      "jahr": "2002",
+      "poster": "/nDjJyjHkNfWllvBVsbA7BIB7J8C.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        53,
+        80,
+        18
+      ],
+      "trailer": "wo34nBHM5sg",
+      "laenge": 118
     }
   ]
 }
