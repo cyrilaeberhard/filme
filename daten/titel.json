@@ -3084,6 +3084,23 @@
       ],
       "trailer": "LoebZZ8K5N0",
       "laenge": 151
+    },
+    {
+      "id": "movie-2034",
+      "name": "Training Day",
+      "jahr": "2001",
+      "poster": "/sQVo1XHc76RRbmKqVqvDue439sJ.jpg",
+      "note": null,
+      "gesehen": null,
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-14",
+      "genres": [
+        28,
+        80,
+        18
+      ],
+      "trailer": "1-wOKy45o9o",
+      "laenge": 122
     }
   ]
 }
