@@ -3816,6 +3816,22 @@
       "trailer": "FiL1_5DWV7Y",
       "laenge": 140,
       "stufe": "bald"
+    },
+    {
+      "id": "movie-1005331",
+      "name": "Carry-On",
+      "jahr": "2024",
+      "poster": "/iOwZdJJt80Zuhi5VOY6QMj4dLEJ.jpg",
+      "note": 8,
+      "gesehen": "2026-12-17",
+      "kommentar": "",
+      "hinzugefuegt": "2026-12-17",
+      "genres": [
+        53,
+        28
+      ],
+      "trailer": "KS0XacjMmOc",
+      "laenge": 120
     }
   ]
 }
