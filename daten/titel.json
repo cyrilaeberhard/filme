@@ -3882,7 +3882,8 @@
         80,
         18
       ],
-      "trailer": null
+      "trailer": null,
+      "stufe": "bald"
     },
     {
       "id": "tv-236449",
@@ -3898,7 +3899,8 @@
         18,
         10759
       ],
-      "trailer": "mwK_11zpSuA"
+      "trailer": "mwK_11zpSuA",
+      "stufe": "irgendwann"
     },
     {
       "id": "tv-46952",
@@ -3914,7 +3916,8 @@
         80,
         9648
       ],
-      "trailer": "JGBIimq1I3A"
+      "trailer": "JGBIimq1I3A",
+      "stufe": "irgendwann"
     },
     {
       "id": "movie-54445",
@@ -3947,7 +3950,8 @@
         18,
         9648
       ],
-      "trailer": "84o1Q6fB20k"
+      "trailer": "84o1Q6fB20k",
+      "stufe": "bald"
     }
   ]
 }
